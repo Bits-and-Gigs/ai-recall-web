@@ -1,6 +1,5 @@
 const VERSION = "0.1.0";
-const REPO = "Bits-and-Gigs/brainwiz";
-const BASE = `https://github.com/${REPO}/releases/download/v${VERSION}`;
+const BASE = `https://download.brainwiz.app/v${VERSION}`;
 
 const platforms = [
   {
@@ -53,9 +52,7 @@ export default function Download() {
       <div className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-4">Download BrainWiz</h1>
-          <p className="text-gray-500 text-lg">
-            Version {VERSION} — <a href={`https://github.com/${REPO}/releases/tag/v${VERSION}`} className="underline hover:text-gray-900">release notes</a>
-          </p>
+          <p className="text-gray-500 text-lg">Version {VERSION}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
