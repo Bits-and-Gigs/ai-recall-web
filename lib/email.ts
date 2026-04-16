@@ -25,8 +25,8 @@ export async function sendLicenseEmail(to: string, licenseKey: string): Promise<
 
         <h2 style="font-size: 18px; margin-top: 40px;">Get started</h2>
         <ul style="color: #555; line-height: 1.8;">
-          <li><strong>Desktop app</strong> — Download instructions will be sent in a follow-up email shortly.</li>
-          <li><strong>Self-hosted (Docker)</strong> — Set <code>LICENSE_KEY=${licenseKey}</code> in your <code>.env</code> file when following the setup instructions.</li>
+          <li><strong>Desktop app</strong> — Visit <a href="https://brainwiz.app/download" style="color: #111;">brainwiz.app/download</a> to download the installer for your platform, then enter your license key when prompted.</li>
+          <li><strong>Self-hosted (Docker)</strong> — Follow the <a href="https://brainwiz.app/docs/docker-setup" style="color: #111;">Docker setup guide</a> and set <code>LICENSE_KEY=${licenseKey}</code> in your <code>.env</code> file.</li>
         </ul>
 
         <p style="color: #999; font-size: 12px; margin-top: 48px; border-top: 1px solid #eee; padding-top: 16px;">
