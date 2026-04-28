@@ -39,49 +39,12 @@ export default function DockerSetup() {
             },
             {
               step: 2,
-              title: "Create docker-compose.yml",
-              description: 'Run nano docker-compose.yml and paste the following:',
-              code: `services:
-  brainwiz:
-    image: ghcr.io/bits-and-gigs/brainwiz:latest
-    restart: unless-stopped
-    volumes:
-      - brainwiz_data:/data
-    environment:
-      - LICENSE_KEY=\${LICENSE_KEY}
-      - PUBLIC_URL=https://\${DOMAIN}
-
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on:
-      - brainwiz
-
-volumes:
-  brainwiz_data:
-  caddy_data:
-  caddy_config:`,
-              note: 'Save with Ctrl+O, Enter, Ctrl+X.',
+              title: "Download docker-compose.yml",
+              code: "curl -O https://download.brainwiz.app/docker-compose.yml",
+              note: "Or create it manually with nano docker-compose.yml and paste the contents from the brainwiz repo.",
             },
             {
               step: 3,
-              title: "Create the Caddyfile",
-              description: "Run nano Caddyfile and paste the following, replacing the domain with your own:",
-              code: `your-domain.example.com {
-    reverse_proxy brainwiz:8000
-}`,
-              note: 'Save with Ctrl+O, Enter, Ctrl+X.',
-            },
-            {
-              step: 4,
               title: "Create the .env file",
               description: "Run nano .env and fill in your values:",
               code: `LICENSE_KEY=your-license-key-here
@@ -89,13 +52,13 @@ DOMAIN=your-domain.example.com`,
               note: 'Save with Ctrl+O, Enter, Ctrl+X.',
             },
             {
-              step: 5,
+              step: 4,
               title: "Start BrainWiz",
               code: "docker compose up -d",
               note: "On first run, Caddy will automatically obtain a TLS certificate from Let's Encrypt. This requires ports 80 and 443 to be reachable and DNS to already point at your server.",
             },
             {
-              step: 6,
+              step: 5,
               title: "Get your MCP URL",
               code: "docker compose logs brainwiz | grep \"MCP URL\"",
               note: 'Copy the URL and add it as an MCP server in your AI client.',
@@ -157,7 +120,7 @@ DOMAIN=your-domain.example.com`,
             </div>
             <div>
               <p className="font-medium text-gray-900">TLS certificate fails</p>
-              <p>Make sure DNS points to your server, ports 80/443 are open, and the domain in your Caddyfile matches DOMAIN in .env exactly.</p>
+              <p>Make sure DNS points to your server, ports 80/443 are open, and DOMAIN in .env matches the domain DNS is pointing at.</p>
             </div>
             <div>
               <p className="font-medium text-gray-900">View logs</p>

@@ -1,5 +1,7 @@
 import BuyButton from "@/components/BuyButton";
 
+const COMING_SOON = true;
+
 const features = [
   {
     title: "Semantic search",
@@ -27,15 +29,20 @@ const features = [
       "Prefer a server? Deploy with Docker on any Linux host. One compose file, five minutes.",
   },
   {
-    title: "One-time payment",
+    title: "7-day free trial",
     description:
-      "No subscriptions. Pay once, use forever. Updates included for the lifetime of the product.",
+      "Try BrainWiz free for a week. Cancel anytime before the trial ends and you won't be charged.",
   },
 ];
 
 export default function Home() {
   return (
     <main>
+      {COMING_SOON && (
+        <div className="bg-gray-900 text-white text-center text-sm py-2.5 px-4">
+          BrainWiz is not yet publicly available — launch coming soon.
+        </div>
+      )}
       <nav className="border-b border-gray-100 px-6 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <span className="font-semibold text-lg tracking-tight">BrainWiz</span>
@@ -56,13 +63,19 @@ export default function Home() {
             tools can search and use them automatically. Everything stays on
             your machine.
           </p>
-          <a
-            href="#pricing"
-            className="inline-block bg-gray-900 text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-gray-700 transition-colors"
-          >
-            Get BrainWiz — $50
-          </a>
-          <p className="text-sm text-gray-400 mt-4">One-time payment. No subscription.</p>
+          {COMING_SOON ? (
+            <span className="inline-block bg-gray-400 text-white px-8 py-4 rounded-lg text-lg font-medium cursor-not-allowed">
+              Coming soon
+            </span>
+          ) : (
+            <a
+              href="#pricing"
+              className="inline-block bg-gray-900 text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-gray-700 transition-colors"
+            >
+              Start free trial
+            </a>
+          )}
+          <p className="text-sm text-gray-400 mt-4">7-day free trial · $10/mo or $96/yr · Cancel anytime</p>
         </div>
       </section>
 
@@ -113,37 +126,58 @@ export default function Home() {
       </section>
 
       <section id="pricing" className="px-6 py-16 bg-gray-50">
-        <div className="max-w-md mx-auto text-center">
-          <h2 className="text-2xl font-semibold mb-8">Pricing</h2>
-          <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
-            <div className="text-5xl font-bold mb-2">$50</div>
-            <div className="text-gray-400 mb-8">one-time payment</div>
-            <ul className="text-left space-y-3 mb-8 text-sm text-gray-600">
-              {[
-                "Desktop app for Windows, macOS, and Linux",
-                "Docker image for self-hosted server deployment",
-                "Unlimited memories",
-                "Semantic search powered by local AI",
-                "Works with Claude Desktop, Claude.ai, and more",
-                "Lifetime updates",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span className="text-green-500 font-bold mt-0.5">✓</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <BuyButton />
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-2xl font-semibold mb-2">Pricing</h2>
+          <p className="text-gray-500 mb-8">7-day free trial included. Cancel anytime.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm text-left">
+              <div className="text-sm font-medium text-gray-500 mb-3">Monthly</div>
+              <div className="text-4xl font-bold mb-1">$10</div>
+              <div className="text-gray-400 text-sm mb-8">per month</div>
+              <ul className="space-y-3 mb-8 text-sm text-gray-600">
+                {[
+                  "Desktop app for Windows, macOS & Linux",
+                  "Self-hosted Docker option",
+                  "Unlimited memories",
+                  "Semantic search powered by local AI",
+                  "Works with Claude Desktop, Claude.ai & more",
+                  "All future updates",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="text-green-500 font-bold mt-0.5">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <BuyButton plan="monthly" comingSoon={COMING_SOON} />
+            </div>
+            <div className="bg-gray-900 text-white rounded-2xl p-8 shadow-sm text-left relative">
+              <div className="absolute top-4 right-4 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full">Save 20%</div>
+              <div className="text-sm font-medium text-gray-400 mb-3">Annual</div>
+              <div className="text-4xl font-bold mb-1">$96</div>
+              <div className="text-gray-400 text-sm mb-8">per year · $8/mo</div>
+              <ul className="space-y-3 mb-8 text-sm text-gray-300">
+                {[
+                  "Everything in Monthly",
+                  "2 months free vs monthly",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="text-green-400 font-bold mt-0.5">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <BuyButton plan="annual" variant="light" comingSoon={COMING_SOON} />
+            </div>
           </div>
           <p className="text-xs text-gray-400 mt-4">
-            Your license key will be emailed immediately after purchase.
-            Payments processed securely by Stripe.
+            Your license key will be emailed after your trial begins. Payments processed securely by Stripe.
           </p>
         </div>
       </section>
 
       <footer className="border-t border-gray-100 px-6 py-8 text-center text-sm text-gray-400">
-        <p>© {new Date().getFullYear()} BrainWiz. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Bits and Gigs LLC. All rights reserved.</p>
       </footer>
     </main>
   );
