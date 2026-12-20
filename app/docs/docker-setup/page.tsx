@@ -3,14 +3,14 @@ export default function DockerSetup() {
     <main className="min-h-screen bg-gray-50">
       <nav className="bg-white border-b border-gray-100 px-6 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <a href="/" className="font-semibold text-lg tracking-tight">BrainWiz</a>
+          <a href="/" className="font-semibold text-lg tracking-tight">AI Recall</a>
         </div>
       </nav>
 
       <div className="max-w-2xl mx-auto px-6 py-16">
         <h1 className="text-4xl font-bold mb-3">Self-Hosted Setup</h1>
         <p className="text-gray-500 text-lg mb-12">
-          Deploy BrainWiz on your own server using Docker.
+          Deploy AI Recall on your own server using Docker.
         </p>
 
         <section className="mb-10">
@@ -20,7 +20,7 @@ export default function DockerSetup() {
               "A Linux server with Docker installed",
               "A domain or subdomain pointing to your server's IP address",
               "Ports 80 and 443 open in your firewall",
-              "A BrainWiz license key",
+              "An AI Recall license key",
             ].map((item) => (
               <li key={item} className="flex gap-2">
                 <span className="text-green-500 font-bold shrink-0">✓</span>
@@ -35,13 +35,13 @@ export default function DockerSetup() {
             {
               step: 1,
               title: "Create a working directory",
-              code: "mkdir brainwiz && cd brainwiz",
+              code: "mkdir airecall && cd airecall",
             },
             {
               step: 2,
               title: "Download docker-compose.yml",
-              code: "curl -O https://download.brainwiz.app/docker-compose.yml",
-              note: "Or create it manually with nano docker-compose.yml and paste the contents from the brainwiz repo.",
+              code: "curl -O https://download.airecall.app/docker-compose.yml",
+              note: "Or create it manually with nano docker-compose.yml and paste the contents from the ai-recall repo.",
             },
             {
               step: 3,
@@ -53,14 +53,14 @@ DOMAIN=your-domain.example.com`,
             },
             {
               step: 4,
-              title: "Start BrainWiz",
+              title: "Start AI Recall",
               code: "docker compose up -d",
               note: "On first run, Caddy will automatically obtain a TLS certificate from Let's Encrypt. This requires ports 80 and 443 to be reachable and DNS to already point at your server.",
             },
             {
               step: 5,
               title: "Get your MCP URL",
-              code: "docker compose logs brainwiz | grep \"MCP URL\"",
+              code: "docker compose logs airecall | grep \"MCP URL\"",
               note: 'Copy the URL and add it as an MCP server in your AI client.',
             },
           ].map(({ step, title, description, code, note }) => (
@@ -89,7 +89,7 @@ DOMAIN=your-domain.example.com`,
               <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 text-sm overflow-x-auto">
                 <code>{`{
   "mcpServers": {
-    "brainwiz": {
+    "airecall": {
       "command": "npx",
       "args": ["-y", "mcp-remote", "https://your-domain.example.com/<token>/mcp"]
     }
@@ -125,7 +125,7 @@ DOMAIN=your-domain.example.com`,
             <div>
               <p className="font-medium text-gray-900">View logs</p>
               <pre className="bg-gray-900 text-gray-100 rounded-lg p-3 mt-1 overflow-x-auto">
-                <code>{`docker compose logs -f brainwiz   # app logs
+                <code>{`docker compose logs -f airecall   # app logs
 docker compose logs -f caddy      # TLS/proxy logs`}</code>
               </pre>
             </div>

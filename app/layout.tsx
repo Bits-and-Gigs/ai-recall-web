@@ -5,15 +5,15 @@ import "./globals.css";
 const geist = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "BrainWiz — Persistent memory for your AI assistant",
+  title: "AI Recall — Persistent memory for your AI assistant",
   description:
-    "Give your AI assistant a long-term memory. BrainWiz stores your thoughts locally on your machine and makes them searchable by Claude, ChatGPT, and other AI tools.",
+    "Give your AI assistant a long-term memory. AI Recall stores your thoughts locally on your machine and makes them searchable by Claude, ChatGPT, and other AI tools.",
   openGraph: {
-    title: "BrainWiz — Persistent memory for your AI assistant",
+    title: "AI Recall — Persistent memory for your AI assistant",
     description:
-      "Give your AI assistant a long-term memory. BrainWiz stores your thoughts locally and makes them searchable by any AI tool.",
-    url: "https://brainwiz.app",
-    siteName: "BrainWiz",
+      "Give your AI assistant a long-term memory. AI Recall stores your thoughts locally and makes them searchable by any AI tool.",
+    url: "https://airecall.app",
+    siteName: "AI Recall",
   },
 };
 

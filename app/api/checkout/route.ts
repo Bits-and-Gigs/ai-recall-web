@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
       : process.env.STRIPE_MONTHLY_PRICE_ID!;
 
   const stripe = getStripe();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://brainwiz.app";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://airecall.app";
 
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     subscription_data: { trial_period_days: 7 },
     success_url: `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${siteUrl}/#pricing`,
-    metadata: { product: "brainwiz", plan },
+    metadata: { product: "airecall", plan },
   });
 
   return NextResponse.json({ url: session.url });

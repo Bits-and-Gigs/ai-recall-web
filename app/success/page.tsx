@@ -31,7 +31,7 @@ export default function Success() {
           href="/"
           className="inline-block mt-6 text-sm text-gray-500 hover:text-gray-900 transition-colors"
         >
-          ← Back to brainwiz.app
+          ← Back to airecall.app
         </a>
       </div>
     </main>

@@ -31,7 +31,7 @@ const features = [
   {
     title: "7-day free trial",
     description:
-      "Try BrainWiz free for a week. Cancel anytime before the trial ends and you won't be charged.",
+      "Try AI Recall free for a week. Cancel anytime before the trial ends and you won't be charged.",
   },
 ];
 
@@ -40,12 +40,12 @@ export default function Home() {
     <main>
       {COMING_SOON && (
         <div className="bg-gray-900 text-white text-center text-sm py-2.5 px-4">
-          BrainWiz is not yet publicly available — launch coming soon.
+          AI Recall is not yet publicly available — launch coming soon.
         </div>
       )}
       <nav className="border-b border-gray-100 px-6 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <span className="font-semibold text-lg tracking-tight">BrainWiz</span>
+          <span className="font-semibold text-lg tracking-tight">AI Recall</span>
           <a href="#pricing" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
             Pricing
           </a>
@@ -59,7 +59,7 @@ export default function Home() {
             <br />a long-term memory
           </h1>
           <p className="text-xl text-gray-500 mb-10 leading-relaxed">
-            BrainWiz lets you capture thoughts, notes, and context so your AI
+            AI Recall lets you capture thoughts, notes, and context so your AI
             tools can search and use them automatically. Everything stays on
             your machine.
           </p>
@@ -85,12 +85,12 @@ export default function Home() {
           <ol className="space-y-8">
             {[
               {
-                title: "Install and start BrainWiz",
+                title: "Install and start AI Recall",
                 body: "Download the desktop app for Windows, macOS, or Linux. It sits in your system tray and runs a local MCP server.",
               },
               {
                 title: "Connect your AI tool",
-                body: "Add BrainWiz as an MCP server in Claude Desktop, Claude.ai, or any compatible client. Takes about 30 seconds.",
+                body: "Add AI Recall as an MCP server in Claude Desktop, Claude.ai, or any compatible client. Takes about 30 seconds.",
               },
               {
                 title: "Capture and search",

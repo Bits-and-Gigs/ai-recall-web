@@ -1,41 +1,41 @@
 const VERSION = "0.1.0";
-const BASE = `https://download.brainwiz.app/v${VERSION}`;
+const BASE = `https://download.airecall.app/v${VERSION}`;
 
 const platforms = [
   {
     name: "Windows",
     icon: "🪟",
     description: "Windows 10 or later (64-bit)",
-    filename: `brainwiz_${VERSION}_x64-setup.exe`,
+    filename: `airecall_${VERSION}_x64-setup.exe`,
     ext: ".exe",
     instructions: [
       "Download and run the installer",
       "Enter your license key when prompted",
-      "BrainWiz will appear in your system tray",
+      "AI Recall will appear in your system tray",
     ],
   },
   {
     name: "macOS",
     icon: "🍎",
     description: "macOS 11 or later (Intel + Apple Silicon)",
-    filename: `brainwiz_${VERSION}_universal.dmg`,
+    filename: `airecall_${VERSION}_universal.dmg`,
     ext: ".dmg",
     instructions: [
       "Download and open the DMG file",
-      "Drag BrainWiz to your Applications folder",
-      "Open BrainWiz and enter your license key",
+      "Drag AI Recall to your Applications folder",
+      "Open AI Recall and enter your license key",
     ],
   },
   {
     name: "Linux",
     icon: "🐧",
     description: "Ubuntu 22.04+ / Debian 11+ (64-bit)",
-    filename: `brainwiz_${VERSION}_amd64.deb`,
+    filename: `airecall_${VERSION}_amd64.deb`,
     ext: ".deb",
     instructions: [
       "Download the .deb package",
-      `Run: sudo dpkg -i brainwiz_${VERSION}_amd64.deb`,
-      "Launch BrainWiz from your applications menu",
+      `Run: sudo dpkg -i airecall_${VERSION}_amd64.deb`,
+      "Launch AI Recall from your applications menu",
     ],
   },
 ];
@@ -45,13 +45,13 @@ export default function Download() {
     <main className="min-h-screen bg-gray-50">
       <nav className="bg-white border-b border-gray-100 px-6 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <a href="/" className="font-semibold text-lg tracking-tight">BrainWiz</a>
+          <a href="/" className="font-semibold text-lg tracking-tight">AI Recall</a>
         </div>
       </nav>
 
       <div className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">Download BrainWiz</h1>
+          <h1 className="text-4xl font-bold mb-4">Download AI Recall</h1>
           <p className="text-gray-500 text-lg">Version {VERSION}</p>
         </div>
 
@@ -82,7 +82,7 @@ export default function Download() {
         <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
           <h2 className="text-xl font-semibold mb-2">Prefer self-hosting?</h2>
           <p className="text-gray-500 mb-4">
-            Deploy BrainWiz on your own Linux server using Docker. One compose file, five minutes.
+            Deploy AI Recall on your own Linux server using Docker. One compose file, five minutes.
           </p>
           <a href="/docs/docker-setup" className="text-gray-900 font-medium underline hover:no-underline">
             View the Docker setup guide →
