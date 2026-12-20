@@ -1,8 +1,8 @@
 import { randomUUID } from "crypto";
 
-/** Generate a license key in the form bw-<uuid> */
+/** Generate a license key in the form air-<uuid> */
 export function generateLicenseKey(): string {
-  return `bw-${randomUUID()}`;
+  return `air-${randomUUID()}`;
 }
 
 /** Register a license key with the relay's admin API */
