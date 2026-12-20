@@ -17,8 +17,8 @@ const platforms = [
   {
     name: "macOS",
     icon: "🍎",
-    description: "macOS 11 or later (Intel + Apple Silicon)",
-    filename: `airecall_${VERSION}_universal.dmg`,
+    description: "macOS 14 or later (Apple Silicon)",
+    filename: `airecall_${VERSION}_aarch64.dmg`,
     ext: ".dmg",
     instructions: [
       "Download and open the DMG file",
@@ -29,7 +29,7 @@ const platforms = [
   {
     name: "Linux",
     icon: "🐧",
-    description: "Ubuntu 22.04+ / Debian 11+ (64-bit)",
+    description: "Ubuntu 22.04+ / Debian 12+ (64-bit)",
     filename: `airecall_${VERSION}_amd64.deb`,
     ext: ".deb",
     instructions: [
