@@ -1,9 +1,11 @@
+import Link from "next/link";
+
 export default function DockerSetup() {
   return (
     <main className="min-h-screen bg-gray-50">
       <nav className="bg-white border-b border-gray-100 px-6 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <a href="/" className="font-semibold text-lg tracking-tight">AI Recall</a>
+          <Link href="/" className="font-semibold text-lg tracking-tight">AI Recall</Link>
         </div>
       </nav>
 

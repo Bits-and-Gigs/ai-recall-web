@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
-import { generateLicenseKey, activateLicenseKey } from "@/lib/license";
+import { activateLicenseKey, deactivateLicenseKey } from "@/lib/license";
 import { sendLicenseEmail } from "@/lib/email";
 
 function getStripe() {
@@ -22,23 +22,44 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: message }, { status: 400 });
   }
 
+  // Never log license keys or customer emails: Stripe IDs are enough to look them up.
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
+    if (session.metadata?.product !== "airecall") {
+      return NextResponse.json({ received: true, ignored: "not an AI Recall checkout" });
+    }
     const email = session.customer_details?.email;
+    const licenseKey = session.metadata?.license_key;
 
-    if (!email) {
-      console.error("No customer email in session", session.id);
-      return NextResponse.json({ error: "No email" }, { status: 400 });
+    if (!email || !licenseKey) {
+      console.error(`Checkout ${session.id} is missing ${!email ? "the customer email" : "license_key metadata"}`);
+      return NextResponse.json({ error: "Missing email or license key" }, { status: 400 });
     }
 
     try {
-      const licenseKey = generateLicenseKey();
+      // Both steps are safe to repeat: a webhook retry re-sends the same key.
       await activateLicenseKey(licenseKey);
       await sendLicenseEmail(email, licenseKey);
-      console.log(`License issued to ${email}: ${licenseKey}`);
+      console.log(`License issued for checkout ${session.id} (subscription ${session.subscription})`);
     } catch (err) {
-      console.error("Failed to issue license:", err);
+      console.error(`Failed to issue license for checkout ${session.id}:`, err);
       return NextResponse.json({ error: "License issuance failed" }, { status: 500 });
+    }
+  }
+
+  // Fires when the subscription actually ends: at the end of the paid period after a
+  // cancellation, when a trial ends unpaid, or after failed renewal payments run out.
+  if (event.type === "customer.subscription.deleted") {
+    const subscription = event.data.object as Stripe.Subscription;
+    const licenseKey = subscription.metadata?.license_key;
+    if (subscription.metadata?.product === "airecall" && licenseKey) {
+      try {
+        await deactivateLicenseKey(licenseKey);
+        console.log(`License revoked for subscription ${subscription.id}`);
+      } catch (err) {
+        console.error(`Failed to revoke license for subscription ${subscription.id}:`, err);
+        return NextResponse.json({ error: "License revocation failed" }, { status: 500 });
+      }
     }
   }
 

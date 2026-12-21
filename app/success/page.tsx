@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Success() {
   return (
     <main className="min-h-screen flex items-center justify-center px-6">
@@ -27,12 +29,12 @@ export default function Success() {
           Didn&apos;t get the email? Check your spam folder or reply and we&apos;ll
           resend it.
         </p>
-        <a
+        <Link
           href="/"
           className="inline-block mt-6 text-sm text-gray-500 hover:text-gray-900 transition-colors"
         >
           ← Back to airecall.app
-        </a>
+        </Link>
       </div>
     </main>
   );
