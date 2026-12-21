@@ -1,3 +1,4 @@
+import Link from "next/link";
 const VERSION = "0.1.0";
 const BASE = `https://download.airecall.app/v${VERSION}`;
 
@@ -6,8 +7,7 @@ const platforms = [
     name: "Windows",
     icon: "🪟",
     description: "Windows 10 or later (64-bit)",
-    filename: `airecall_${VERSION}_x64-setup.exe`,
-    ext: ".exe",
+    downloads: [{ label: "Download .exe", filename: `airecall_${VERSION}_x64-setup.exe` }],
     instructions: [
       "Download and run the installer",
       "Enter your license key when prompted",
@@ -18,8 +18,7 @@ const platforms = [
     name: "macOS",
     icon: "🍎",
     description: "macOS 14 or later (Apple Silicon)",
-    filename: `airecall_${VERSION}_aarch64.dmg`,
-    ext: ".dmg",
+    downloads: [{ label: "Download .dmg", filename: `airecall_${VERSION}_aarch64.dmg` }],
     instructions: [
       "Download and open the DMG file",
       "Drag AI Recall to your Applications folder",
@@ -29,13 +28,16 @@ const platforms = [
   {
     name: "Linux",
     icon: "🐧",
-    description: "Ubuntu 22.04+ / Debian 12+ (64-bit)",
-    filename: `airecall_${VERSION}_amd64.deb`,
-    ext: ".deb",
+    description: "Most 64-bit distributions",
+    downloads: [
+      { label: "Download AppImage", filename: `airecall_${VERSION}_amd64.AppImage` },
+      { label: ".deb package (no auto-updates)", filename: `airecall_${VERSION}_amd64.deb`, secondary: true },
+    ],
     instructions: [
-      "Download the .deb package",
-      `Run: sudo dpkg -i airecall_${VERSION}_amd64.deb`,
-      "Launch AI Recall from your applications menu",
+      "Download the AppImage",
+      `Make it executable: chmod +x airecall_${VERSION}_amd64.AppImage`,
+      "Run it and enter your license key",
+      "Prefer a package? The .deb works on Ubuntu 22.04+ and Debian 12+, but you install new versions yourself",
     ],
   },
 ];
@@ -45,14 +47,17 @@ export default function Download() {
     <main className="min-h-screen bg-gray-50">
       <nav className="bg-white border-b border-gray-100 px-6 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <a href="/" className="font-semibold text-lg tracking-tight">AI Recall</a>
+          <Link href="/" className="font-semibold text-lg tracking-tight">AI Recall</Link>
         </div>
       </nav>
 
       <div className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-4">Download AI Recall</h1>
-          <p className="text-gray-500 text-lg">Version {VERSION}</p>
+          <p className="text-gray-500 text-lg">
+            Version {VERSION} · Updates install automatically ·{" "}
+            <Link href="/changelog" className="underline hover:no-underline">What&apos;s new</Link>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
@@ -69,12 +74,27 @@ export default function Download() {
                   </li>
                 ))}
               </ol>
-              <a
-                href={`${BASE}/${p.filename}`}
-                className="block text-center bg-gray-900 text-white py-3 rounded-lg font-medium hover:bg-gray-700 transition-colors"
-              >
-                Download {p.ext}
-              </a>
+              <div className="space-y-2">
+                {p.downloads.map((d) =>
+                  "secondary" in d && d.secondary ? (
+                    <a
+                      key={d.filename}
+                      href={`${BASE}/${d.filename}`}
+                      className="block text-center text-sm text-gray-500 underline hover:text-gray-900"
+                    >
+                      {d.label}
+                    </a>
+                  ) : (
+                    <a
+                      key={d.filename}
+                      href={`${BASE}/${d.filename}`}
+                      className="block text-center bg-gray-900 text-white py-3 rounded-lg font-medium hover:bg-gray-700 transition-colors"
+                    >
+                      {d.label}
+                    </a>
+                  ),
+                )}
+              </div>
             </div>
           ))}
         </div>

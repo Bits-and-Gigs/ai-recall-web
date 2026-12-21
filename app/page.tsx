@@ -1,3 +1,4 @@
+import Link from "next/link";
 import BuyButton from "@/components/BuyButton";
 
 const COMING_SOON = true;
@@ -177,6 +178,11 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-gray-100 px-6 py-8 text-center text-sm text-gray-400">
+        <p className="mb-2">
+          <Link href="/download" className="hover:text-gray-600">Download</Link>
+          <span className="mx-2">·</span>
+          <Link href="/changelog" className="hover:text-gray-600">Changelog</Link>
+        </p>
         <p>© {new Date().getFullYear()} Bits and Gigs LLC. All rights reserved.</p>
       </footer>
     </main>
