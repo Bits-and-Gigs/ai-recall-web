@@ -3,6 +3,11 @@ import Stripe from "stripe";
 import { activateLicenseKey, deactivateLicenseKey } from "@/lib/license";
 import { sendLicenseEmail } from "@/lib/email";
 
+// Statuses that keep a working key. past_due keeps it during Stripe's payment retries;
+// unpaid, paused, canceled and incomplete_expired revoke it. If an unpaid or paused
+// subscription becomes active again, the same key is re-activated.
+const ACTIVE_STATUSES = new Set<Stripe.Subscription.Status>(["active", "trialing", "past_due"]);
+
 function getStripe() {
   if (!process.env.STRIPE_SECRET_KEY) throw new Error("STRIPE_SECRET_KEY is not set");
   return new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -37,6 +42,16 @@ export async function POST(req: NextRequest) {
     }
 
     try {
+      // A late or retried delivery must not revive a subscription that has since ended.
+      const subscriptionId =
+        typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
+      if (subscriptionId) {
+        const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+        if (!ACTIVE_STATUSES.has(subscription.status)) {
+          console.log(`Checkout ${session.id}: subscription is ${subscription.status}, not issuing`);
+          return NextResponse.json({ received: true });
+        }
+      }
       // Both steps are safe to repeat: a webhook retry re-sends the same key.
       await activateLicenseKey(licenseKey);
       await sendLicenseEmail(email, licenseKey);
@@ -47,18 +62,24 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // Fires when the subscription actually ends: at the end of the paid period after a
-  // cancellation, when a trial ends unpaid, or after failed renewal payments run out.
-  if (event.type === "customer.subscription.deleted") {
-    const subscription = event.data.object as Stripe.Subscription;
-    const licenseKey = subscription.metadata?.license_key;
-    if (subscription.metadata?.product === "airecall" && licenseKey) {
+  // Keep the key in step with the subscription's status. "updated" covers pauses, unpaid
+  // invoices and reactivation; "deleted" is the end of the subscription (end of the paid
+  // period after a cancellation, an unpaid trial, or failed renewals running out).
+  if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
+    const snapshot = event.data.object as Stripe.Subscription;
+    const licenseKey = snapshot.metadata?.license_key;
+    if (snapshot.metadata?.product === "airecall" && licenseKey) {
       try {
-        await deactivateLicenseKey(licenseKey);
-        console.log(`License revoked for subscription ${subscription.id}`);
+        // Events can arrive out of order (a late "updated: active" after "deleted"), so act
+        // on the subscription's current status rather than the event's snapshot.
+        const subscription = await stripe.subscriptions.retrieve(snapshot.id);
+        const active = ACTIVE_STATUSES.has(subscription.status);
+        if (active) await activateLicenseKey(licenseKey);
+        else await deactivateLicenseKey(licenseKey);
+        console.log(`License ${active ? "active" : "revoked"} for subscription ${subscription.id} (${subscription.status})`);
       } catch (err) {
-        console.error(`Failed to revoke license for subscription ${subscription.id}:`, err);
-        return NextResponse.json({ error: "License revocation failed" }, { status: 500 });
+        console.error(`Failed to update license for subscription ${snapshot.id}:`, err);
+        return NextResponse.json({ error: "License update failed" }, { status: 500 });
       }
     }
   }
