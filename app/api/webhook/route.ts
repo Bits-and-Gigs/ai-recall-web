@@ -51,6 +51,11 @@ export async function POST(req: NextRequest) {
           console.log(`Checkout ${session.id}: subscription is ${subscription.status}, not issuing`);
           return NextResponse.json({ received: true });
         }
+        // Nor bring back a key that support has since replaced (/api/admin/replace-key).
+        if (subscription.metadata?.license_key && subscription.metadata.license_key !== licenseKey) {
+          console.log(`Checkout ${session.id}: the subscription's key was replaced, not re-issuing the original`);
+          return NextResponse.json({ received: true });
+        }
       }
       // Both steps are safe to repeat: a webhook retry re-sends the same key.
       await activateLicenseKey(licenseKey);
@@ -72,10 +77,13 @@ export async function POST(req: NextRequest) {
       try {
         // Events can arrive out of order (a late "updated: active" after "deleted"), so act
         // on the subscription's current status rather than the event's snapshot.
+        // The key comes from the current subscription too: a late event from before a key
+        // replacement must not re-activate the old key.
         const subscription = await stripe.subscriptions.retrieve(snapshot.id);
+        const currentKey = subscription.metadata?.license_key || licenseKey;
         const active = ACTIVE_STATUSES.has(subscription.status);
-        if (active) await activateLicenseKey(licenseKey);
-        else await deactivateLicenseKey(licenseKey);
+        if (active) await activateLicenseKey(currentKey);
+        else await deactivateLicenseKey(currentKey);
         console.log(`License ${active ? "active" : "revoked"} for subscription ${subscription.id} (${subscription.status})`);
       } catch (err) {
         console.error(`Failed to update license for subscription ${snapshot.id}:`, err);
