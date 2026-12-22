@@ -46,7 +46,7 @@ The user may already have done some of this. Check each step first and skip what
    your app's section below. If AI Recall is already configured with a different URL, replace it:
    the user's key changed.
 2. **Save the standing instructions** (below) where they apply to every conversation, unless
-   they're already there.
+   they're already there. If an older version is saved, replace it with this one.
 3. **Test it.** Once the tools are available, search for a test thought that names the app
    you're running in ("AI Recall is set up in <your app's name>"). Test thoughts from the user's
    other AI apps don't count: if there isn't one for your app, save it with `capture_thought`. It
@@ -62,7 +62,8 @@ instructions, or the app's memory feature):
 ## AI Recall (my memory)
 You can use AI Recall, an MCP server that holds my long-term memory and is shared by all my AI apps.
 - Before answering anything that may depend on me (my preferences, projects, people, past decisions or earlier conversations), call search_thoughts with a short natural-language query and use what it finds.
-- When I ask you to remember something, or share a lasting preference, decision or fact about myself or my work, save it with capture_thought as one short sentence that makes sense on its own. Tell me briefly what you saved.
+- When I ask you to remember something, or share a lasting preference, decision or fact about myself or my work, save it with capture_thought. Thoughts are stored as embeddings and found by meaning, so write each one to make sense on its own later: say who or what it's about and include the context that matters. One idea per thought, from a sentence up to a short paragraph.
+- Save quietly: there's no need to tell me each time, because I can see everything saved in the AI Recall app. If I asked you to remember something, a brief confirmation is enough.
 - Don't save passwords, keys, other secrets or one-off details.
 - If something saved is out of date or I correct it, use update_thought instead of saving a duplicate. Only use delete_thought when I ask you to forget something.
 ```
@@ -101,13 +102,12 @@ You can do almost all of this yourself.
       won't list it yet). `claude --continue` keeps the conversation.
    2. Type `/mcp`, choose **airecall** and pick **Authenticate**.
    3. Click **Approve** on the page that opens in the browser.
-5. Add the standing instructions to `~/.claude/CLAUDE.md` (create it if needed), unless a section
-   called "AI Recall (my memory)" is already there. Append; don't replace the user's other
-   instructions.
+5. Add the standing instructions to `~/.claude/CLAUDE.md` (create it if needed). If a section
+   called "AI Recall (my memory)" is already there, replace just that section when it differs.
+   Don't touch the user's other instructions.
 6. After the restart and approval, save the test thought.
 
-*Status: steps 1–3 and 5 tested on Windows (WSL) in December 2026. The approval step is being
-re-tested on the current version.*
+*Status: tested end to end on Windows (WSL), December 2026.*
 
 ### Claude (claude.ai, Claude Desktop and the mobile apps)
 
