@@ -24,6 +24,11 @@ const platforms = [
       "Drag AI Recall to your Applications folder",
       "Open AI Recall and enter your license key",
     ],
+    // Remove once macOS notarization is on (MACOS_NOTARIZE=true in ai-recall).
+    note: {
+      title: "One extra step on first launch",
+      body: "Apple's notarization of AI Recall is still pending. The app is signed by us, but macOS blocks it the first time you open it. Go to System Settings → Privacy & Security, scroll down and click Open Anyway. You only need to do this once.",
+    },
   },
   {
     name: "Linux",
@@ -74,6 +79,12 @@ export default function Download() {
                   </li>
                 ))}
               </ol>
+              {"note" in p && p.note && (
+                <div className="text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-3 mb-6">
+                  <p className="font-medium mb-1">{p.note.title}</p>
+                  <p>{p.note.body}</p>
+                </div>
+              )}
               <div className="space-y-2">
                 {p.downloads.map((d) =>
                   "secondary" in d && d.secondary ? (
