@@ -8,6 +8,13 @@ function getStripe() {
 }
 
 export async function POST(req: NextRequest) {
+  // Closed unless explicitly opened. The "coming soon" homepage only disables the button,
+  // so without this anyone could POST here, pay a sandbox checkout with a test card and
+  // get a working license key. Set CHECKOUT_ENABLED=true in Vercel at go-live.
+  if (process.env.CHECKOUT_ENABLED !== "true") {
+    return NextResponse.json({ error: "Checkout is not open yet" }, { status: 503 });
+  }
+
   const { plan } = await req.json();
   const priceId =
     plan === "annual"
