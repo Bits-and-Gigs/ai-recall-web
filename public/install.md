@@ -47,9 +47,10 @@ The user may already have done some of this. Check each step first and skip what
    the user's key changed.
 2. **Save the standing instructions** (below) where they apply to every conversation, unless
    they're already there.
-3. **Test it.** Once the tools are available, search for a thought like "AI Recall is set up in
-   <app name>". If there isn't one, save it with `capture_thought`. It appears in the AI Recall
-   app within a few seconds. If the tools aren't available yet, tell the user what to restart or
+3. **Test it.** Once the tools are available, search for a test thought that names the app
+   you're running in ("AI Recall is set up in <your app's name>"). Test thoughts from the user's
+   other AI apps don't count: if there isn't one for your app, save it with `capture_thought`. It
+   appears in the AI Recall app within a few seconds. If the tools aren't available yet, tell the user what to restart or
    approve, and to ask you for the test thought afterwards.
 
 ## Standing instructions
