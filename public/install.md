@@ -1,0 +1,186 @@
+# Set up AI Recall
+
+> Instructions for an AI assistant setting up AI Recall for its user. Follow the steps for the app
+> you're running in, do what you can yourself, and tell the user exactly what they need to do for
+> the rest. People are welcome to read it too.
+
+AI Recall is a long-term memory that all of a person's AI apps share. It runs on their own
+computer (or their own server) and reaches AI apps over MCP. Their thoughts are stored and searched
+locally.
+
+## What you need from the user
+
+**Their MCP URL.** It's in the AI Recall app: the "Copy setup prompt" button includes it, and
+"Copy MCP URL" copies it on its own. It usually looks like:
+
+```
+https://relay.airecall.app/air-xxxxxxxx-xxxxxxxx-xxxxxxxx/mcp
+```
+
+- **The URL works like a password.** Never put it in a file that's shared or committed to a
+  repository (project-level MCP configs such as `.mcp.json` usually are). Use the user-level or
+  global configuration. Don't repeat it back unless a step needs it.
+- If it starts with `http://127.0.0.1` or `http://localhost`, AI Recall is in local mode: it only
+  works for apps on the same computer.
+- If the user runs AI Recall on their own server (Docker), the URL comes from that server's page.
+- If you don't have the URL, ask the user to click "Copy setup prompt" in the AI Recall app and
+  paste it to you. Don't guess it.
+
+## How connecting works
+
+- Remote MCP server, Streamable HTTP transport. Nothing to install and no API key.
+- **The first time an app connects, AI Recall asks the user to approve it in their browser.** The
+  app may show this as "needs authentication", "sign in" or "connect". The user clicks **Approve**
+  on the "Connect to AI Recall" page. Each app is approved once.
+- **A newly added server usually only appears after a restart, or in a new conversation or
+  session.** If AI Recall's tools aren't available to you right after adding it, that's expected.
+- The AI Recall app must be running on the user's computer (it starts at sign-in by default). If
+  they quit it from the tray or menu bar icon, AI apps can't reach it until they open it again.
+
+## The steps (safe to repeat)
+
+The user may already have done some of this. Check each step first and skip what's done.
+
+1. **Connect the server.** First check whether AI Recall's tools (`search_thoughts`,
+   `capture_thought`) are already available to you. If they are, go to step 2. Otherwise follow
+   your app's section below. If AI Recall is already configured with a different URL, replace it:
+   the user's key changed.
+2. **Save the standing instructions** (below) where they apply to every conversation, unless
+   they're already there.
+3. **Test it.** Once the tools are available, search for a thought like "AI Recall is set up in
+   <app name>". If there isn't one, save it with `capture_thought`. It appears in the AI Recall
+   app within a few seconds. If the tools aren't available yet, tell the user what to restart or
+   approve, and to ask you for the test thought afterwards.
+
+## Standing instructions
+
+Save this as the user's standing instructions (user-level CLAUDE.md, user rules, custom
+instructions, or the app's memory feature):
+
+```markdown
+## AI Recall (my memory)
+You can use AI Recall, an MCP server that holds my long-term memory and is shared by all my AI apps.
+- Before answering anything that may depend on me (my preferences, projects, people, past decisions or earlier conversations), call search_thoughts with a short natural-language query and use what it finds.
+- When I ask you to remember something, or share a lasting preference, decision or fact about myself or my work, save it with capture_thought as one short sentence that makes sense on its own. Tell me briefly what you saved.
+- Don't save passwords, keys, other secrets or one-off details.
+- If something saved is out of date or I correct it, use update_thought instead of saving a duplicate. Only use delete_thought when I ask you to forget something.
+```
+
+## The tools
+
+| Tool | What it does |
+|---|---|
+| `search_thoughts` | Finds saved thoughts by meaning, not just exact words |
+| `capture_thought` | Saves a thought |
+| `update_thought` | Changes a saved thought |
+| `delete_thought` | Deletes a thought |
+| `browse_recent` | Lists the most recently saved thoughts |
+
+## App by app
+
+Menus change often. If what you see doesn't match, tell the user what to look for (usually
+Connectors, Integrations, Tools or MCP servers) rather than guessing.
+
+### Claude Code
+
+You can do almost all of this yourself.
+
+1. Check: `claude mcp get airecall`. If it exists with the same URL, skip to step 3.
+   If the URL differs, remove it first: `claude mcp remove airecall --scope user`.
+2. Add it for all projects:
+   ```
+   claude mcp add --transport http --scope user airecall <MCP URL>
+   ```
+   This writes to the user's `~/.claude.json`, not to the project. Don't use `--scope project`,
+   which writes `.mcp.json` into the repository.
+3. `claude mcp list` will show `airecall … ! Needs authentication` until the user approves it.
+   That's expected, not an error.
+4. Tell the user, in this order:
+   1. Start a new Claude Code session (servers load at startup, so `/mcp` in the current session
+      won't list it yet). `claude --continue` keeps the conversation.
+   2. Type `/mcp`, choose **airecall** and pick **Authenticate**.
+   3. Click **Approve** on the page that opens in the browser.
+5. Add the standing instructions to `~/.claude/CLAUDE.md` (create it if needed), unless a section
+   called "AI Recall (my memory)" is already there. Append; don't replace the user's other
+   instructions.
+6. After the restart and approval, save the test thought.
+
+*Status: steps 1–3 and 5 tested on Windows (WSL) in December 2026. The approval step is being
+re-tested on the current version.*
+
+### Claude (claude.ai, Claude Desktop and the mobile apps)
+
+The user adds it as a custom connector; you can't do this for them.
+
+1. Settings → **Connectors** → **Add custom connector**.
+2. Name: `AI Recall`. URL: their MCP URL. Then **Add**.
+3. Click **Connect** and approve AI Recall in the browser.
+4. In a chat, make sure AI Recall is turned on (the tools or connectors menu in the message box).
+
+Standing instructions: Settings → Profile → the box for personal preferences.
+
+*Status: worked on an earlier version; not yet re-tested on the current version. Custom connectors
+may depend on the user's plan.*
+
+### ChatGPT
+
+The user adds it; you can't do this for them.
+
+1. Settings → **Apps & Connectors** (custom MCP connectors may need **Developer mode**, under
+   Advanced, and may depend on the user's plan).
+2. Create a connector with their MCP URL and approve AI Recall in the browser.
+3. Turn it on for the chat.
+
+Standing instructions: Settings → Personalization → Custom instructions.
+
+*Status: not yet tested.*
+
+### Cursor
+
+If you can edit files, add it to the user's global `~/.cursor/mcp.json` (not the project's
+`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "airecall": { "url": "<MCP URL>" }
+  }
+}
+```
+
+Keep any servers already in the file. Then the user opens Cursor Settings → MCP, checks that
+airecall is on, and signs in or approves it if asked.
+
+Standing instructions: Cursor Settings → Rules → User Rules.
+
+*Status: not yet tested.*
+
+### VS Code (GitHub Copilot)
+
+Command Palette → **MCP: Add Server** → HTTP → paste the MCP URL → name it `airecall` → choose
+the user/global configuration, not the workspace. Approve AI Recall in the browser when asked.
+
+Standing instructions: user-level Copilot custom instructions.
+
+*Status: not yet tested.*
+
+### Other apps
+
+Any app that supports remote MCP servers over Streamable HTTP, with OAuth sign-in, should work:
+add a server with the MCP URL at the user or global level, then approve it in the browser.
+
+## Troubleshooting
+
+- **"Needs authentication", "sign in required", or a 401 error:** normal before the first
+  approval. Use the app's sign-in or authenticate action, then click Approve in the browser.
+- **The tools don't appear after adding the server:** restart the app or start a new
+  conversation or session.
+- **It connected before but stopped working:** check that the AI Recall app is running (tray or
+  menu bar icon). If the user replaced their license key, their MCP URL changed: update the server
+  in each app.
+- **The approval page shows an error instead of an Approve button:** AI Recall can't be reached.
+  Usually the app isn't running or hasn't connected yet: the user should open it, wait for
+  "Relay connected", and try again. If that doesn't help, their license key may have been replaced
+  (the URL changed) or their subscription ended; the app shows which.
+- **Something else:** the AI Recall app's Settings has "Show setup guide". Support:
+  support@airecall.app.

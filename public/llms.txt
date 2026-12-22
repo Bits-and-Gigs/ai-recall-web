@@ -1,0 +1,20 @@
+# AI Recall
+
+> AI Recall is a long-term memory that all of a person's AI apps share (Claude, ChatGPT, Claude Code, Cursor and others). It runs on their own computer or server and connects to AI apps over MCP; thoughts are stored and searched locally.
+
+If you're an AI assistant asked to set up AI Recall, follow the install guide. You'll need the user's MCP URL from the AI Recall app; it works like a password.
+
+## Docs
+
+- [Install guide for AI assistants](https://airecall.app/install.md): connect AI Recall to Claude Code, Claude, ChatGPT, Cursor, VS Code and other MCP apps; standing instructions; troubleshooting
+- [Run AI Recall on your own server](https://airecall.app/docs/docker-setup): Docker setup
+
+## Product
+
+- [Home](https://airecall.app/)
+- [Download](https://airecall.app/download): Windows, macOS and Linux
+- [Changelog](https://airecall.app/changelog)
+
+## Support
+
+- Email: support@airecall.app
