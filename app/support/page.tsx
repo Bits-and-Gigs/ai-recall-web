@@ -71,7 +71,7 @@ const fixes: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "I shared my MCP URL by mistake",
-    a: <>Your MCP URL works like a password. Email us and we&apos;ll replace your license key, which gives you a new URL and stops the old one working. Your memories aren&apos;t affected.</>,
+    a: <>Nobody can use it to see your memories unless you click Allow in AI Recall. To stop others from asking, open Settings in AI Recall and choose &ldquo;Change my MCP URL&rdquo;. It&apos;s free, and your license and memories stay the same. Then add the new URL to your AI apps.</>,
   },
 ];
 
