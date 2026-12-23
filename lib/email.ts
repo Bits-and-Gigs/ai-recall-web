@@ -8,6 +8,7 @@ function getResend() {
 export async function sendLicenseEmail(to: string, licenseKey: string): Promise<void> {
   await getResend().emails.send({
     from: process.env.RESEND_FROM || "AI Recall <licenses@airecall.app>",
+    replyTo: "support@airecall.app",
     to,
     subject: "Your AI Recall license key",
     html: `
@@ -30,7 +31,7 @@ export async function sendLicenseEmail(to: string, licenseKey: string): Promise<
         </ul>
 
         <p style="color: #999; font-size: 12px; margin-top: 48px; border-top: 1px solid #eee; padding-top: 16px;">
-          Questions? Reply to this email and we'll help you out.
+          Questions or problems? Reply to this email, or see <a href="https://airecall.app/support" style="color: #999;">airecall.app/support</a>.
         </p>
       </div>
     `,

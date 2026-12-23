@@ -119,6 +119,11 @@ export default function Download() {
             View the Docker setup guide →
           </a>
         </div>
+
+        <p className="text-center text-gray-500 mt-10">
+          Trouble installing or using AI Recall?{" "}
+          <Link href="/support" className="underline hover:no-underline">Get help or report a problem</Link>
+        </p>
       </div>
     </main>
   );

@@ -183,5 +183,7 @@ add a server with the MCP URL at the user or global level, then approve it in th
   Usually the app isn't running or hasn't connected yet: the user should open it, wait for
   "Relay connected", and try again. If that doesn't help, their license key may have been replaced
   (the URL changed) or their subscription ended; the app shows which.
-- **Something else:** the AI Recall app's Settings has "Show setup guide". Support:
-  support@airecall.app.
+- **Something else:** the AI Recall app's Settings has "Show setup guide". Common fixes and how
+  to report a problem: https://airecall.app/support. In the app, Settings → "Report a problem"
+  (or the tray or menu bar icon → "Report a problem…") starts an email with the details support
+  needs. Support: support@airecall.app.

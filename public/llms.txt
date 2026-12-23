@@ -17,4 +17,5 @@ If you're an AI assistant asked to set up AI Recall, follow the install guide. Y
 
 ## Support
 
+- [Support and common fixes](https://airecall.app/support): reporting a problem, where the log file is, common fixes
 - Email: support@airecall.app

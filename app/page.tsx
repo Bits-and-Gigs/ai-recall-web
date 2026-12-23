@@ -182,6 +182,8 @@ export default function Home() {
           <Link href="/download" className="hover:text-gray-600">Download</Link>
           <span className="mx-2">·</span>
           <Link href="/changelog" className="hover:text-gray-600">Changelog</Link>
+          <span className="mx-2">·</span>
+          <Link href="/support" className="hover:text-gray-600">Support</Link>
         </p>
         <p>© {new Date().getFullYear()} Bits and Gigs LLC. All rights reserved.</p>
       </footer>
