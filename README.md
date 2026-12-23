@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Recall website
 
-## Getting Started
-
-First, run the development server:
+The site at [airecall.app](https://airecall.app): Next.js on Vercel, plus the Stripe checkout and webhook that hand out license keys. A push to `main` goes live.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.local.example` to `.env.local` to work on checkout. The pages don't need it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+|---|---|
+| Coming soon switch, prices, app version, support address | `lib/site.ts` |
+| Supported AI apps: test status, notes and setup steps | `lib/apps.ts` |
+| Install guide for AI agents, and the note people add to their AI app | `public/install.md` |
+| Colors, type and components | `app/globals.css` |
 
-## Learn More
+## Before launch
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `COMING_SOON = false` in `lib/site.ts` turns on the buy buttons and download links.
+- `CHECKOUT_ENABLED=true` in Vercel opens checkout itself. Until then `/api/checkout` answers 503, whatever the pages show.
+- `PRIVACY_IS_DRAFT = false` in `lib/site.ts`, once the policy has been reviewed.

@@ -1,41 +1,28 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import PageHead from "@/components/PageHead";
+import { SUPPORT_EMAIL } from "@/lib/site";
+
+export const metadata: Metadata = { title: "You're all set", robots: { index: false } };
 
 export default function Success() {
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
-      <div className="max-w-md w-full text-center">
-        <div className="text-5xl mb-6">🎉</div>
-        <h1 className="text-3xl font-bold mb-4">You&apos;re all set!</h1>
-        <p className="text-gray-500 mb-8 leading-relaxed">
-          Your license key is on its way to your inbox. Check your email and
-          follow the instructions to get started.
-        </p>
-        <div className="bg-gray-50 rounded-xl p-6 text-left space-y-4 text-sm text-gray-600">
-          <p className="font-medium text-gray-900">Next steps:</p>
-          <ol className="space-y-3 list-decimal list-inside">
-            <li>Check your email for your license key</li>
-            <li>
-              <strong>Desktop app:</strong> download the installer for your
-              platform and enter the key when prompted
-            </li>
-            <li>
-              <strong>Self-hosted:</strong> follow the Docker setup guide and
-              set <code className="bg-gray-200 px-1 rounded">LICENSE_KEY</code>{" "}
-              in your <code className="bg-gray-200 px-1 rounded">.env</code>
-            </li>
-          </ol>
+    <section className="band">
+      <div className="wrap">
+        <PageHead title="You're all set">Your license key is on its way to your inbox. Here&apos;s what to do next.</PageHead>
+        <ol className="steps">
+          <li><h3>Install AI Recall</h3><p>Download it for your computer and open it.</p></li>
+          <li><h3>Paste in your license key</h3><p>It&apos;s in the email called &ldquo;Your AI Recall license key&rdquo;.</p></li>
+          <li><h3>Connect an AI app</h3><p>Click Copy setup prompt in AI Recall and paste it into your AI app.</p></li>
+        </ol>
+        <div className="btns" style={{ marginTop: 40 }}>
+          <Link className="btn btn--primary" href="/download">Download AI Recall</Link>
+          <Link className="btn btn--secondary" href="/docs/docker-setup">Set it up on a server</Link>
         </div>
-        <p className="text-sm text-gray-400 mt-8">
-          Didn&apos;t get the email? Check your spam folder or reply and we&apos;ll
-          resend it.
+        <p className="small" style={{ marginTop: 24 }}>
+          No email after a few minutes? Check your spam folder, then write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
         </p>
-        <Link
-          href="/"
-          className="inline-block mt-6 text-sm text-gray-500 hover:text-gray-900 transition-colors"
-        >
-          ← Back to airecall.app
-        </Link>
       </div>
-    </main>
+    </section>
   );
 }

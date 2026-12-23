@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { COMING_SOON, PRICE } from "@/lib/site";
 
-export default function BuyButton({ plan, variant = "dark", comingSoon = false }: { plan: "monthly" | "annual"; variant?: "dark" | "light"; comingSoon?: boolean }) {
+export default function BuyButton({ plan, primary = false }: { plan: "monthly" | "annual"; primary?: boolean }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const className = `btn btn--wide ${primary ? "btn--primary" : "btn--secondary"}`;
 
   async function handleClick() {
     setLoading(true);
@@ -24,29 +26,14 @@ export default function BuyButton({ plan, variant = "dark", comingSoon = false }
     }
   }
 
-  const label = plan === "annual" ? "Start free trial — $96/yr" : "Start free trial — $10/mo";
-  const btnClass = variant === "light"
-    ? "w-full bg-white text-gray-900 py-4 rounded-lg font-medium hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-    : "w-full bg-gray-900 text-white py-4 rounded-lg font-medium hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
-
-  if (comingSoon) {
-    return (
-      <button disabled className={btnClass}>
-        Coming soon
-      </button>
-    );
-  }
+  if (COMING_SOON) return <button type="button" disabled className={className}>Coming soon</button>;
 
   return (
     <div>
-      <button
-        onClick={handleClick}
-        disabled={loading}
-        className={btnClass}
-      >
-        {loading ? "Redirecting to checkout…" : label}
+      <button type="button" onClick={handleClick} disabled={loading} className={className}>
+        {loading ? "Opening checkout…" : `Start free trial, then ${plan === "annual" ? `${PRICE.annual} a year` : `${PRICE.monthly} a month`}`}
       </button>
-      {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
     </div>
   );
 }

@@ -1,0 +1,20 @@
+/** Facts the pages share. Change them here, not in the pages. */
+
+// Before launch: every "buy" button is disabled, the banner shows and the installers aren't linked.
+// This only changes the pages. What really keeps checkout closed is CHECKOUT_ENABLED (see
+// app/api/checkout/route.ts), so set both at go-live.
+export const COMING_SOON = true;
+
+// The privacy policy shows a "draft" note and stays out of search engines until it's reviewed.
+export const PRIVACY_IS_DRAFT = true;
+
+export const SITE_URL = "https://airecall.app";
+export const SUPPORT_EMAIL = "support@airecall.app";
+export const RELAY_REPO = "https://github.com/Bits-and-Gigs/ai-recall-relay";
+
+/** The app version the download page links to. Must be a published release. */
+export const VERSION = "0.1.0";
+
+export const PRICE = { monthly: "$10", annual: "$96", annualPerMonth: "$8", trialDays: 7 };
+
+export const CTA = COMING_SOON ? "See pricing" : "Start free trial";

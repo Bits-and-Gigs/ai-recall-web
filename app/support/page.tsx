@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import PageHead from "@/components/PageHead";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Support · AI Recall",
+  title: "Support",
   description: "Report a problem with AI Recall, find your log file, and fixes for common problems.",
+  alternates: { canonical: "/support" },
 };
-
-const EMAIL = "support@airecall.app";
 
 const logLocations = [
   { os: "Windows", path: "%USERPROFILE%\\.airecall\\airecall.log" },
@@ -35,8 +36,8 @@ const fixes: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         In AI Recall, click <em>Copy setup prompt</em> and paste it into the AI app: it sets up what it
-        can and tells you the rest. Step-by-step instructions for each app are in the{" "}
-        <a href="/install.md" className="underline hover:no-underline">install guide</a>.
+        can and tells you the rest. Or follow the{" "}
+        <Link href="/setup#apps">steps for your app</Link>.
       </>
     ),
   },
@@ -44,10 +45,11 @@ const fixes: { q: string; a: React.ReactNode }[] = [
     q: "The Linux AppImage doesn't open",
     a: (
       <>
-        Make it executable (<code>chmod +x</code> on the file). AppImages also need FUSE 2, which newer
+        Make it executable (<code>chmod +x</code>{" "}
+        on the file). AppImages also need FUSE 2, which newer
         Ubuntu versions don&apos;t install by default: run <code>sudo apt install libfuse2t64</code>{" "}
         (Ubuntu 24.04 and later) or <code>sudo apt install libfuse2</code> (22.04). Or use the .deb
-        package from the <Link href="/download" className="underline hover:no-underline">download page</Link>.
+        package from the <Link href="/download">download page</Link>.
       </>
     ),
   },
@@ -77,72 +79,54 @@ const fixes: { q: string; a: React.ReactNode }[] = [
 
 export default function Support() {
   return (
-    <main className="min-h-screen bg-gray-50">
-      <nav className="bg-white border-b border-gray-100 px-6 py-4">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link href="/" className="font-semibold text-lg tracking-tight">AI Recall</Link>
+    <section className="band">
+      <div className="wrap wrap--text doc">
+        <PageHead title="Get help">Something not working? Try the common fixes below, or write to us.</PageHead>
+
+        <h2 style={{ margin: 0 }}>Common fixes</h2>
+        <div>
+          {fixes.map((f) => (
+            <details className="faq" key={f.q}>
+              <summary>{f.q}</summary>
+              <div><p>{f.a}</p></div>
+            </details>
+          ))}
         </div>
-      </nav>
 
-      <div className="max-w-2xl mx-auto px-6 py-16">
-        <h1 className="text-4xl font-bold mb-3">Support</h1>
-        <p className="text-gray-500 text-lg mb-12">Something not working? We&apos;re here to help.</p>
+        <h2>Report a problem</h2>
+        <p>
+          <b>From the app (easiest):</b> open Settings (the gear icon) and click <em>Report a problem</em>, or
+          choose <em>Report a problem…</em>{" "}
+          from AI Recall&apos;s tray or menu bar icon. It starts an email with
+          the details we need.
+        </p>
+        <p><b>Or email us</b> at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> with:</p>
+        <ul>
+          <li>what happened, and what you expected instead</li>
+          <li>the steps that make it happen, if you know them</li>
+          <li>your AI Recall version (Settings shows it) and your operating system</li>
+          <li>which AI app you were using, if it&apos;s about one</li>
+        </ul>
+        <div className="callout"><p>Please don&apos;t send your license key or MCP URL. We never need them to help you.</p></div>
 
-        <section className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm mb-12">
-          <h2 className="text-xl font-semibold mb-4">Report a problem</h2>
-          <p className="text-gray-600 mb-4">
-            <strong>From the app (easiest):</strong> open Settings (the gear icon) and click{" "}
-            <em>Report a problem</em>, or choose <em>Report a problem…</em> from AI Recall&apos;s tray or
-            menu bar icon. It starts an email with the details we need.
-          </p>
-          <p className="text-gray-600 mb-4">
-            <strong>Or email us</strong> at{" "}
-            <a href={`mailto:${EMAIL}`} className="font-medium text-gray-900 underline hover:no-underline">{EMAIL}</a>{" "}
-            with:
-          </p>
-          <ul className="list-disc pl-6 text-gray-600 space-y-1 mb-4">
-            <li>what happened, and what you expected instead</li>
-            <li>the steps that make it happen, if you know them</li>
-            <li>your AI Recall version (Settings shows it) and your operating system</li>
-            <li>which AI app you were using, if it&apos;s about one</li>
-          </ul>
-          <p className="text-sm text-gray-500">
-            Please don&apos;t send your license key or MCP URL: we never need them to help you.
-          </p>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-xl font-semibold mb-2">Your log file</h2>
-          <p className="text-gray-600 mb-4">
-            If we ask for it, attach this file to your email. It can contain error details, so look it over
-            first. It never contains your license key.
-          </p>
-          <div className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100">
-            {logLocations.map((l) => (
-              <div key={l.os} className="p-4">
-                <p className="text-sm font-medium text-gray-900 mb-1">{l.os}</p>
-                <code className="text-sm bg-gray-100 rounded px-2 py-1 break-all">{l.path}</code>
-                {l.tip && <p className="text-sm text-gray-500 mt-2">{l.tip}</p>}
-              </div>
-            ))}
-          </div>
-          <p className="text-sm text-gray-500 mt-3">
-            In the app, <em>Report a problem</em> has a link that opens this folder for you.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-semibold mb-4">Common problems</h2>
-          <div className="space-y-6">
-            {fixes.map((f) => (
-              <div key={f.q}>
-                <h3 className="font-medium text-gray-900 mb-1">{f.q}</h3>
-                <p className="text-gray-600 [&_code]:bg-gray-100 [&_code]:rounded [&_code]:px-1 [&_code]:text-sm">{f.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <h2>Your log file</h2>
+        <p>
+          If we ask for it, attach this file to your email. It can contain error details, so look it over first.
+          It never contains your license key. In the app, <em>Report a problem</em> has a link that opens this folder.
+        </p>
+        <div className="scroll">
+          <table>
+            <tbody>
+              {logLocations.map((l) => (
+                <tr key={l.os}>
+                  <th scope="row">{l.os}</th>
+                  <td><code>{l.path}</code>{l.tip && <p className="small">{l.tip}</p>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </main>
+    </section>
   );
 }

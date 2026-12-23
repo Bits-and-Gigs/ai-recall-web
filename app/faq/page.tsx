@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import PageHead from "@/components/PageHead";
+import { APPS } from "@/lib/apps";
+import { PRICE, RELAY_REPO, SUPPORT_EMAIL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Questions and answers",
+  description: "How AI Recall works, where your memories are stored, what it costs and which AI apps it works with.",
+  alternates: { canonical: "/faq" },
+};
+
+const mail = <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
+const working = APPS.filter((a) => a.level === "works").map((a) => a.name).join(", ");
+
+const groups: [string, [string, ReactNode][]][] = [
+  ["The basics", [
+    ["What is AI Recall?", <p key="a">A memory for your AI assistant that lasts between conversations. Your assistant saves what&apos;s worth keeping and can look it up again in any later chat.</p>],
+    ["Claude and ChatGPT already remember things. Why use this?", <p key="a">Their memory stays with that company and works in that one app. AI Recall keeps your memory on your own computer and shares it with every AI app you connect.</p>],
+    ["Which AI apps does it work with?", <p key="a">Apps that let you add an MCP server or custom connector. MCP is the open standard many AI apps use to plug in tools. Tested on the current version so far: {working}. <Link href="/pricing#apps">See the status of each app</Link>.</p>],
+    ["Do I need to tell my assistant how to use it?", <p key="a">The setup prompt does that for you: it asks your AI app to keep a short note about when to look things up and what to save. <Link href="/setup">See the note</Link>.</p>],
+  ]],
+  ["Setup and devices", [
+    ["Do I need to be technical?", <p key="a">Not for the desktop app. You install it, paste in your license key, copy a prompt into your AI app and click Allow. The server version is for people who are comfortable with Docker.</p>],
+    ["Should I get the desktop app or the server version?", <p key="a">Most people should get the desktop app. Choose the server version if you want your memory available around the clock and already run a server. <Link href="/download#compare">Compare them</Link>.</p>],
+    ["Which computers does the desktop app run on?", <p key="a">Windows 10 or later (64-bit), macOS 14 or later on Apple Silicon, and most 64-bit Linux distributions.</p>],
+    ["Does my computer need to stay on?", <p key="a">With the desktop app, yes. Your AI apps reach your memory through it, so it has to be running. It starts when you sign in, and closing the window leaves it running in the background.</p>],
+    ["Does it work on my phone?", <p key="a">AI Recall runs on a computer or server, not on a phone. Anthropic says connectors you add to your account also work in Claude&apos;s phone apps, but we haven&apos;t tested that yet.</p>],
+    ["What if someone gets my MCP URL?", <>
+      <p>With the desktop app, they still can&apos;t read anything unless you click Allow on your computer. To stop them asking, open Settings and choose Change my MCP URL. It&apos;s free, and your license and memories stay the same.</p>
+      <p>With the server version, the URL works like a password. Delete the <code>server_token</code> file in the data folder and restart the server to get a new one.</p>
+    </>],
+  ]],
+  ["Your memories", [
+    ["Where are my memories stored?", <p key="a">On the machine that runs AI Recall. The desktop app keeps them in a folder called <code>.airecall</code> in your home folder. The server version keeps them on your server.</p>],
+    ["Can you see my memories?", <p key="a">We don&apos;t store them. With the desktop app, requests from cloud AI apps pass through our relay, which can technically see them on the way but never logs or stores what&apos;s in them. <a href={RELAY_REPO}>The relay&apos;s code is public</a>. With the server version, they don&apos;t pass through us at all. <Link href="/privacy">More about privacy</Link>.</p>],
+    ["Can the company behind my AI app see them?", <p key="a">It sees the ones your assistant looks up or saves, because they become part of that chat. It can&apos;t see the rest.</p>],
+    ["Can I see, edit or delete what's been saved?", <p key="a">Yes, all of it, in the AI Recall app. You can also ask your assistant to update or forget something.</p>],
+    ["How many memories can it hold?", <p key="a">There&apos;s no set limit. In our test on a Windows PC, looking through 10,000 memories took about a twentieth of a second, and 100,000 took under a second.</p>],
+    ["How do I back them up?", <p key="a">Quit AI Recall, then copy the whole <code>.airecall</code> folder. Don&apos;t copy just one file from it, because recent memories can be in the others. Keep the copy private, since it also holds your license key.</p>],
+    ["What happens if I uninstall?", <p key="a">Your memories stay on your computer, so you can&apos;t lose them by accident. To remove them too, delete the <code>.airecall</code> folder in your home folder.</p>],
+  ]],
+  ["Buying and updates", [
+    ["How much does it cost?", <p key="a">{PRICE.monthly} a month, or {PRICE.annual} a year, which works out to {PRICE.annualPerMonth} a month. The first {PRICE.trialDays} days are free. Starting the trial takes a card, and you won&apos;t be charged if you cancel before it ends.</p>],
+    ["What does my subscription cover?", <p key="a">One running copy, either the desktop app or the server version. You can move it to another computer whenever you like, and connect as many AI apps as you want.</p>],
+    ["Can I get a refund, or cancel?", <p key="a">Yes to both. Email {mail} within 30 days of your first payment for a full refund, once per customer. You can cancel at any time and keep access until the end of the period you&apos;ve paid for.</p>],
+    ["Is there a plan for teams or companies?", <p key="a">Not yet. For now the plan is for individual use. Team and business plans are coming, and businesses will need one once they&apos;re available.</p>],
+    ["How do updates work?", <p key="a">The desktop app updates itself, and you can turn that off in Settings. The Linux .deb package is the exception: you install new versions yourself. The server version updates with one Docker command.</p>],
+    ["How do I get help?", <p key="a">Start with the <Link href="/support">support page</Link>, or email {mail}.</p>],
+  ]],
+];
+
+export default function Faq() {
+  return (
+    <section className="band">
+      <div className="wrap wrap--text">
+        <PageHead title="Questions and answers" />
+        {groups.map(([name, items]) => (
+          <div className="faq-group" key={name}>
+            <h2>{name}</h2>
+            {items.map(([q, a]) => (
+              <details className="faq" key={q}>
+                <summary>{q}</summary>
+                <div>{a}</div>
+              </details>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -8,7 +8,7 @@ function getStripe() {
 }
 
 export async function POST(req: NextRequest) {
-  // Closed unless explicitly opened. The "coming soon" homepage only disables the button,
+  // Closed unless explicitly opened. COMING_SOON (lib/site.ts) only disables the button,
   // so without this anyone could POST here, pay a sandbox checkout with a test card and
   // get a working license key. Set CHECKOUT_ENABLED=true in Vercel at go-live.
   if (process.env.CHECKOUT_ENABLED !== "true") {
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     line_items: [{ price: priceId, quantity: 1 }],
     subscription_data: { trial_period_days: 7, metadata },
     success_url: `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${siteUrl}/#pricing`,
+    cancel_url: `${siteUrl}/pricing`,
     metadata,
   });
 
