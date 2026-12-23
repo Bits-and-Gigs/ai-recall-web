@@ -120,25 +120,28 @@ You can do almost all of this yourself.
 
 The user adds it as a custom connector; you can't do this for them.
 
-1. Settings → **Connectors** → **Add custom connector**.
-2. Name: `AI Recall`. URL: their MCP URL. Then **Add**.
-3. Click **Connect**, then click **Allow** in the AI Recall window on their computer.
-4. In a chat, make sure AI Recall is turned on (the tools or connectors menu in the message box).
+1. On claude.ai or in Claude Desktop: **Customize** → **Connectors** → **+ Add** →
+   **Add custom connector**.
+2. Paste their MCP URL, click **Continue**, name it `AI Recall` and click **Add**.
+3. Click **Connect** if it's shown, then click **Allow** in the AI Recall window on their computer.
+4. In a chat, turn AI Recall on from the **+** button, under **Connectors**.
 
 Standing instructions: Settings → Profile → the box for personal preferences.
 
-*Status: worked on an earlier version; not yet re-tested on the current version. Custom connectors
-may depend on the user's plan.*
+*Status: worked on an earlier version; not yet re-tested on the current version. Claude's Free
+plan allows one custom connector.*
 
 ### ChatGPT
 
 The user adds it; you can't do this for them.
 
-1. Settings → **Apps & Connectors** (custom MCP connectors may need **Developer mode**, under
-   Advanced, and may depend on the user's plan).
-2. Create a connector with their MCP URL, then click **Allow** in the AI Recall window on their
-   computer.
-3. Turn it on for the chat.
+1. On chatgpt.com (not the mobile app), open **Plugins**.
+2. Click **+**, then **Add custom MCP server**. Name it `AI Recall` and paste their MCP URL.
+3. Confirm, then choose **Create as a plugin** and install it.
+4. Click **Allow** in the AI Recall window on their computer.
+
+If the option isn't there, it may be their plan: OpenAI lists custom MCP servers for Business,
+Enterprise and Edu plans. Other plans aren't confirmed.
 
 Standing instructions: Settings → Personalization → Custom instructions.
 
