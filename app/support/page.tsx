@@ -53,7 +53,17 @@ const fixes: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "macOS won't open AI Recall the first time",
-    a: <>Go to System Settings → Privacy &amp; Security, scroll down and click <em>Open Anyway</em>. You only need to do this once.</>,
+    a: <>Go to System Settings → Privacy &amp; Security, scroll down and click <em>Open Anyway</em>, then confirm and enter your Mac password. You only need to do this once.</>,
+  },
+  {
+    q: "My Mac says AI Recall “was not downloaded from the App Store”",
+    a: (
+      <>
+        Your Mac is set to allow only App Store apps. Go to System Settings → Privacy &amp; Security, scroll
+        down to Security, and set <em>Allow applications from</em> to <em>App Store &amp; Known Developers</em>.
+        Then open AI Recall again. If macOS still blocks it, click <em>Open Anyway</em> on the same page.
+      </>
+    ),
   },
   {
     q: "I lost my license key",
