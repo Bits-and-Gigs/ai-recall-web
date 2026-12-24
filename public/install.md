@@ -150,8 +150,12 @@ The user adds it; you can't do this for them.
 Standing instructions: Settings → **Personalization** → **Custom instructions**. Add to what's
 there; don't replace it.
 
-*Status: tested end to end on chatgpt.com, on the Free plan, December 2026. The mobile app is not
-tested. If a work or school account doesn't show the option, its administrator may have turned it
+Adding it on chatgpt.com also makes it available in the ChatGPT desktop app, in **ChatGPT** mode (the
+menu at the top left switches between ChatGPT and Codex). Codex mode has its own setup: see Codex
+below.
+
+*Status: tested end to end on chatgpt.com and in the Windows desktop app's ChatGPT mode, on the Free
+plan, December 2026. The mobile app is not tested. If a work or school account doesn't show the option, its administrator may have turned it
 off.*
 
 ### Codex
