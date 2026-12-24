@@ -2,9 +2,8 @@ import { APPS } from "@/lib/apps";
 
 /** One memory in the middle, circuit traces out to the AI apps (the logo's right half, drawn out). */
 export default function MemoryDiagram() {
-  // ChatGPT is left out until we know which plans can connect it. Before launch, check that every
-  // app here has the level "works" in lib/apps.ts.
-  const apps = ["claude", "claude-code", "codex", "cursor", "vscode"].map((id) => APPS.find((a) => a.id === id)!.name);
+  // Before launch, check that every app here has the level "works" in lib/apps.ts.
+  const apps = ["claude", "claude-code", "chatgpt", "codex", "cursor"].map((id) => APPS.find((a) => a.id === id)!.name);
   const ys = [70, 145, 220, 295, 370];
   const traces = [
     "M230 220 H280 L330 70 H392",

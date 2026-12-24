@@ -120,32 +120,66 @@ You can do almost all of this yourself.
 
 The user adds it as a custom connector; you can't do this for them.
 
-1. On claude.ai or in Claude Desktop: **Customize** → **Connectors** → **+ Add** →
-   **Add custom connector**.
-2. Paste their MCP URL, click **Continue**, name it `AI Recall` and click **Add**.
-3. Click **Connect** if it's shown, then click **Allow** in the AI Recall window on their computer.
-4. In a chat, turn AI Recall on from the **+** button, under **Connectors**.
+1. On claude.ai: **Plugins** in the sidebar → **Add** → **Add custom connector**.
+2. Paste their MCP URL, click **Continue**, change the name to `AI Recall` and click **Add**.
+3. A page with a two-digit number opens. In the AI Recall window on their computer, check that it
+   shows the same number and click **Allow**.
+4. Start a new chat. AI Recall is available there; nothing has to be turned on.
 
-Standing instructions: Settings → Profile → the box for personal preferences.
+Older versions of the app may show this under **Customize** → **Connectors** instead.
 
-*Status: worked on an earlier version; not yet re-tested on the current version. Claude's Free
-plan allows one custom connector.*
+Standing instructions: Settings → **Your Claude** → **Instructions for Claude**. Add to what's
+there; don't replace it.
+
+*Status: tested end to end on claude.ai (Pro plan), December 2026. The desktop and mobile apps are
+not yet re-tested. Claude's Free plan allows one custom connector.*
 
 ### ChatGPT
 
 The user adds it; you can't do this for them.
 
-1. On chatgpt.com (not the mobile app), open **Plugins**.
-2. Click **+**, then **Add custom MCP server**. Name it `AI Recall` and paste their MCP URL.
-3. Confirm, then choose **Create as a plugin** and install it.
-4. Click **Allow** in the AI Recall window on their computer.
+1. On chatgpt.com (not the mobile app): **Plugins** in the sidebar → **Add** →
+   **Add custom MCP server**.
+2. Name it `AI Recall` and paste their MCP URL under **Server URL**. Leave **Authentication** on
+   OAuth and the advanced settings alone.
+3. Tick **I understand and want to continue**, then click **Create as a plugin**.
+4. Click **Continue to AI Recall**. A page with a two-digit number opens. In the AI Recall window
+   on their computer, check that it shows the same number and click **Allow**.
+5. Start a new chat and mention AI Recall by name the first time.
 
-If the option isn't there, it may be their plan: OpenAI lists custom MCP servers for Business,
-Enterprise and Edu plans. Other plans aren't confirmed.
+Standing instructions: Settings → **Personalization** → **Custom instructions**. Add to what's
+there; don't replace it.
 
-Standing instructions: Settings → Personalization → Custom instructions.
+*Status: tested end to end on chatgpt.com, on the Free plan, December 2026. The mobile app is not
+tested. If a work or school account doesn't show the option, its administrator may have turned it
+off.*
 
-*Status: not yet tested.*
+### Codex
+
+You can do almost all of this yourself.
+
+1. Check: `codex mcp list`. If `airecall` is there with the same URL and `OAuth`, it's done. If the
+   URL differs, remove it first: `codex mcp remove airecall`.
+2. Tell the user that a browser page with a two-digit number is about to open, and that they should
+   click **Allow** in the AI Recall window if it shows the same number. Then run:
+   ```
+   codex mcp add airecall --url <MCP URL>
+   ```
+   It adds the server to the user's `~/.codex/config.toml` and starts the sign-in by itself. The
+   command waits until they allow it, so give it a few minutes. If the sign-in was missed, run
+   `codex mcp login airecall`.
+3. Start a new Codex session. Codex may ask before it uses AI Recall's tools; the user should allow
+   them. In `codex exec`, where nobody can answer, the calls fail with "user cancelled MCP tool
+   call".
+
+If `codex` isn't found on Windows, the desktop app has its own copy in
+`%LOCALAPPDATA%\OpenAI\Codex\bin`. (OpenAI merged its Codex app into the
+ChatGPT desktop app, where Codex is a separate mode. The older app is "ChatGPT Classic".)
+
+Standing instructions: `~/.codex/AGENTS.md`.
+
+*Status: tested end to end with the Codex command line on Windows, December 2026. Codex inside the
+ChatGPT desktop app is not yet tested.*
 
 ### Cursor
 
