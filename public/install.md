@@ -120,7 +120,7 @@ You can do almost all of this yourself.
 
 The user adds it as a custom connector; you can't do this for them.
 
-1. On claude.ai: **Plugins** in the sidebar → **Add** → **Add custom connector**.
+1. On claude.ai or in Claude Desktop: **Plugins** in the sidebar → **Add** → **Add custom connector**.
 2. Paste their MCP URL, click **Continue**, change the name to `AI Recall` and click **Add**.
 3. A page with a two-digit number opens. In the AI Recall window on their computer, check that it
    shows the same number and click **Allow**.
@@ -131,8 +131,8 @@ Older versions of the app may show this under **Customize** → **Connectors** i
 Standing instructions: Settings → **Your Claude** → **Instructions for Claude**. Add to what's
 there; don't replace it.
 
-*Status: tested end to end on claude.ai (Pro plan), December 2026. The desktop and mobile apps are
-not yet re-tested. Claude's Free plan allows one custom connector.*
+*Status: tested end to end on claude.ai and in Claude Desktop on Windows (Pro plan), December 2026.
+The mobile apps are not yet re-tested. Claude's Free plan allows one custom connector.*
 
 ### ChatGPT
 
@@ -151,12 +151,12 @@ Standing instructions: Settings → **Personalization** → **Custom instruction
 there; don't replace it.
 
 It only has to be added once: a plugin added on chatgpt.com also works in the desktop app, in
-**ChatGPT** mode (the menu at the top left switches between ChatGPT and Codex). Codex mode has its own setup: see Codex
-below.
+**ChatGPT** mode (the menu at the top left switches between ChatGPT and Codex). Codex mode has its
+own setup: see Codex below.
 
 *Status: tested end to end on chatgpt.com and in the Windows desktop app's ChatGPT mode, on the Free
-plan, December 2026. The mobile app is not tested. If a work or school account doesn't show the option, its administrator may have turned it
-off.*
+plan, December 2026. The mobile app is not tested. If a work or school account doesn't show the
+option, its administrator may have turned it off.*
 
 ### Codex
 

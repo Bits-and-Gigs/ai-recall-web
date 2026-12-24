@@ -31,9 +31,9 @@ export const APPS: AiApp[] = [
     id: "claude",
     name: "Claude",
     level: "works",
-    note: "Tested on claude.ai in December 2026. Claude's Free plan allows one custom connector.",
+    note: "Tested on claude.ai and in the Windows desktop app in December 2026. Claude's Free plan allows one custom connector.",
     steps: [
-      "On claude.ai, open **Plugins** in the sidebar.",
+      "On claude.ai or in the desktop app, open **Plugins** in the sidebar.",
       "Click **Add**, then **Add custom connector**.",
       "Paste your MCP URL, click **Continue**, name it AI Recall and click **Add**.",
       "A page with a number opens. When AI Recall shows the same number on your computer, click **Allow**.",
