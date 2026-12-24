@@ -189,7 +189,17 @@ The user adds it; you can't do this for them.
    page and allow it again.
 
 Standing instructions: Settings (the gear) → **Personal Intelligence** → **Instructions for
-Gemini**. Add to what's there; don't replace it.
+Gemini**. Add to what's there; don't replace it. Gemini answers "Gemini can't save this info" to the
+full block (the line about passwords sets it off), so give the user these two instead. For each: click
+**Add**, paste it, click **Submit** and wait until the window closes by itself.
+
+```
+AI Recall is my long-term memory, shared by all my AI apps. Before answering anything that may depend on me (preferences, projects, people, past decisions), search AI Recall with search_thoughts and use what it finds. When I ask you to remember something, or share a lasting preference, decision or fact about me, save it to AI Recall with capture_thought: one clear idea per thought that makes sense on its own.
+```
+
+```
+When using AI Recall: start each thought with who or what it's about. If you save something about me in your own memory, save it to AI Recall too, because my other AI apps can't see yours. Leave out one-off details and anything that belongs in a project's own files. If a saved thought is out of date, use update_thought instead of saving a duplicate. Only use delete_thought when I ask you to forget something, or to remove a duplicate you just saved.
+```
 
 Google offers custom connectors to people 18 or over in the US, in English, with a personal Google
 Account and Gemini's history turned on.
