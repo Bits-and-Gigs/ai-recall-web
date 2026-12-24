@@ -69,6 +69,20 @@ export const APPS: AiApp[] = [
     instructions: "Settings, then Personalization, then Custom instructions",
   },
   {
+    id: "gemini",
+    name: "Gemini",
+    level: "works",
+    note: "Tested on gemini.google.com with the Pro plan in December 2026. Google offers custom connectors to adults in the US, in English, with a personal account.",
+    steps: [
+      "On gemini.google.com, open **Customize** in the sidebar, then **Connectors**.",
+      "Click **Custom**, paste your MCP URL and click **Next**.",
+      "Read Google's notice, tick the box if you agree and click **Connect**.",
+      "A page with a number opens. AI Recall shows that **Google** wants to connect. If the number is the same, click **Allow**.",
+      "Gemini asks before it uses AI Recall. Allow it.",
+    ],
+    instructions: "Settings, then Personal Intelligence, then Instructions for Gemini",
+  },
+  {
     id: "codex",
     name: "Codex",
     level: "works",

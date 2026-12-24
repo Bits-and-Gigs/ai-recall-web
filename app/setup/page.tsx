@@ -8,7 +8,7 @@ import { standingInstructions } from "@/lib/instructions";
 
 export const metadata: Metadata = {
   title: "Connect your AI apps",
-  description: "How to connect AI Recall to Claude, Claude Code, ChatGPT, Codex, Cursor and VS Code.",
+  description: "How to connect AI Recall to Claude, Claude Code, ChatGPT, Gemini, Codex, Cursor and VS Code.",
   alternates: { canonical: "/setup" },
 };
 

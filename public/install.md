@@ -61,7 +61,7 @@ The user may already have done some of this. Check each step first and skip what
    already know about the user from earlier conversations or your own memory. Show a short numbered
    list of the lasting facts, preferences and decisions that would help their other AI apps, point
    out anything sensitive, and ask which ones to copy. **Don't save any before they answer.** Leave
-   out secrets, one-off details, and project details that belong in the project's own files. Save
+   out anything you know from AI Recall itself (it's already there), secrets, one-off details, and project details that belong in the project's own files. Save
    the chosen ones with `capture_thoughts`, up to 50 at a time, one idea per thought. Don't search
    for duplicates first: it tells you which ones may already be saved. (If that tool
    isn't there, use `capture_thought`.) If you have no memories of the user, or can't
@@ -74,15 +74,18 @@ instructions). It belongs in the app's own settings: don't save it to AI Recall 
 
 ```markdown
 ## AI Recall (my memory)
-You can use AI Recall, an MCP server that holds my long-term memory and is shared by all my AI apps.
-- Before answering anything that may depend on me (my preferences, projects, people, past decisions or earlier conversations), call search_thoughts with a short natural-language query and use what it finds.
-- When I ask you to remember something, or share a lasting preference, decision or fact about myself or my work, save it with capture_thought. Thoughts are stored as embeddings and found by meaning, so write each one to make sense on its own later: say who or what it's about and include the context that matters. One idea per thought, usually from a sentence up to a short paragraph. Longer is fine when it's needed (a summary of what we've been working on, say), but only about the first 300 words are used to find it, so begin with what it is and what it's about.
-- If you also have your own memory, save lasting facts about me, my preferences and my decisions to AI Recall too, because my other AI apps can't see yours.
-- Don't copy details that belong in a project's own files, like code or documentation. Do save the decisions and reasons behind them that would help in another app.
-- Save quietly: there's no need to tell me each time, because I can see everything saved in the AI Recall app. If I asked you to remember something, a brief confirmation is enough.
+AI Recall is an MCP server that holds my long-term memory, shared by all my AI apps.
+- Before answering anything that may depend on me (preferences, projects, people, past decisions or conversations), call search_thoughts with a short natural-language query and use what it finds.
+- When I ask you to remember something, or share a lasting preference, decision or fact about me or my work, save it with capture_thought. Thoughts are found by meaning, so make each one clear on its own: say who or what it's about, with the context that matters. One idea per thought, usually a sentence to a short paragraph. If it's longer, start with what it's about: only about the first 300 words are used to find it.
+- If you have your own memory, save lasting facts about me to AI Recall too: my other AI apps can't see yours.
+- Don't copy what belongs in a project's own files, like code or documentation. Do save decisions and reasons that would help in another app.
+- Save quietly: I can see everything in the AI Recall app. If I asked you to remember something, confirm briefly.
 - Don't save passwords, keys, other secrets or one-off details.
 - If something saved is out of date or I correct it, use update_thought instead of saving a duplicate. Only use delete_thought when I ask you to forget something, or to remove a duplicate you just saved.
 ```
+
+It's under 1,500 characters, the most ChatGPT's custom instructions hold. If the user has their own
+instructions there and both don't fit, tell them, and ask what to shorten.
 
 ## The tools
 
@@ -169,6 +172,30 @@ own setup: see Codex below.
 *Status: tested end to end on chatgpt.com and in the Windows desktop app's ChatGPT mode, on the Free
 plan, December 2026. The mobile app is not tested. If a work or school account doesn't show the
 option, its administrator may have turned it off.*
+
+### Gemini
+
+The user adds it; you can't do this for them.
+
+1. On gemini.google.com (not the mobile app): **Customize** in the sidebar → **Connectors** →
+   **Custom**.
+2. Paste their MCP URL and click **Next**.
+3. Google shows a security and privacy notice. The user reads it, ticks the box if they agree, and
+   clicks **Connect**.
+4. A page with a two-digit number opens. The AI Recall window on their computer says that **Google**
+   wants to connect: check that the number is the same and click **Allow**.
+5. Start a new chat and mention AI Recall by name the first time. Gemini asks before it uses AI
+   Recall's tools, even to search. If it keeps "Thinking" for over a minute after that, reload the
+   page and allow it again.
+
+Standing instructions: Settings (the gear) → **Personal Intelligence** → **Instructions for
+Gemini**. Add to what's there; don't replace it.
+
+Google offers custom connectors to people 18 or over in the US, in English, with a personal Google
+Account and Gemini's history turned on.
+
+*Status: connecting, searching and saving tested on gemini.google.com (Pro plan), December 2026. The
+Free plan and the mobile apps are not tested.*
 
 ### Codex
 
