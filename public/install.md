@@ -60,8 +60,8 @@ The user may already have done some of this. Check each step first and skip what
 
 ## Standing instructions
 
-Save this as the user's standing instructions (user-level CLAUDE.md, user rules, custom
-instructions, or the app's memory feature):
+Save this as the user's standing instructions (user-level CLAUDE.md, user rules or custom
+instructions). It belongs in the app's own settings: don't save it to AI Recall as a thought.
 
 ```markdown
 ## AI Recall (my memory)
@@ -182,37 +182,62 @@ ChatGPT desktop app, where Codex is a separate mode. The older app is "ChatGPT C
 
 Standing instructions: `~/.codex/AGENTS.md`.
 
-*Status: tested end to end with the Codex command line on Windows, December 2026. Codex inside the
-ChatGPT desktop app is not yet tested.*
+*Status: tested end to end on Windows with the Codex command line and in the ChatGPT desktop app's
+Codex mode, December 2026.*
 
-### Cursor
+### Grok Build (formerly Cursor)
 
-If you can edit files, add it to the user's global `~/.cursor/mcp.json` (not the project's
-`.cursor/mcp.json`):
+Cursor was renamed Grok Build in November 2026. Its settings are still in `~/.cursor`.
 
-```json
-{
-  "mcpServers": {
-    "airecall": { "url": "<MCP URL>" }
-  }
-}
-```
+1. Add AI Recall to the user's global `~/.cursor/mcp.json` (not the project's `.cursor/mcp.json`).
+   Keep any servers already in the file:
+   ```json
+   {
+     "mcpServers": {
+       "airecall": { "url": "<MCP URL>" }
+     }
+   }
+   ```
+2. Save the standing instructions as a user rule, if you can.
+3. Tell the user, in this order (no restart is needed):
+   1. Open **Customize** in the sidebar, click **Manage**, then **MCPs**. Next to **airecall**,
+      click **Sign In**.
+   2. A page with a two-digit number opens. In the AI Recall window, check that it shows the same
+      number and click **Allow**. If the browser asks to open Grok Build, agree.
+   3. Start a new chat and paste the setup prompt again, or ask for the test thought.
 
-Keep any servers already in the file. Then the user opens Cursor Settings → MCP, checks that
-airecall is on, and signs in or approves it if asked.
+Standing instructions: a user rule (**Customize** → **Manage** → **Rules**).
 
-Standing instructions: Cursor Settings → Rules → User Rules.
-
-*Status: not yet tested.*
+*Status: tested end to end on Windows (Free plan), December 2026.*
 
 ### VS Code (GitHub Copilot)
 
-Command Palette → **MCP: Add Server** → HTTP → paste the MCP URL → name it `airecall` → choose
-the user/global configuration, not the workspace. Click **Allow** in the AI Recall window when asked.
+1. Add AI Recall to the user's `~/.copilot/mcp-config.json` (create it if needed). Keep any servers
+   already in the file:
+   ```json
+   {
+     "mcpServers": {
+       "airecall": { "type": "http", "url": "<MCP URL>", "tools": ["*"] }
+     }
+   }
+   ```
+   **Don't use VS Code's older `mcp.json`** (in `Code/User`), even if its documentation or
+   `code --add-mcp` does. Copilot's current chat doesn't start servers from there: it says the
+   server is "blocked by the managed policy", even when there is no policy. If `airecall` is
+   already in the old file, move it: chat's **Customizations** → **Migrations** → **Migrate**.
+2. Add the standing instructions to `~/.copilot/copilot-instructions.md` (create it if needed).
+   Don't touch the user's other instructions.
+3. Tell the user, in this order:
+   1. Start a new chat and paste the setup prompt again. When it says "MCP authentication
+      required", click **Authenticate**, then **Open**.
+   2. A page with a two-digit number opens. In the AI Recall window, check that it shows the same
+      number and click **Allow**. If the browser asks to open Visual Studio Code, agree.
+   3. Copilot asks before it uses AI Recall's tools. Allow them.
 
-Standing instructions: user-level Copilot custom instructions.
+The user must be signed in to GitHub Copilot; the Free plan is enough. If chat only says "Sorry,
+something went wrong" or offers no model right after signing in, quit VS Code and open it again.
 
-*Status: not yet tested.*
+*Status: tested end to end on Windows (Copilot Free), December 2026.*
 
 ### Other apps
 
