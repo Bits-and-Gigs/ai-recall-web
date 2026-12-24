@@ -57,6 +57,15 @@ The user may already have done some of this. Check each step first and skip what
    other AI apps don't count: if there isn't one for your app, save it with `capture_thought`. It
    appears in the AI Recall app within a few seconds. If the tools aren't available yet, tell the user what to restart or
    approve, and to ask you for the test thought afterwards.
+4. **Offer to copy what you already remember.** Once AI Recall is connected, look at what you
+   already know about the user from earlier conversations or your own memory. Show a short numbered
+   list of the lasting facts, preferences and decisions that would help their other AI apps, point
+   out anything sensitive, and ask which ones to copy. **Don't save any before they answer.** Leave
+   out secrets, one-off details, and project details that belong in the project's own files. Save
+   the chosen ones with `capture_thoughts`, up to 50 at a time, one idea per thought. Don't search
+   for duplicates first: it tells you which ones may already be saved. (If that tool
+   isn't there, use `capture_thought`.) If you have no memories of the user, or can't
+   see them, say so and skip this. Offer it once per app.
 
 ## Standing instructions
 
@@ -68,9 +77,11 @@ instructions). It belongs in the app's own settings: don't save it to AI Recall 
 You can use AI Recall, an MCP server that holds my long-term memory and is shared by all my AI apps.
 - Before answering anything that may depend on me (my preferences, projects, people, past decisions or earlier conversations), call search_thoughts with a short natural-language query and use what it finds.
 - When I ask you to remember something, or share a lasting preference, decision or fact about myself or my work, save it with capture_thought. Thoughts are stored as embeddings and found by meaning, so write each one to make sense on its own later: say who or what it's about and include the context that matters. One idea per thought, usually from a sentence up to a short paragraph. Longer is fine when it's needed (a summary of what we've been working on, say), but only about the first 300 words are used to find it, so begin with what it is and what it's about.
+- If you also have your own memory, save lasting facts about me, my preferences and my decisions to AI Recall too, because my other AI apps can't see yours.
+- Don't copy details that belong in a project's own files, like code or documentation. Do save the decisions and reasons behind them that would help in another app.
 - Save quietly: there's no need to tell me each time, because I can see everything saved in the AI Recall app. If I asked you to remember something, a brief confirmation is enough.
 - Don't save passwords, keys, other secrets or one-off details.
-- If something saved is out of date or I correct it, use update_thought instead of saving a duplicate. Only use delete_thought when I ask you to forget something.
+- If something saved is out of date or I correct it, use update_thought instead of saving a duplicate. Only use delete_thought when I ask you to forget something, or to remove a duplicate you just saved.
 ```
 
 ## The tools
@@ -79,7 +90,8 @@ You can use AI Recall, an MCP server that holds my long-term memory and is share
 |---|---|
 | `search_thoughts` | Finds saved thoughts by meaning, not just exact words |
 | `get_thought` | Reads one thought in full, when a search result was shortened |
-| `capture_thought` | Saves a thought |
+| `capture_thought` | Saves a thought, and says if a similar one was already saved |
+| `capture_thoughts` | Saves up to 50 at once, and holds back possible duplicates for you to check |
 | `update_thought` | Changes a saved thought |
 | `delete_thought` | Deletes a thought |
 | `browse_recent` | Lists the most recently saved thoughts |
