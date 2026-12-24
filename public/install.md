@@ -138,7 +138,7 @@ not yet re-tested. Claude's Free plan allows one custom connector.*
 
 The user adds it; you can't do this for them.
 
-1. On chatgpt.com (not the mobile app): **Plugins** in the sidebar → **Add** →
+1. On chatgpt.com or in the desktop app (not the mobile app): **Plugins** in the sidebar → **Add** →
    **Add custom MCP server**.
 2. Name it `AI Recall` and paste their MCP URL under **Server URL**. Leave **Authentication** on
    OAuth and the advanced settings alone.
@@ -150,8 +150,8 @@ The user adds it; you can't do this for them.
 Standing instructions: Settings → **Personalization** → **Custom instructions**. Add to what's
 there; don't replace it.
 
-Adding it on chatgpt.com also makes it available in the ChatGPT desktop app, in **ChatGPT** mode (the
-menu at the top left switches between ChatGPT and Codex). Codex mode has its own setup: see Codex
+It only has to be added once: a plugin added on chatgpt.com also works in the desktop app, in
+**ChatGPT** mode (the menu at the top left switches between ChatGPT and Codex). Codex mode has its own setup: see Codex
 below.
 
 *Status: tested end to end on chatgpt.com and in the Windows desktop app's ChatGPT mode, on the Free
