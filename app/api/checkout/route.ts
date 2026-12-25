@@ -46,6 +46,9 @@ export async function POST(req: NextRequest) {
 
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
+    // Cards, and the wallets that hold them (Apple Pay, Google Pay). Not bank payments, which can fail
+    // days after the key was sent, or pay-later services.
+    payment_method_types: ["card"],
     customer_email: email,   // fixed on Stripe's page, so the checks above hold for whoever pays
     line_items: [{ price: priceId, quantity: 1 }],
     subscription_data: { ...(returning ? {} : { trial_period_days: PRICE.trialDays }), metadata },
