@@ -11,9 +11,9 @@ export default function Success() {
       <div className="wrap">
         <PageHead title="You're all set">Your license key is on its way to your inbox. Here&apos;s what to do next.</PageHead>
         <ol className="steps">
-          <li><h3>Install AI Recall</h3><p>Download it for your computer and open it.</p></li>
-          <li><h3>Paste in your license key</h3><p>It&apos;s in the email called &ldquo;Your AI Recall license key&rdquo;.</p></li>
-          <li><h3>Connect an AI app</h3><p>Click Copy setup prompt in AI Recall and paste it into your AI app.</p></li>
+          <li><h2>Install AI Recall</h2><p>Download it for your computer and open it.</p></li>
+          <li><h2>Paste in your license key</h2><p>It&apos;s in the email called &ldquo;Your AI Recall license key&rdquo;.</p></li>
+          <li><h2>Connect an AI app</h2><p>Click Copy setup prompt in AI Recall and paste it into your AI app.</p></li>
         </ol>
         <div className="btns" style={{ marginTop: 40 }}>
           <Link className="btn btn--primary" href="/download">Download AI Recall</Link>

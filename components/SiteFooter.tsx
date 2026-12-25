@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PORTAL_URL } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
@@ -24,6 +25,7 @@ export default function SiteFooter() {
             <li><Link href="/docs/docker-setup">Server setup (Docker)</Link></li>
             <li><Link href="/faq">FAQ</Link></li>
             <li><Link href="/support">Support</Link></li>
+            {PORTAL_URL && <li><a href={PORTAL_URL}>Manage subscription</a></li>}
           </ul>
         </nav>
         <nav aria-label="More">

@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import CodeBlock from "@/components/CodeBlock";
 import PageHead from "@/components/PageHead";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: "Run AI Recall on your own server",
-  description: "Set up the AI Recall server version with Docker: what you need, five steps, updates and fixes.",
-  alternates: { canonical: "/docs/docker-setup" },
-};
+export const metadata = pageMeta("/docs/docker-setup", "Run AI Recall on your own server", "Set up the AI Recall server version with Docker: what you need, five steps, updates and fixes.");
 
 export default function DockerSetup() {
   return (

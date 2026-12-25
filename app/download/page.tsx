@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import { pageMeta } from "@/lib/meta";
 import { COMING_SOON, VERSION } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Download",
-  description: "Download AI Recall for Windows, macOS and Linux, or run it on your own server with Docker.",
-  alternates: { canonical: "/download" },
-};
+export const metadata = pageMeta("/download", "Download for Windows, Mac and Linux", "Download AI Recall for Windows, macOS and Linux, or run it on your own server with Docker.");
 
 const BASE = `https://download.airecall.app/v${VERSION}`;
 
@@ -18,6 +14,8 @@ const platforms = [
     needs: "Windows 10 or later (64-bit)",
     files: [{ label: "Download for Windows", file: `airecall_${VERSION}_x64-setup.exe` }],
     steps: ["Run the installer.", "Paste in your license key.", "Look for AI Recall in your system tray."],
+    // Remove once Microsoft stops showing it (it goes by how many people have downloaded the file).
+    note: "Microsoft Edge may say the installer isn't commonly downloaded, because AI Recall is new. Check that the publisher is Bits and Gigs LLC, then click the arrow next to Delete and choose to keep it.",
   },
   {
     name: "macOS",
@@ -57,13 +55,16 @@ export default function Download() {
               ? "Downloads open at launch. Here's what you'll need."
               : <>You&apos;ll need the license key from your <Link href="/pricing">free trial</Link>. Version {VERSION}, and <Link href="/changelog">what&apos;s new in it</Link>.</>}
           </PageHead>
+          <p className="callout phone-only" style={{ marginBottom: 24 }}>
+            <b>On your phone?</b> AI Recall runs on a computer. Open this page there to install it.
+          </p>
           <div className="grid3">
             {platforms.map((p) => (
               <div className="card" key={p.name}>
                 <h2>{p.name}</h2>
                 <p className="small">{p.needs}</p>
                 <ol>{p.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-                {p.note && <div className="callout small"><p><b>One extra step the first time.</b> {p.note}</p></div>}
+                {p.note && <div className="callout small"><p><b>You may see a warning the first time.</b> {p.note}</p></div>}
                 <div className="push stack">
                   {COMING_SOON
                     ? <button type="button" className="btn btn--secondary btn--wide" disabled>Coming soon</button>

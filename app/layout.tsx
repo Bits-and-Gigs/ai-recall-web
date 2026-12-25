@@ -10,11 +10,11 @@ const openSans = Open_Sans({ subsets: ["latin"], variable: "--font-open-sans" })
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", preload: false });
 
 const description =
-  "AI Recall gives your AI assistant a memory that lasts between conversations, shared by the AI apps you connect and kept on your own computer.";
+  "One shared memory for the AI apps you use, kept on your own computer.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "AI Recall · One memory for every AI app you use", template: "%s · AI Recall" },
+  title: { default: "AI Recall: one memory for ChatGPT, Claude and Gemini", template: "%s · AI Recall" },
   description,
   openGraph: { siteName: "AI Recall", type: "website", title: "One memory for every AI app you use", description },
   twitter: { card: "summary_large_image" },

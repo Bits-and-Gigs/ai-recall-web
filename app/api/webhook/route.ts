@@ -45,6 +45,7 @@ export async function POST(req: NextRequest) {
       // A late or retried delivery must not revive a subscription that has since ended.
       const subscriptionId =
         typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
+      let trialEnd: number | null = null;
       if (subscriptionId) {
         const subscription = await stripe.subscriptions.retrieve(subscriptionId);
         if (!ACTIVE_STATUSES.has(subscription.status)) {
@@ -56,10 +57,11 @@ export async function POST(req: NextRequest) {
           console.log(`Checkout ${session.id}: the subscription's key was replaced, not re-issuing the original`);
           return NextResponse.json({ received: true });
         }
+        trialEnd = subscription.trial_end;
       }
       // Both steps are safe to repeat: a webhook retry re-sends the same key.
       await activateLicenseKey(licenseKey);
-      await sendLicenseEmail(email, licenseKey);
+      await sendLicenseEmail(email, licenseKey, session.metadata?.plan, trialEnd);
       console.log(`License issued for checkout ${session.id} (subscription ${session.subscription})`);
     } catch (err) {
       console.error(`Failed to issue license for checkout ${session.id}:`, err);

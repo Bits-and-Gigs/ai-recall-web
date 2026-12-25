@@ -23,7 +23,8 @@ https://relay.airecall.app/c-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/mcp
   global configuration. Don't repeat it back unless a step needs it.
 - If it starts with `http://127.0.0.1` or `http://localhost`, AI Recall is in local mode: it only
   works for apps on the same computer.
-- If the user runs AI Recall on their own server (Docker), the URL comes from that server's page.
+- If the user runs AI Recall on their own server (Docker), the URL is in that server's logs:
+  `docker compose logs airecall | grep "MCP URL"`.
 - If you don't have the URL, ask the user to click "Copy setup prompt" in the AI Recall app and
   paste it to you. Don't guess it.
 

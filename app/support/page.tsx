@@ -1,13 +1,9 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
+import { pageMeta } from "@/lib/meta";
 import { SUPPORT_EMAIL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Support",
-  description: "Report a problem with AI Recall, find your log file, and fixes for common problems.",
-  alternates: { canonical: "/support" },
-};
+export const metadata = pageMeta("/support", "Support", "Report a problem with AI Recall, find your log file, and fixes for common problems.");
 
 const logLocations = [
   { os: "Windows", path: "%USERPROFILE%\\.airecall\\airecall.log" },
@@ -73,7 +69,17 @@ const fixes: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "I shared my MCP URL by mistake",
-    a: <>Nobody can use it to see your memories unless you click Allow in AI Recall. To stop others from asking, open Settings in AI Recall and choose &ldquo;Change my MCP URL&rdquo;. It&apos;s free, and your license and memories stay the same. Then add the new URL to your AI apps.</>,
+    a: (
+      <>
+        <b>Desktop app:</b> nobody can use it to see your memories unless you click Allow in AI Recall. To
+        stop others from asking, open Settings and choose &ldquo;Change my MCP URL&rdquo;. It&apos;s free, and
+        your license and memories stay the same. Then add the new URL to your AI apps.
+        <br /><br />
+        <b>Your own server:</b> change it now, because anyone who has the URL can read and change your
+        memories. Delete the <code>server_token</code> file in the data folder, restart the server, and add
+        the new URL to your AI apps.
+      </>
+    ),
   },
 ];
 

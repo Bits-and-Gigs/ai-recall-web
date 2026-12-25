@@ -8,6 +8,10 @@ export const COMING_SOON = true;
 // The privacy policy shows a "draft" note and stays out of search engines until it's reviewed.
 export const PRIVACY_IS_DRAFT = true;
 
+// Stripe's no-code customer portal, where people cancel by themselves. While it's empty, the pages
+// and the license email say to cancel by email. Fill it in before launch.
+export const PORTAL_URL: string = "";
+
 export const SITE_URL = "https://airecall.app";
 export const SUPPORT_EMAIL = "support@airecall.app";
 export const RELAY_REPO = "https://github.com/Bits-and-Gigs/ai-recall-relay";

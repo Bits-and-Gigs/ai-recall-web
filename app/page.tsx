@@ -1,7 +1,15 @@
 import Link from "next/link";
 import ApprovalPicture from "@/components/ApprovalPicture";
 import MemoryDiagram from "@/components/MemoryDiagram";
+import { pageMeta } from "@/lib/meta";
 import { CTA, PRICE, RELAY_REPO } from "@/lib/site";
+
+export const metadata = pageMeta(
+  "/",
+  "AI Recall: one memory for ChatGPT, Claude and Gemini",
+  `Tell one AI app something once and the others can use it. AI Recall keeps your AI's memory on your own computer. ${PRICE.monthly} a month, with a ${PRICE.trialDays}-day free trial.`,
+  true,
+);
 
 export default function Home() {
   return (
@@ -11,8 +19,8 @@ export default function Home() {
           <div className="stack stack--lg">
             <h1>One memory for every AI app you use</h1>
             <p className="lead">
-              AI Recall gives your AI assistant a memory that lasts between conversations. It saves
-              what&apos;s worth keeping and finds it again later, in any app you connect.
+              Tell ChatGPT something once, and Claude can use it too. AI Recall is a desktop app that
+              gives your AI apps one shared memory, saved on your own computer.
             </p>
             <div className="btns">
               <Link className="btn btn--primary" href="/pricing">{CTA}</Link>
@@ -20,8 +28,12 @@ export default function Home() {
             </div>
             <p className="tag">Keep your AI&apos;s memory on your computer, not in a datacenter.</p>
             <p className="small">
-              Works with AI apps that let you add an MCP server or custom connector.{" "}
-              <Link href="/pricing#apps">Check your app</Link>
+              Works with ChatGPT, Claude and Gemini, plus coding tools like Claude Code and VS Code.{" "}
+              <Link href="/pricing#apps">Check your app and plan</Link>
+            </p>
+            <p className="small">
+              A desktop app for Windows, Mac and Linux. Your AI apps can use your memory while your
+              computer is on and AI Recall is running.
             </p>
           </div>
           <MemoryDiagram />
@@ -32,7 +44,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2>Set up in three steps</h2>
-            <p className="muted">No config files to edit. Your AI app does what it can and walks you through the rest.</p>
+            <p className="muted">No code to write. Your AI app does what it can and walks you through the rest.</p>
           </div>
           <ol className="steps">
             <li>
@@ -97,7 +109,7 @@ export default function Home() {
           <div className="grid3">
             <div className="card">
               <h3>Stored by you</h3>
-              <p>Saving and searching happen on your computer. Close AI Recall and nobody can reach your memory, including us.</p>
+              <p>Saving and searching happen on your computer. Quit AI Recall and your AI apps can&apos;t reach your memory. Neither can we.</p>
             </div>
             <div className="card">
               <h3>Passed along, never kept</h3>

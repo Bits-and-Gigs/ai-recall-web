@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: "Changelog",
-  description: "What's new in each version of AI Recall.",
-  alternates: { canonical: "/changelog" },
-};
+export const metadata = pageMeta("/changelog", "Changelog", "What's new in each version of AI Recall.");
 
 // changelog.json is published with each release (from CHANGELOG.md in the app repo).
 // Re-fetch at most every 10 minutes so a new release shows up without a redeploy.
@@ -24,6 +20,7 @@ async function getReleases(): Promise<Release[]> {
     return data.releases.filter(
       (r: Release) =>
         typeof r?.version === "string" &&
+        !r.version.startsWith("0.0.") &&   // test releases from before launch
         typeof r?.date === "string" &&
         Array.isArray(r?.changes),
     );
@@ -45,9 +42,9 @@ export default async function Changelog() {
   return (
     <section className="band">
       <div className="wrap wrap--text doc">
-        <PageHead title="Changelog">What&apos;s new in each version. The desktop app updates itself.</PageHead>
+        <PageHead title="Changelog">What&apos;s new in each version. The desktop app updates itself, except the Linux .deb package.</PageHead>
         {releases.length === 0 ? (
-          <p>No releases yet. Check back soon.</p>
+          <p>The first release comes out at launch. You&apos;ll see what&apos;s new in each version here.</p>
         ) : (
           releases.map((r) => (
             <section className="card" key={r.version} id={`v${r.version}`}>

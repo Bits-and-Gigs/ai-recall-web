@@ -1,16 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import AppTabs from "@/components/AppTabs";
 import CodeBlock from "@/components/CodeBlock";
 import PageHead from "@/components/PageHead";
+import { pageMeta } from "@/lib/meta";
 import { APPS } from "@/lib/apps";
-import { standingInstructions } from "@/lib/instructions";
+import { geminiNotes, standingInstructions } from "@/lib/instructions";
 
-export const metadata: Metadata = {
-  title: "Connect your AI apps",
-  description: "How to connect AI Recall to Claude, Claude Code, ChatGPT, Gemini, Codex, Cursor and VS Code.",
-  alternates: { canonical: "/setup" },
-};
+export const metadata = pageMeta("/setup", "Connect ChatGPT, Claude and other AI apps", "How to connect AI Recall to Claude, Claude Code, ChatGPT, Gemini, Codex, Grok Build and VS Code.");
 
 export default function Setup() {
   return (
@@ -18,20 +14,21 @@ export default function Setup() {
       <section className="band">
         <div className="wrap">
           <PageHead title="Connect your AI apps">
-            Let your AI app set itself up, or follow the steps for it below. You&apos;ll do this once for each app.
+            First <Link href="/download">install AI Recall</Link>. Then connect each AI app once. It takes a
+            copy, a paste and a click on Allow.
           </PageHead>
           <ol className="steps">
             <li>
-              <h3>Copy the setup prompt</h3>
-              <p>In AI Recall, click <b>Copy setup prompt</b>. It includes your MCP URL, the address AI apps use to reach your memory.</p>
+              <h2>Copy the setup prompt</h2>
+              <p>In AI Recall, click <b>Copy setup prompt</b>. It includes your MCP URL, the private web address your AI apps use to reach your memory.</p>
             </li>
             <li>
-              <h3>Paste it into your AI app</h3>
-              <p>Apps like Claude Code do most of it themselves. Chat apps like Claude tell you what to click.</p>
+              <h2>Paste it into your AI app</h2>
+              <p>Chat apps like ChatGPT and Claude tell you what to click. Coding tools like Claude Code do most of it themselves.</p>
             </li>
             <li>
-              <h3>Match the number, click Allow</h3>
-              <p>Your browser and AI Recall show the same number. Click Allow, then ask your AI to save a test thought.</p>
+              <h2>Match the number, click Allow</h2>
+              <p>Your browser and AI Recall show the same number. Click Allow. Then tell your AI something to remember, and watch it appear in AI Recall.</p>
             </li>
           </ol>
         </div>
@@ -71,13 +68,13 @@ export default function Setup() {
 
       <section className="band">
         <div className="wrap stack stack--lg">
-          <div className="sec-head" style={{ margin: 0 }}>
-            <h2>Tell your assistant how to use it</h2>
-            <p className="muted">
-              This note tells your AI when to look things up and what to save. The setup prompt already asks
-              your app to add it. If it can&apos;t, paste it in yourself.
-            </p>
-          </div>
+          <details className="faq">
+          <summary>Add the note by hand</summary>
+          <div className="wide">
+          <p>
+            A short note tells your AI when to look things up and what to save. The setup prompt already asks
+            your app to add it. If it can&apos;t, paste it in yourself.
+          </p>
           <CodeBlock label="Note for your AI app" text={standingInstructions()} wrap />
           <div className="scroll">
             <table>
@@ -92,6 +89,9 @@ export default function Setup() {
               </tbody>
             </table>
           </div>
+          {geminiNotes().map((text, i) => <CodeBlock key={text} label={`Gemini, note ${i + 1} of 2`} text={text} wrap />)}
+          </div>
+          </details>
           <p className="small">
             Stuck? See <Link href="/support">common fixes</Link>. AI agents can read this guide at{" "}
             <a href="/install.md">/install.md</a>.
