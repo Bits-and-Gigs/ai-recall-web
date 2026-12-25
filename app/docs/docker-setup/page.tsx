@@ -40,12 +40,15 @@ export default function DockerSetup() {
         <p>Then <Link href="/setup#apps">add it to your AI apps</Link>. The server version skips the Allow step.</p>
         <div className="callout"><p><b>This URL works like a password.</b> Anyone who has it can read and change your memories. For a new one, delete the <code>server_token</code> file in the container&apos;s <code>/data</code> folder and restart.</p></div>
 
+        <h2>See your memories</h2>
+        <p>Open your MCP URL in a browser without the <code>mcp</code> at the end. You can search, add, edit and delete your memories there.</p>
+
         <h2>Updates</h2>
         <CodeBlock label="Terminal, in the same folder" text="docker compose pull && docker compose up -d" />
 
         <h2>If something goes wrong</h2>
         <p><b>License rejected:</b> check that <code>LICENSE_KEY</code> in <code>.env</code> matches the key we emailed you exactly.</p>
-        <p><b>&ldquo;The license key isn&apos;t active&rdquo;:</b> your subscription has ended or a payment failed. You can still open your memories in the browser, but AI apps can&apos;t connect until it&apos;s active again.</p>
+        <p><b>&ldquo;The license key isn&apos;t active&rdquo;:</b> your subscription has ended or a payment failed. You can still use your memories in the browser, but AI apps can&apos;t connect until it&apos;s active again.</p>
         <p><b>Certificate fails:</b> check that your domain points to this server, ports 80 and 443 are open, and <code>DOMAIN</code> in <code>.env</code> is that same domain.</p>
         <p><b>Anything else:</b> look at the logs, or <Link href="/support">get help</Link>.</p>
         <CodeBlock label="Terminal" text={"docker compose logs -f airecall   # AI Recall\ndocker compose logs -f caddy      # certificate and web server"} />

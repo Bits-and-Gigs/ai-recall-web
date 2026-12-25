@@ -103,7 +103,7 @@ export default function Pricing() {
           </details>
           <details className="faq">
             <summary>What happens to my memories if I cancel?</summary>
-            <div><p>You keep them. Once your subscription ends, you can still open, search, edit and delete them in AI Recall. You just can&apos;t add new ones or use them in your AI apps. Subscribe again and it all picks up where you left off.</p></div>
+            <div><p>You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. Only your AI apps can&apos;t use them.</p></div>
           </details>
           <details className="faq">
             <summary>Can I use it for work?</summary>
