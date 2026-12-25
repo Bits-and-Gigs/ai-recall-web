@@ -111,7 +111,7 @@ export default function Pricing() {
           </details>
           <details className="faq">
             <summary>Can I use it for work?</summary>
-            <div><p>Yes, including freelance work. Each subscription is for one person. If you&apos;re using it for an employer, check that they&apos;re OK with it.</p></div>
+            <div><p>Yes. You can use the same subscription for everything: your personal life, freelance work and your job. Each subscription is for one person. If you&apos;re using it for an employer, check that they&apos;re OK with it.</p></div>
           </details>
           <details className="faq">
             <summary>What does one subscription cover?</summary>
@@ -119,7 +119,7 @@ export default function Pricing() {
           </details>
           <details className="faq">
             <summary>Is there a plan for teams or companies?</summary>
-            <div><p>Not yet. Each subscription is for one person, so a company can&apos;t share one between people. Team and business plans are coming.</p></div>
+            <div><p>Not yet, but a company can pay for a separate subscription for each person. Plans with extra features for teams are coming.</p></div>
           </details>
         </div>
       </section>

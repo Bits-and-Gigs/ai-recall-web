@@ -19,7 +19,7 @@ export default function Terms() {
       <ul>
         <li><b>Price:</b> $10 a month or $96 a year after a 7-day free trial. It renews automatically until you cancel.</li>
         <li><b>Cancelling:</b> you can cancel online at any time, and get a full refund within 30 days of your first payment.</li>
-        <li><b>Who it covers:</b> one person, for personal use or work, with one running copy.</li>
+        <li><b>Who it covers:</b> one person, for both personal use and work, with one running copy.</li>
         <li><b>Your memories:</b> they’re yours, and they stay on your computer or server. If you cancel, you can still use them in AI Recall. Only your AI apps lose access.</li>
         <li><b>AI makes mistakes:</b> check anything important, and keep a backup.</li>
       </ul>
@@ -29,7 +29,7 @@ export default function Terms() {
       <h2>2. Your free trial, price and renewals</h2>
       <p><b>Free trial.</b> New customers get 7 days free, once per customer. You need a card to start. When the trial ends, we charge your card for your first month or year unless you’ve cancelled. The email with your license key tells you the date.</p>
       <p><b>Price and automatic renewal.</b> AI Recall costs $10 a month or $96 a year, plus any sales tax shown at checkout. Your subscription renews automatically at the end of each month or year, and we charge your card each time until you cancel.</p>
-      <p><b>Yearly plans.</b> We’ll email you a reminder between 15 and 45 days before your plan renews.</p>
+      <p><b>Yearly plans.</b> We’ll email you a reminder about 30 days before your plan renews.</p>
       <p><b>Payments.</b> Stripe handles payments for us. If a payment fails, we may try your card again, and your AI apps keep working in the meantime. If it still doesn’t go through, your AI apps stop working with AI Recall and your subscription can end.</p>
       <p><b>Price changes.</b> If we change the price of your plan, we’ll email you between 14 and 30 days before the new price applies to you. It only applies from your next renewal, so you can cancel first.</p>
       <h2>3. Cancelling</h2>
@@ -46,10 +46,11 @@ export default function Terms() {
       <p><b>You can come back.</b> Subscribe again with the same email address and you get the same license key back. The free trial is once per customer, so you pay from the first day.</p>
       <h2>5. Refunds</h2>
       <p>If you ask within 30 days of your first payment, we’ll refund that payment in full. Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from the address you signed up with. This is once per customer, and your subscription ends when we refund you.</p>
-      <p>We don’t refund other payments, such as renewals or partly used months and years, unless the law requires it or these terms say we will.</p>
+      <p>We don’t have to refund other payments, such as renewals or partly used months and years, unless the law requires it or these terms say we will. But if something went wrong or a renewal caught you by surprise, please ask. We may choose to refund all or part of a payment, case by case. Doing that once doesn’t mean we have to do it again.</p>
       <h2>6. Who your subscription covers</h2>
-      <p><b>One person.</b> Each subscription is for one person, for any purpose, personal or work. You can use it for freelance work or for your job, even if your employer pays you back. If you use it for an employer, check that they’re OK with it.</p>
-      <p><b>No sharing.</b> You can’t share a subscription between people. A company that buys or manages AI Recall for two or more people needs a business plan, once we offer one. Until then, each person needs their own subscription.</p>
+      <p><b>One person.</b> Each subscription is for one person. You can use the same one for everything: your personal life, freelance work and your job, even if your employer pays you back. If you use it for an employer, check that they’re OK with it.</p>
+      <p><b>No sharing.</b> You can’t share a subscription between people. Each person needs their own, including when a company pays for them.</p>
+      <p><b>Shared computers.</b> You can use AI Recall on a computer you share, such as a family computer. Your subscription still covers only you, so don’t set it up for a group to use, such as on a computer that many people log in to. Other people who use the same computer may be able to open your memories.</p>
       <p><b>One running copy.</b> You can run either the desktop app on one computer or the server version on one server. You can move it to another machine whenever you like, and connect as many of your own AI apps to it as you want.</p>
       <p><b>Your license key.</b> Keep it private. If someone else gets it, email us and we’ll replace it.</p>
       <h2>7. Using the software</h2>
