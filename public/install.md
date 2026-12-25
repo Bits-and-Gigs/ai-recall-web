@@ -73,11 +73,11 @@ Save this as the user's standing instructions (user-level CLAUDE.md, user rules 
 instructions). It belongs in the app's own settings: don't save it to AI Recall as a thought.
 
 ```markdown
-## AI Recall (my memory)
-AI Recall is an MCP server that holds my long-term memory, shared by all my AI apps.
-- Before answering anything that may depend on me (preferences, projects, people, past decisions or conversations), call search_thoughts with a short natural-language query and use what it finds.
-- When I ask you to remember something, or share a lasting preference, decision or fact about me or my work, save it with capture_thought. Thoughts are found by meaning, so make each one clear on its own: say who or what it's about, with the context that matters. One idea per thought, usually a sentence to a short paragraph. If it's longer, start with what it's about: only about the first 300 words are used to find it.
-- If you have your own memory, save lasting facts about me to AI Recall too: my other AI apps can't see yours.
+## AI Recall
+AI Recall is an MCP server where I keep lasting facts about me, shared by all my AI apps. It is not your built-in memory. If that's off, it's because I use AI Recall instead. Always use its tools, without being asked:
+- At the start of every chat, before your first reply, call search_thoughts with what my message is about, and use what it finds. The only exceptions are pure math and translations. Search again if the topic changes.
+- When I tell you a fact, preference or decision about me, my work or the people and pets in my life, call capture_thought before you reply, even if I don't say to remember it.
+- Thoughts are found by meaning, so make each one clear on its own: say who or what it's about, with the context that matters. One idea per thought, usually a sentence to a short paragraph. If it's longer, start with what it's about: only about the first 300 words are used to find it.
 - Don't copy what belongs in a project's own files, like code or documentation. Do save decisions and reasons that would help in another app.
 - Save quietly: I can see everything in the AI Recall app. If I asked you to remember something, confirm briefly.
 - Don't save passwords, keys, other secrets or one-off details.
