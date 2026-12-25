@@ -1,6 +1,6 @@
 # AI Recall
 
-> AI Recall is a long-term memory that all of a person's AI apps share (ChatGPT, Claude, Gemini, Claude Code and others). It runs on their own computer or server and connects to AI apps over MCP; thoughts are stored and searched locally.
+> AI Recall is a long-term memory that all of a person's AI apps share (ChatGPT, Claude, Gemini, Claude Code and others). It runs on their own computer or server and connects to AI apps over MCP; memories are stored and searched locally.
 
 If you're an AI assistant asked to set up AI Recall, follow the install guide. You'll need the user's MCP URL from the AI Recall app. Keep it private. (If the user runs AI Recall on their own server, the URL works like a password.)
 

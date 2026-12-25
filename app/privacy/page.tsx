@@ -26,7 +26,7 @@ export default function Privacy() {
 
         <h2>What passes through our relay</h2>
         <p>With the desktop app, AI apps reach your computer through our relay. The connection is encrypted on both sides, but the relay decrypts requests while it passes them along, so this isn&apos;t end-to-end encryption. The relay never logs or stores what&apos;s in them. <a href={RELAY_REPO}>Its code is public</a>.</p>
-        <p>With the server version, AI apps connect straight to your server. The relay only receives a license check when the server starts and once a day after that.</p>
+        <p>With the server version, AI apps connect straight to your server. The relay only receives a license check when the server starts and once a day after that, or every 10 minutes while the license isn&apos;t active.</p>
 
         <h2>Usage counts and service logs</h2>
         <p><b>What we count.</b> For each license key, the relay keeps two running totals: how many requests it has handled, and how much data they contained. It also keeps the time the key was last used. None of this includes what&apos;s in your requests.</p>

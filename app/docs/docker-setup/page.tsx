@@ -45,6 +45,7 @@ export default function DockerSetup() {
 
         <h2>If something goes wrong</h2>
         <p><b>License rejected:</b> check that <code>LICENSE_KEY</code> in <code>.env</code> matches the key we emailed you exactly.</p>
+        <p><b>&ldquo;The license key isn&apos;t active&rdquo;:</b> your subscription has ended or a payment failed. You can still open your memories in the browser, but AI apps can&apos;t connect until it&apos;s active again.</p>
         <p><b>Certificate fails:</b> check that your domain points to this server, ports 80 and 443 are open, and <code>DOMAIN</code> in <code>.env</code> is that same domain.</p>
         <p><b>Anything else:</b> look at the logs, or <Link href="/support">get help</Link>.</p>
         <CodeBlock label="Terminal" text={"docker compose logs -f airecall   # AI Recall\ndocker compose logs -f caddy      # certificate and web server"} />

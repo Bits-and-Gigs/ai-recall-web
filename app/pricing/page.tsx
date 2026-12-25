@@ -18,6 +18,7 @@ const included = [
   "Move it to a new computer whenever you like",
   "As many AI apps and memories as you like",
   "All updates",
+  "Your memories stay yours, even if you cancel",
 ];
 
 export default function Pricing() {
@@ -98,7 +99,15 @@ export default function Pricing() {
           </details>
           <details className="faq">
             <summary>How do I cancel?</summary>
-            <div><p><Cancel /> Cancel during the trial and you pay nothing. Cancel later and you keep access until the end of the period you&apos;ve paid for.</p></div>
+            <div><p><Cancel /> Cancel during the trial and you pay nothing. Cancel later and everything keeps working until the end of the period you&apos;ve paid for.</p></div>
+          </details>
+          <details className="faq">
+            <summary>What happens to my memories if I cancel?</summary>
+            <div><p>You keep them. Once your subscription ends, you can still open, search, edit and delete them in AI Recall. You just can&apos;t add new ones or use them in your AI apps. Subscribe again and it all picks up where you left off.</p></div>
+          </details>
+          <details className="faq">
+            <summary>Can I use it for work?</summary>
+            <div><p>Yes, including freelance work. Each subscription is for one person. If you&apos;re using it for an employer, check that they&apos;re OK with it.</p></div>
           </details>
           <details className="faq">
             <summary>What does one subscription cover?</summary>
@@ -106,7 +115,7 @@ export default function Pricing() {
           </details>
           <details className="faq">
             <summary>Is there a plan for teams or companies?</summary>
-            <div><p>Not yet. This plan is for individual use. Team and business plans are coming, and businesses will need one once they&apos;re available.</p></div>
+            <div><p>Not yet. Each subscription is for one person, so a company can&apos;t share one between people. Team and business plans are coming.</p></div>
           </details>
         </div>
       </section>

@@ -37,7 +37,7 @@ const groups: [string, [string, ReactNode][]][] = [
     </>],
   ]],
   ["Your memories", [
-    ["Where are my memories stored?", <p key="a">On the machine that runs AI Recall. The desktop app keeps them in a folder called <code>.airecall</code> in your home folder. The server version keeps them on your server. In the app they&apos;re called thoughts.</p>],
+    ["Where are my memories stored?", <p key="a">On the machine that runs AI Recall. The desktop app keeps them in a folder called <code>.airecall</code> in your home folder. The server version keeps them on your server.</p>],
     ["Can you see my memories?", <p key="a">We don&apos;t store them. With the desktop app, requests from cloud AI apps pass through our relay, which can technically see them on the way but never logs or stores what&apos;s in them. <a href={RELAY_REPO}>The relay&apos;s code is public</a>. With the server version, they don&apos;t pass through us at all. <Link href="/privacy">More about privacy</Link>.</p>],
     ["Can the company behind my AI app see them?", <p key="a">It sees the ones your assistant looks up or saves, because they become part of that chat. It can&apos;t see the rest.</p>],
     ["Can I see, edit or delete what's been saved?", <p key="a">Yes, all of it, in the AI Recall app. You can also ask your assistant to update or forget something.</p>],
@@ -48,8 +48,10 @@ const groups: [string, [string, ReactNode][]][] = [
   ["Buying and updates", [
     ["How much does it cost?", <p key="a">{PRICE.monthly} a month, or {PRICE.annual} a year, which works out to {PRICE.annualPerMonth} a month. The first {PRICE.trialDays} days are free. Starting the trial takes a card, and you won&apos;t be charged if you cancel before it ends.</p>],
     ["What does my subscription cover?", <p key="a">One running copy, either the desktop app or the server version. You can move it to another computer whenever you like, and connect as many AI apps as you want.</p>],
-    ["Can I get a refund, or cancel?", <p key="a">Yes to both. <Cancel /> You keep access until the end of the period you&apos;ve paid for. For a full refund, email {mail} within 30 days of your first payment. Refunds are once per customer.</p>],
-    ["Is there a plan for teams or companies?", <p key="a">Not yet. For now the plan is for individual use. Team and business plans are coming, and businesses will need one once they&apos;re available.</p>],
+    ["Can I get a refund, or cancel?", <p key="a">Yes to both. <Cancel /> Everything keeps working until the end of the period you&apos;ve paid for. For a full refund, email {mail} within 30 days of your first payment. Refunds are once per customer.</p>],
+    ["What happens to my memories if I cancel?", <p key="a">You keep them. Once your subscription ends, you can still open, search, edit and delete them in AI Recall. You just can&apos;t add new ones or use them in your AI apps.</p>],
+    ["Can I use it for work?", <p key="a">Yes, including freelance work. Each subscription is for one person. If you&apos;re using it for an employer, check that they&apos;re OK with it.</p>],
+    ["Is there a plan for teams or companies?", <p key="a">Not yet. Each subscription is for one person, so a company can&apos;t share one between people. Team and business plans are coming.</p>],
     ["How do updates work?", <p key="a">The desktop app updates itself, and you can turn that off in Settings. The Linux .deb package is the exception: you install new versions yourself. The server version updates with one Docker command.</p>],
     ["How do I get help?", <p key="a">Start with the <Link href="/support">support page</Link>, or email {mail}.</p>],
   ]],
