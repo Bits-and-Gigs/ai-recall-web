@@ -17,20 +17,21 @@ export default function Terms() {
       <p>These terms are an agreement between you and Bits and Gigs LLC, a Georgia limited liability company (“we” or “us”). They cover the AI Recall desktop app, the AI Recall server version, our relay and the airecall.app website. By buying, installing or using AI Recall, you agree to them. If you don’t agree, please don’t use AI Recall.</p>
       <h2>The short version</h2>
       <ul>
-        <li><b>Price:</b> $10 a month or $96 a year after a 7-day free trial. It renews automatically until you cancel.</li>
+        <li><b>Price:</b> the desktop app is free with AI apps on the same computer, or through a relay you run yourself. To use our relay or the server version, it’s $10 a month or $96 a year after a 7-day free trial. That renews automatically until you cancel.</li>
         <li><b>Cancelling:</b> you can cancel online at any time, and get a full refund within 30 days of your first payment.</li>
-        <li><b>Who it covers:</b> one person, for both personal use and work, with one running copy.</li>
-        <li><b>Your memories:</b> they’re yours, and they stay on your computer or server. If you cancel, you can still use them in AI Recall. Only your AI apps lose access.</li>
+        <li><b>Who </b><b>a subscription</b><b> covers:</b> one person, for both personal use and work, with one running copy.</li>
+        <li><b>Your memories:</b> they’re yours, and they stay on your computer or server. If you cancel, you can still use them in AI Recall, and the desktop app still works for free as described above.</li>
         <li><b>AI makes mistakes:</b> check anything important, and keep a backup.</li>
       </ul>
       <p>This summary is here to help. The full terms below are what apply.</p>
       <h2>1. Who can use AI Recall</h2>
       <p>You need to be at least 18 years old and able to enter into a contract. We currently sell AI Recall only to people in the United States. You can’t use AI Recall if sanctions or export laws bar us from providing it to you.</p>
-      <h2>2. Your free trial, price and renewals</h2>
+      <h2>2. Free use, your free trial, price and renewals</h2>
+      <p><b>Free use.</b> You can use the desktop app without a subscription or a license key from us, for personal use and for work. It works with AI apps that run on the same computer, and with any AI app through a relay that you run yourself. We don’t charge for this. You need a subscription to use our relay or the server version, and the rest of this section is about that.</p>
       <p><b>Free trial.</b> New customers get 7 days free, once per customer. You need a card to start. When the trial ends, we charge your card for your first month or year unless you’ve cancelled. The email with your license key tells you the date.</p>
       <p><b>Price and automatic renewal.</b> AI Recall costs $10 a month or $96 a year, plus any sales tax shown at checkout. Your subscription renews automatically at the end of each month or year, and we charge your card each time until you cancel.</p>
       <p><b>Yearly plans.</b> We’ll email you a reminder about 30 days before your plan renews.</p>
-      <p><b>Payments.</b> Stripe handles payments for us. If a payment fails, we may try your card again, and your AI apps keep working in the meantime. If it still doesn’t go through, your AI apps stop working with AI Recall and your subscription can end.</p>
+      <p><b>Payments.</b> Stripe handles payments for us. If a payment fails, we may try your card again, and your AI apps keep working in the meantime. If it still doesn’t go through, your AI apps can’t connect through our relay or the server version anymore, and your subscription can end.</p>
       <p><b>Price changes.</b> If we change the price of your plan, we’ll email you between 14 and 30 days before the new price applies to you. It only applies from your next renewal, so you can cancel first.</p>
       <h2>3. Cancelling</h2>
       <p>You can cancel at any time, without giving a reason. Open Manage subscription on our website, or email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
@@ -41,8 +42,8 @@ export default function Terms() {
       <p>Uninstalling AI Recall doesn’t cancel your subscription.</p>
       <h2>4. What you keep after your subscription ends</h2>
       <p><b>Your memories stay yours.</b> They stay on your computer or server. We don’t delete them or lock you out of them.</p>
-      <p><b>You can keep using them in AI Recall.</b> You can still open, search, add, edit and delete your memories in the desktop app, or in the browser page of the server version. This works in version 0.1.2 and later, on a computer or server where AI Recall was already set up with your license key.</p>
-      <p><b>What stops is the connection to your AI apps.</b> That connection is called MCP. Without a subscription, apps such as chat assistants can’t look up or save memories through AI Recall.</p>
+      <p><b>You can keep using them in AI Recall.</b> You can still open, search, add, edit and delete your memories in the desktop app, or in the browser page of the server version. This works in version 0.1.2 and later. For the server version, it works on a server where AI Recall was already set up with your license key.</p>
+      <p><b>What stops is the connection </b><b>you subscribed to</b><b>.</b> Without a subscription, AI apps can’t look up or save memories through our relay or the server version. You can still use the desktop app for free, as section 2 describes.</p>
       <p><b>You can come back.</b> Subscribe again with the same email address and you get the same license key back. The free trial is once per customer, so you pay from the first day.</p>
       <h2>5. Refunds</h2>
       <p>If you ask within 30 days of your first payment, we’ll refund that payment in full. Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from the address you signed up with. This is once per customer, and your subscription ends when we refund you.</p>
@@ -54,32 +55,32 @@ export default function Terms() {
       <p><b>One running copy.</b> You can run either the desktop app on one computer or the server version on one server. You can move it to another machine whenever you like, and connect as many of your own AI apps to it as you want.</p>
       <p><b>Your license key.</b> Keep it private. If someone else gets it, email us and we’ll replace it.</p>
       <h2>7. Using the software</h2>
-      <p>We give you a personal right to install and use AI Recall under these terms. You can’t transfer it to someone else. After your subscription ends, you can keep using AI Recall as section 4 describes.</p>
+      <p>We give you a personal right to install and use AI Recall under these terms, with a subscription or for free as section 2 describes. You can’t transfer it to someone else. After your subscription ends, you can keep using AI Recall as section 4 describes.</p>
       <p>We own AI Recall, including its name and logo. Unless the law gives you the right to, you can’t:</p>
       <ul>
         <li>sell, rent, lend or share AI Recall or your license key</li>
         <li>copy AI Recall, except to install it, move it or back it up</li>
         <li>take it apart to find its source code, or make a changed version of it</li>
-        <li>get around its license check or its limits</li>
+        <li>get around the license check or the limits of our relay or the server version (using the desktop app for free, as section 2 describes, is fine)</li>
       </ul>
       <p><b>Open-source parts.</b> AI Recall includes software made by others under open-source licenses. Those licenses apply to those parts, and nothing here limits the rights they give you.</p>
       <p><b>The relay’s code.</b> We publish the code of our relay so that anyone can check what it does. Any right to copy or reuse that code comes from the license published with it, not from these terms.</p>
       <h2>8. Fair use of our service</h2>
-      <p>With the desktop app, your AI apps reach your computer through our relay. To keep it working well for everyone, we set reasonable limits, such as how many requests you can send in a minute and how big they can be. These limits may change.</p>
+      <p>With the desktop app and a subscription, your AI apps reach your computer through our relay. To keep it working well for everyone, we set reasonable limits, such as how many requests you can send in a minute and how big they can be. These limits may change.</p>
       <p>Don’t use AI Recall to break the law, to harm others, or to attack, overload or get into systems that aren’t yours. That includes ours.</p>
       <h2>9. Your memories</h2>
-      <p><b>You own them.</b> We claim no rights over what you save. With the desktop app, you allow us to pass your requests through our relay, only to deliver them. Our <Link href="/privacy">privacy policy</Link> explains how that works.</p>
+      <p><b>You own them.</b> We claim no rights over what you save. If you use our relay, you allow us to pass your requests through it, only to deliver them. Our <Link href="/privacy">privacy policy</Link> explains how that works.</p>
       <p><b>You choose what goes in.</b> Only save things you have the right to save. AI Recall isn’t a password manager, so please don’t use it for passwords, card numbers or other secrets.</p>
       <p><b>Backups are up to you.</b> We have no copy of your memories, so we can’t restore them if your computer fails or they’re deleted. Our website explains how to back them up.</p>
       <h2>10. AI apps and other companies</h2>
       <p><b>They’re separate from us.</b> AI Recall works with AI apps made by other companies. You need your own account with them, and their terms, prices and privacy policies apply. They don’t sponsor or endorse AI Recall. They can change or drop the features AI Recall depends on, so we can’t promise that it will always work with a particular app.</p>
-      <p><b>What a connected app can do.</b> With the desktop app, an AI app you allow can search, read, add, change and delete your memories until you remove it in AI Recall. With the server version, anyone who has your private MCP URL can do the same and open your AI Recall page, so treat that URL like a password. To cut off access, replace the URL.</p>
+      <p><b>What a connected app can do.</b> With the desktop app, an AI app you allow can search, read, add, change and delete your memories until you remove it in AI Recall. If you set the desktop app to work only with AI apps on the same computer, any app on that computer can do the same without asking you first. With the server version, anyone who has your private MCP URL can do the same and open your AI Recall page, so treat that URL like a password. To cut off access, replace the URL.</p>
       <p><b>AI makes mistakes.</b> An AI app may save something wrong, miss something, or change or delete a memory you wanted to keep. Look over what it saves, and check anything important yourself. Don’t rely on AI Recall alone for medical, legal, financial or safety decisions.</p>
       <h2>11. Updates, availability and support</h2>
       <p><b>Updates.</b> The desktop app installs updates by itself unless you turn that off in Settings. Some versions, such as the Linux .deb package and the server version, need you to update them. We may stop supporting old versions, so you may need to update to stay connected.</p>
       <p><b>Availability.</b> Your AI apps can only reach your memories while AI Recall is running on a machine that’s switched on and online. We work to keep our service running, but we can’t promise that it will never be interrupted.</p>
-      <p><b>Support.</b> Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and we’ll do our best to help.</p>
-      <p><b>If we stop offering AI Recall.</b> We’ll email you at least 30 days before, and refund the unused part of anything you’ve paid in advance. Your memories stay on your machine.</p>
+      <p><b>Support.</b> Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and we’ll do our best to help. If you use AI Recall for free, we may not be able to answer every question, and we can’t help you run your own relay.</p>
+      <p><b>If we stop offering AI Recall.</b> If you have a subscription, we’ll email you at least 30 days before, and refund the unused part of anything you’ve paid in advance. Your memories stay on your machine.</p>
       <h2>12. If we suspend or end your subscription</h2>
       <p>We may suspend or end your subscription if you seriously or repeatedly break these terms, don’t pay, or use AI Recall in a way that puts our service or other people at risk. We’ll email you the reason. When we reasonably can, we’ll do that first and give you a chance to fix it.</p>
       <p>If we end your subscription for any other reason, we’ll refund the unused part of what you’ve paid. Section 4 still applies to your memories either way.</p>
@@ -95,7 +96,7 @@ export default function Terms() {
       <p><b>Law and courts.</b> The laws of the State of Georgia apply to these terms, and court cases go to the state or federal courts there. Either of us can use a small claims court that can hear the case, including one where you live.</p>
       <p><b>Your local rights.</b> If the consumer laws where you live give you rights that a contract can’t take away, you keep them.</p>
       <h2>16. Changes to these terms</h2>
-      <p>We may update these terms, for example when AI Recall or the law changes. If a change matters to your rights or what you pay, we’ll email you at least 30 days before it applies. Section 2 covers price changes. If you don’t agree with a change, you can cancel before it applies. For small changes, such as clearer wording, we’ll update this page and its date.</p>
+      <p>We may update these terms, for example when AI Recall or the law changes. If a change matters to your rights or what you pay, we’ll email you at least 30 days before it applies. Section 2 covers price changes. If you don’t agree with a change, you can cancel before it applies. For small changes, such as clearer wording, we’ll update this page and its date. If you use AI Recall for free, we don’t have your email address, so check this page for changes.</p>
       <h2>17. The rest</h2>
       <ul>
         <li>These terms are the whole agreement between us about AI Recall.</li>

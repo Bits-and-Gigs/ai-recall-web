@@ -42,7 +42,7 @@ const rows = [
   ["What you need", "A Windows, Mac or Linux computer", "A Linux server with Docker, a domain name, and ports 80 and 443 open"],
   ["Connecting a new AI app", "You click Allow on your computer", "The app needs your MCP URL, which works like a password"],
   ["Updates", "Automatic, except the Linux .deb", "One Docker command"],
-  ["Price", "Same subscription", "Same subscription"],
+  ["Price", "Free with AI apps on the same computer, or a subscription for the rest", "Subscription"],
 ];
 
 export default function Download() {
@@ -53,7 +53,7 @@ export default function Download() {
           <PageHead title="Download AI Recall">
             {COMING_SOON
               ? "Downloads open at launch. Here's what you'll need."
-              : <>You&apos;ll need the license key from your <Link href="/pricing">free trial</Link>. Version {VERSION}, and <Link href="/changelog">what&apos;s new in it</Link>.</>}
+              : <>You&apos;ll need the license key from your <Link href="/pricing">free trial</Link>, or you can <Link href="/pricing#free">use it free</Link> with AI apps on the same computer. Version {VERSION}, and <Link href="/changelog">what&apos;s new in it</Link>.</>}
           </PageHead>
           <p className="callout phone-only" style={{ marginBottom: 24 }}>
             <b>On your phone?</b> AI Recall runs on a computer. Open this page there to install it.

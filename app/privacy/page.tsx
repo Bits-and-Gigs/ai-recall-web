@@ -18,7 +18,7 @@ export default function Privacy() {
       <h2>The short version</h2>
       <ul>
         <li><b>Your memories:</b> stored on your machine, not on ours.</li>
-        <li><b>The relay:</b> with the desktop app, requests from your AI apps pass through our relay. It can read them while it passes them along, but it doesn’t log or store what’s in them.</li>
+        <li><b>The relay:</b> with the desktop app, requests from your AI apps pass through our relay. It can read them while it passes them along, but it doesn’t log or store what’s in them. If you only use AI apps on the same computer, for free, nothing goes through the relay.</li>
         <li><b>What we keep:</b> your email address, your license key and your subscription details.</li>
         <li><b>What we don’t do:</b> we don’t sell your information, show ads or use analytics trackers, and we don’t use your memories to train AI.</li>
       </ul>
@@ -28,6 +28,7 @@ export default function Privacy() {
       <p><b>Your AI apps see what they use.</b> When an AI app you’ve connected saves or looks up a memory, that text becomes part of your conversation with it. The company behind that app handles it under its own privacy policy.</p>
       <h2>What passes through our relay</h2>
       <p><b>Desktop app.</b> AI apps reach your computer through our relay. The connection is encrypted on both sides, but the relay decrypts requests while it passes them along, so this isn’t end-to-end encryption. The relay doesn’t log or store what’s in your requests or the answers. <a href={RELAY_REPO}>Its code is public</a>, so anyone can check.</p>
+      <p><b>Desktop app, only on this computer.</b> If you set AI Recall to work only with AI apps on the same computer, they connect to it directly. Nothing goes through our relay, and you don’t need to give us your email address or have a license key.</p>
       <p><b>Server version.</b> AI apps connect straight to your server, so your memories never pass through us. Your server sends the relay your license key and a random ID to check your license. It does this when it starts and once a day, or every 10 minutes while the license isn’t active.</p>
       <p><b>Your own relay.</b> If you set AI Recall to use a relay that someone else runs, this policy doesn’t cover that relay.</p>
       <h2>What our relay keeps</h2>

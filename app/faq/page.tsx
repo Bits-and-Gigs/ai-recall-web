@@ -25,20 +25,20 @@ const groups: [string, [string, ReactNode][]][] = [
     ["Do I need to tell my assistant how to use it?", <p key="a">The setup prompt does that for you: it asks your AI app to keep a short note about when to look things up and what to save. <Link href="/setup">See the note</Link>.</p>],
   ]],
   ["Setup and devices", [
-    ["Do I need to be technical?", <p key="a">Not for the desktop app. You install it, paste in your license key, copy a prompt into your AI app and click Allow. The server version is for people who are comfortable with Docker.</p>],
+    ["Do I need to be technical?", <p key="a">Not for the desktop app. You install it, paste in your license key (or choose to use it free), copy a prompt into your AI app and click Allow. The server version is for people who are comfortable with Docker.</p>],
     ["Should I get the desktop app or the server version?", <p key="a">Most people should get the desktop app. Choose the server version if you want your memory available around the clock and already run a server. <Link href="/download#compare">Compare them</Link>.</p>],
     ["Which computers does the desktop app run on?", <p key="a">Windows 10 or later (64-bit), macOS 14 or later on Apple Silicon, and most 64-bit Linux distributions.</p>],
     ["Does my computer need to stay on?", <p key="a">With the desktop app, yes. Your AI apps reach your memory through it, so it has to be running. It starts when you sign in, and closing the window leaves it running in the background.</p>],
     ["What happens when my computer is off?", <p key="a">Your AI apps still work, but they can&apos;t look up or save memories until your computer is on and AI Recall is running again.</p>],
     ["Does it work on my phone?", <p key="a">AI Recall runs on a computer or server, not on a phone. Anthropic says connectors you add to your account also work in Claude&apos;s phone apps, but we haven&apos;t tested that yet.</p>],
     ["What if someone gets my MCP URL?", <>
-      <p>With the desktop app, they still can&apos;t read anything unless you click Allow on your computer. To stop them asking, open Settings and choose Change my MCP URL. It&apos;s free, and your license and memories stay the same.</p>
+      <p>With the desktop app, they still can&apos;t read anything unless you click Allow on your computer. If you use it free on one computer, the URL only works on that computer. To stop them asking, open Settings and choose Change my MCP URL. It&apos;s free, and your license and memories stay the same.</p>
       <p>With the server version, the URL works like a password. Delete the <code>server_token</code> file in the data folder and restart the server to get a new one.</p>
     </>],
   ]],
   ["Your memories", [
     ["Where are my memories stored?", <p key="a">On the machine that runs AI Recall. The desktop app keeps them in a folder called <code>.airecall</code> in your home folder. The server version keeps them on your server.</p>],
-    ["Can you see my memories?", <p key="a">We don&apos;t store them. With the desktop app, requests from cloud AI apps pass through our relay, which can technically see them on the way but never logs or stores what&apos;s in them. <a href={RELAY_REPO}>The relay&apos;s code is public</a>. With the server version, they don&apos;t pass through us at all. <Link href="/privacy">More about privacy</Link>.</p>],
+    ["Can you see my memories?", <p key="a">We don&apos;t store them. With the desktop app and a subscription, requests from cloud AI apps pass through our relay, which can technically see them on the way but never logs or stores what&apos;s in them. <a href={RELAY_REPO}>The relay&apos;s code is public</a>. With the server version, they don&apos;t pass through us at all. <Link href="/privacy">More about privacy</Link>.</p>],
     ["Can the company behind my AI app see them?", <p key="a">It sees the ones your assistant looks up or saves, because they become part of that chat. It can&apos;t see the rest.</p>],
     ["Can I see, edit or delete what's been saved?", <p key="a">Yes, all of it, in the AI Recall app. You can also ask your assistant to update or forget something.</p>],
     ["How many memories can it hold?", <p key="a">There&apos;s no set limit. In our test on a Windows PC, looking through 10,000 memories took about a twentieth of a second, and 100,000 took under a second.</p>],
@@ -46,10 +46,15 @@ const groups: [string, [string, ReactNode][]][] = [
     ["What happens if I uninstall?", <p key="a">Your memories stay on your computer, so you can&apos;t lose them by accident. To remove them too, delete the <code>.airecall</code> folder in your home folder.</p>],
   ]],
   ["Buying and updates", [
-    ["How much does it cost?", <p key="a">{PRICE.monthly} a month, or {PRICE.annual} a year, which works out to {PRICE.annualPerMonth} a month. The first {PRICE.trialDays} days are free. Starting the trial takes a card, and you won&apos;t be charged if you cancel before it ends.</p>],
+    ["Is there a free version?", <>
+      <p>Yes. The desktop app is free with AI apps on the same computer, such as Claude Code, Codex and VS Code. Choose &ldquo;Use it free on this computer&rdquo; when it asks for a license key. You don&apos;t need an account or a card, and you can use it for work.</p>
+      <p>Apps like ChatGPT, Claude and Gemini on the web can&apos;t reach your computer directly, so they need a relay in between. The subscription pays for the one we run. If you&apos;re technical, you can <a href={RELAY_REPO}>run your own relay</a> and use that for free too.</p>
+    </>],
+    ["What's the catch with the free version?", <p key="a">There isn&apos;t one: it doesn&apos;t expire, and it has no limit on memories. We can&apos;t promise help by email for it, and any app on your computer can use your memories without asking you first. With a subscription, you approve each new app.</p>],
+    ["How much does the subscription cost?", <p key="a">{PRICE.monthly} a month, or {PRICE.annual} a year, which works out to {PRICE.annualPerMonth} a month. The first {PRICE.trialDays} days are free. Starting the trial takes a card, and you won&apos;t be charged if you cancel before it ends.</p>],
     ["What does my subscription cover?", <p key="a">One running copy, either the desktop app or the server version. You can move it to another computer whenever you like, and connect as many AI apps as you want.</p>],
     ["Can I get a refund, or cancel?", <p key="a">Yes to both. <Cancel /> Everything keeps working until the end of the period you&apos;ve paid for. For a full refund, email {mail} within 30 days of your first payment. Refunds are once per customer.</p>],
-    ["What happens to my memories if I cancel?", <p key="a">You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. Only your AI apps can&apos;t use them.</p>],
+    ["What happens to my memories if I cancel?", <p key="a">You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. The desktop app also keeps working with <Link href="/pricing#free">AI apps on the same computer, for free</Link>. Only the connection through our relay or the server version stops.</p>],
     ["Can I come back after cancelling?", <p key="a">Yes. Check out again with the same email address, and you get the same license key back. AI Recall then works with your AI apps again by itself, without setting them up again. The free trial is once per customer, so you pay from the first day.</p>],
     ["Can I use it for work?", <p key="a">Yes. You can use the same subscription for everything: your personal life, freelance work and your job. Each subscription is for one person. If you&apos;re using it for an employer, check that they&apos;re OK with it.</p>],
     ["Is there a plan for teams or companies?", <p key="a">Not yet, but a company can pay for a separate subscription for each person. Plans with extra features for teams are coming.</p>],

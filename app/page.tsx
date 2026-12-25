@@ -135,7 +135,8 @@ export default function Home() {
             <h2>Give your assistant a memory</h2>
             <p className="muted">
               {PRICE.monthly} a month, or {PRICE.annual} a year. One plan covers every AI app you connect.
-              Try it free for {PRICE.trialDays} days.
+              Try it free for {PRICE.trialDays} days. Only use AI apps on your computer, like Claude Code?{" "}
+              <Link href="/pricing#free">Then it&apos;s free</Link>.
             </p>
           </div>
           <div className="btns">

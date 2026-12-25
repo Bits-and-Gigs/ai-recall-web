@@ -5,7 +5,7 @@ import LevelBadge from "@/components/LevelBadge";
 import PageHead from "@/components/PageHead";
 import { APPS } from "@/lib/apps";
 import { pageMeta } from "@/lib/meta";
-import { COMING_SOON, PRICE, SUPPORT_EMAIL } from "@/lib/site";
+import { COMING_SOON, PRICE, RELAY_REPO, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/pricing",
@@ -27,8 +27,8 @@ export default function Pricing() {
       <section className="band">
         <div className="wrap">
           <PageHead title="Pricing">
-            One plan, paid monthly or yearly. Try it free for {PRICE.trialDays}{" "}
-            days, and cancel before they&apos;re up to pay nothing.
+            Free with AI apps on the same computer. One plan, paid monthly or yearly, connects the rest,
+            such as ChatGPT, Claude and Gemini. Try it free for {PRICE.trialDays} days.
           </PageHead>
           <p className="muted" style={{ marginBottom: 24 }}>
             Runs on Windows 10 or later, Macs with an Apple chip (M1 or newer) on macOS 14 or later, and most
@@ -60,6 +60,42 @@ export default function Pricing() {
             {PRICE.monthly} a month or {PRICE.annual} a year until you cancel. Changed your mind? You can get a
             full refund within 30 days of your first payment, once per customer. Stripe handles the payment,
             and your license key arrives by email. For now, we only sell AI Recall in the United States.
+          </p>
+        </div>
+      </section>
+
+      <section className="band" id="free">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>What&apos;s free, and what you pay for</h2>
+            <p className="muted">
+              The desktop app is the same either way, with no limit on memories. What you pay us for is the
+              connection between your computer and AI apps that run somewhere else.
+            </p>
+          </div>
+          <div className="grid2">
+            <div className="card">
+              <h3>Free</h3>
+              <ul>
+                <li>AI apps on the same computer, such as Claude Code, Codex and VS Code</li>
+                <li>Any AI app, through a relay you run yourself. <a href={RELAY_REPO}>Its code is public</a></li>
+                <li>No license key from us, no account and no card</li>
+                <li>For personal use and for work</li>
+              </ul>
+            </div>
+            <div className="card">
+              <h3>With a subscription</h3>
+              <ul>
+                <li>ChatGPT, Claude and Gemini on the web, and AI apps on your other computers</li>
+                <li>We run the relay, so there&apos;s no server to set up</li>
+                <li>The server version, if you&apos;d rather run AI Recall on your own server</li>
+                <li>Help by email when something doesn&apos;t work</li>
+              </ul>
+            </div>
+          </div>
+          <p className="muted" style={{ marginTop: 24 }}>
+            To use it free, install the desktop app and choose &ldquo;Use it free on this computer&rdquo; when it
+            asks for a license key. If you subscribe later, your memories stay where they are.
           </p>
         </div>
       </section>
@@ -103,7 +139,7 @@ export default function Pricing() {
           </details>
           <details className="faq">
             <summary>What happens to my memories if I cancel?</summary>
-            <div><p>You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. Only your AI apps can&apos;t use them.</p></div>
+            <div><p>You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. The desktop app also keeps working with <Link href="/pricing#free">AI apps on the same computer, for free</Link>. Only the connection through our relay or the server version stops.</p></div>
           </details>
           <details className="faq">
             <summary>Can I come back after cancelling?</summary>
