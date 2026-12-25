@@ -48,7 +48,7 @@ export default function Privacy() {
       <p>We use your email address to:</p>
       <ul>
         <li>send you your license key, and recognize you if you come back, so you get the same key and one free trial</li>
-        <li>tell you about your subscription, payments, renewals and changes to our terms or this policy</li>
+        <li>tell you about your subscription, including when we can’t start it because your billing address is outside the United States, and about payments, renewals and changes to our terms or this policy</li>
         <li>answer you when you write to us</li>
         <li>contact you if your license key is being misused</li>
       </ul>
@@ -59,7 +59,7 @@ export default function Privacy() {
       <h2>What the app contacts by itself</h2>
       <p>Besides our relay, AI Recall contacts our download server every few hours to check for updates and announcements. If you turn off automatic updates in Settings, the desktop app still checks for and downloads updates, but waits for you to install them. The Linux .deb package and the server version only check. These requests don’t include your memories or your license key. As with any internet request, the server that answers sees your IP address.</p>
       <h2>This website</h2>
-      <p>We don’t use cookies, advertising or analytics trackers on airecall.app. Our website host processes your IP address and basic details about your browser to deliver pages, as any web host does. Stripe’s payment pages are run by Stripe and use its own cookies.</p>
+      <p>We don’t use cookies, advertising or analytics trackers on airecall.app. Our website host processes your IP address and basic details about your browser to deliver pages, as any web host does. At checkout, it also uses your IP address to estimate which country you’re in, because we only sell in the United States. Stripe’s payment pages are run by Stripe and use its own cookies.</p>
       <p>We don’t track you across other websites or let others do it on ours, so browser signals such as Do Not Track and Global Privacy Control don’t change anything here.</p>
       <h2>Companies that help us</h2>
       <p>We share information only with companies that help us run AI Recall, and only what they need for it:</p>
@@ -68,10 +68,10 @@ export default function Privacy() {
           <thead><tr><th scope="col">Company</th><th scope="col">What it does for us</th><th scope="col">What it handles</th></tr></thead>
           <tbody>
             <tr><th scope="row">Stripe</th><td data-label="What it does for us">Payments and subscriptions</td><td data-label="What it handles">Email address, payment and billing details, license key</td></tr>
-            <tr><th scope="row">Resend</th><td data-label="What it does for us">Sends our license emails</td><td data-label="What it handles">Email address and the email, including your license key</td></tr>
+            <tr><th scope="row">Resend</th><td data-label="What it does for us">Sends our license emails, and an email if we can’t start your subscription</td><td data-label="What it handles">Email address and the email, including your license key if we’re sending it</td></tr>
             <tr><th scope="row">Zoho</th><td data-label="What it does for us">Our support mailbox</td><td data-label="What it handles">Emails you send us and our replies</td></tr>
             <tr><th scope="row">Fly.io</th><td data-label="What it does for us">Hosts the relay</td><td data-label="What it handles">Requests passing through, active license keys, service logs, IP address and basic request details</td></tr>
-            <tr><th scope="row">Vercel</th><td data-label="What it does for us">Hosts this website</td><td data-label="What it handles">IP address and browser details, website logs, the email address you type at checkout, and your license key when we issue it</td></tr>
+            <tr><th scope="row">Vercel</th><td data-label="What it does for us">Hosts this website and estimates your country at checkout</td><td data-label="What it handles">IP address and browser details, website logs, the email address you type at checkout, and your license key when we issue it</td></tr>
             <tr><th scope="row">Cloudflare</th><td data-label="What it does for us">Hosts downloads and updates</td><td data-label="What it handles">IP address and basic request details</td></tr>
             <tr><th scope="row">GitHub</th><td data-label="What it does for us">Hosts the server version’s download</td><td data-label="What it handles">IP address and basic request details</td></tr>
           </tbody>
@@ -91,7 +91,7 @@ export default function Privacy() {
             <tr><th scope="row">The server version’s random ID</th><td data-label="How long">Until the relay restarts, with part of it in the relay logs</td></tr>
             <tr><th scope="row">Relay logs</th><td data-label="How long">Up to 7 days</td></tr>
             <tr><th scope="row">Website logs</th><td data-label="How long">Up to 30 days</td></tr>
-            <tr><th scope="row">License emails at Resend</th><td data-label="How long">Up to 30 days</td></tr>
+            <tr><th scope="row">Emails we send through Resend</th><td data-label="How long">Up to 30 days</td></tr>
             <tr><th scope="row">Subscription and payment records at Stripe</th><td data-label="How long">As long as we need them for your subscription, taxes, accounting and disputes</td></tr>
             <tr><th scope="row">Support emails</th><td data-label="How long">As long as we need them to help you, or until you ask us to delete them</td></tr>
             <tr><th scope="row">Email addresses for license keys we give out ourselves</th><td data-label="How long">While the key works, or until you ask us to delete it</td></tr>
