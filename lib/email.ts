@@ -6,9 +6,11 @@ function getResend() {
   return new Resend(process.env.RESEND_API_KEY);
 }
 
-/** `trialEnd` is Stripe's timestamp (seconds), or null if there's no trial. */
+/** `trialEnd` is Stripe's timestamp (seconds), or null if there's no trial. `returning`: they have
+ * this key from before. */
 export async function sendLicenseEmail(
   to: string, licenseKey: string, plan: string | undefined, trialEnd: number | null,
+  returning = false,
 ): Promise<void> {
   const price = plan === "annual" ? `${PRICE.annual} a year` : `${PRICE.monthly} a month`;
   const date = trialEnd && new Date(trialEnd * 1000).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
@@ -23,15 +25,15 @@ export async function sendLicenseEmail(
     subject: "Your AI Recall license key",   // the support and thank-you pages name it
     html: `
       <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; padding: 40px 20px; color: #111;">
-        <h1 style="font-size: 24px; margin-bottom: 8px;">${date ? "Your free trial has started" : "Your subscription has started"}</h1>
-        <p style="color: #555; margin-bottom: 32px;">Here&apos;s your AI Recall license key:</p>
+        <h1 style="font-size: 24px; margin-bottom: 8px;">${returning ? "Welcome back" : date ? "Your free trial has started" : "Your subscription has started"}</h1>
+        <p style="color: #555; margin-bottom: 32px;">${returning ? "Your AI Recall license key is the same as before:" : "Here&apos;s your AI Recall license key:"}</p>
 
         <div style="background: #f5f5f5; border-radius: 8px; padding: 20px; font-family: monospace; font-size: 16px; letter-spacing: 0.5px; word-break: break-all;">
           ${licenseKey}
         </div>
 
         <p style="color: #555; margin-top: 32px; line-height: 1.6;">
-          <strong>Next:</strong> open this email on your Windows, Mac or Linux computer and
+          ${returning ? "<strong>Still have AI Recall?</strong> Open it, and your AI apps can use your memories again within about 10 minutes. <strong>On a new computer:</strong>" : "<strong>Next:</strong>"} open this email on your Windows, Mac or Linux computer and
           <a href="https://airecall.app/download" style="color: #111;">download AI Recall</a>. Paste in the key when it asks.
         </p>
         <p style="color: #555; line-height: 1.6;">

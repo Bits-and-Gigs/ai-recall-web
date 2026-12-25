@@ -2,16 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { activateLicenseKey, deactivateLicenseKey } from "@/lib/license";
 import { sendLicenseEmail } from "@/lib/email";
-
-// Statuses that keep a working key. past_due keeps it during Stripe's payment retries;
-// unpaid, paused, canceled and incomplete_expired revoke it. If an unpaid or paused
-// subscription becomes active again, the same key is re-activated.
-const ACTIVE_STATUSES = new Set<Stripe.Subscription.Status>(["active", "trialing", "past_due"]);
-
-function getStripe() {
-  if (!process.env.STRIPE_SECRET_KEY) throw new Error("STRIPE_SECRET_KEY is not set");
-  return new Stripe(process.env.STRIPE_SECRET_KEY);
-}
+import { ACTIVE_STATUSES, getStripe, PRODUCT, takeOverKey } from "@/lib/subscriptions";
 
 export async function POST(req: NextRequest) {
   const stripe = getStripe();
@@ -30,11 +21,11 @@ export async function POST(req: NextRequest) {
   // Never log license keys or customer emails: Stripe IDs are enough to look them up.
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
-    if (session.metadata?.product !== "airecall") {
+    if (session.metadata?.product !== PRODUCT) {
       return NextResponse.json({ received: true, ignored: "not an AI Recall checkout" });
     }
     const email = session.customer_details?.email;
-    const licenseKey = session.metadata?.license_key;
+    let licenseKey = session.metadata?.license_key;
 
     if (!email || !licenseKey) {
       console.error(`Checkout ${session.id} is missing ${!email ? "the customer email" : "license_key metadata"}`);
@@ -46,13 +37,27 @@ export async function POST(req: NextRequest) {
       const subscriptionId =
         typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
       let trialEnd: number | null = null;
+      let returning = false;
       if (subscriptionId) {
         const subscription = await stripe.subscriptions.retrieve(subscriptionId);
         if (!ACTIVE_STATUSES.has(subscription.status)) {
           console.log(`Checkout ${session.id}: subscription is ${subscription.status}, not issuing`);
           return NextResponse.json({ received: true });
         }
-        // Nor bring back a key that support has since replaced (/api/admin/replace-key).
+        // Someone coming back gets the key they had. The one made for this checkout goes unused.
+        const oldKey = session.metadata?.returning_from
+          ? await takeOverKey(stripe, subscription, session.metadata.returning_from)
+          : null;
+        if (oldKey && subscription.metadata?.license_key === licenseKey) {
+          await stripe.subscriptions.update(subscription.id, { metadata: { license_key: oldKey } });
+          subscription.metadata.license_key = oldKey;
+        }
+        if (oldKey) {
+          await deactivateLicenseKey(licenseKey);   // an earlier event may have activated it
+          licenseKey = oldKey;
+          returning = true;
+        }
+        // Don't bring back a key that support has since replaced (/api/admin/replace-key).
         if (subscription.metadata?.license_key && subscription.metadata.license_key !== licenseKey) {
           console.log(`Checkout ${session.id}: the subscription's key was replaced, not re-issuing the original`);
           return NextResponse.json({ received: true });
@@ -61,7 +66,7 @@ export async function POST(req: NextRequest) {
       }
       // Both steps are safe to repeat: a webhook retry re-sends the same key.
       await activateLicenseKey(licenseKey);
-      await sendLicenseEmail(email, licenseKey, session.metadata?.plan, trialEnd);
+      await sendLicenseEmail(email, licenseKey, session.metadata?.plan, trialEnd, returning);
       console.log(`License issued for checkout ${session.id} (subscription ${session.subscription})`);
     } catch (err) {
       console.error(`Failed to issue license for checkout ${session.id}:`, err);
@@ -75,7 +80,7 @@ export async function POST(req: NextRequest) {
   if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
     const snapshot = event.data.object as Stripe.Subscription;
     const licenseKey = snapshot.metadata?.license_key;
-    if (snapshot.metadata?.product === "airecall" && licenseKey) {
+    if (snapshot.metadata?.product === PRODUCT && licenseKey) {
       try {
         // Events can arrive out of order (a late "updated: active" after "deleted"), so act
         // on the subscription's current status rather than the event's snapshot.
@@ -83,6 +88,8 @@ export async function POST(req: NextRequest) {
         // replacement must not re-activate the old key.
         const subscription = await stripe.subscriptions.retrieve(snapshot.id);
         const currentKey = subscription.metadata?.license_key || licenseKey;
+        // Its key now belongs to the subscription they came back with: leave it alone.
+        if (subscription.metadata?.key_moved_to) return NextResponse.json({ received: true });
         const active = ACTIVE_STATUSES.has(subscription.status);
         if (active) await activateLicenseKey(currentKey);
         else await deactivateLicenseKey(currentKey);

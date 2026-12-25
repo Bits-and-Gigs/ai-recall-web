@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { deactivateLicenseKey } from "@/lib/license";
+import { PRODUCT } from "@/lib/subscriptions";
 
 // Revoke a development license key: one no Stripe subscription holds (made with the ops
 // scripts or the admin dashboard). Called by the desktop app's developer mode when it
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
 
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const found = await stripe.subscriptions.search({ query: `metadata['license_key']:'${key}'` });
-  if (found.data.some((s) => s.metadata?.product === "airecall")) {
+  if (found.data.some((s) => s.metadata?.product === PRODUCT)) {
     return NextResponse.json({ error: "This key belongs to a subscription", revoked: false }, { status: 409 });
   }
 

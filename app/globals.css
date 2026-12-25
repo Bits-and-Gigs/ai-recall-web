@@ -98,6 +98,8 @@ ul, ol { padding-left: 1.3em; }
 .btn--secondary { background: transparent; color: var(--ink); border-color: var(--border-strong); }
 .btn--secondary:hover { background: var(--surface-raised); }
 .btn--wide { width: 100%; }
+.buy-form { display: grid; gap: 8px; width: 100%; }
+.buy-form input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--bg); color: var(--ink); font: inherit; }
 .btn:disabled { background: var(--surface-raised); color: var(--ink-muted); border-color: var(--border); box-shadow: none; cursor: not-allowed; }
 .hdr__cta { padding-inline: 16px; font-size: 15px; }
 

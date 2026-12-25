@@ -3,6 +3,7 @@ import { timingSafeEqual } from "crypto";
 import Stripe from "stripe";
 import { activateLicenseKey, deactivateLicenseKey, generateLicenseKey } from "@/lib/license";
 import { sendReplacementKeyEmail } from "@/lib/email";
+import { ACTIVE_STATUSES, PRODUCT } from "@/lib/subscriptions";
 
 // Replace a customer's license key, e.g. after their MCP URL (which contains the key) leaked.
 // Called by the admin dashboard (admin.airecall.app) and ai-recall-ops/replace_key.py, both
@@ -18,7 +19,6 @@ import { sendReplacementKeyEmail } from "@/lib/email";
 // If 3 or 4 fails, the earlier steps are undone and the old key keeps working.
 
 const ADMIN_ORIGIN = "https://admin.airecall.app";
-const ACTIVE_STATUSES = new Set<Stripe.Subscription.Status>(["active", "trialing", "past_due"]);
 const KEY_PATTERN = /^(air|bwz)-[0-9a-f-]{20,40}$/i;
 
 function corsHeaders(req: NextRequest): Record<string, string> {
@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
     query: `metadata['license_key']:'${oldKey}'`,
     expand: ["data.customer"],
   });
-  const matches = found.data.filter((s) => s.metadata?.product === "airecall");
+  const matches = found.data.filter((s) => s.metadata?.product === PRODUCT && !s.metadata.key_moved_to);
   if (matches.length === 0) {
     return reply(404, {
       error: "No subscription holds this key. It may be a manually issued key (use the ops scripts), already replaced, or from the last minute.",

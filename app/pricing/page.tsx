@@ -106,6 +106,10 @@ export default function Pricing() {
             <div><p>You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. Only your AI apps can&apos;t use them.</p></div>
           </details>
           <details className="faq">
+            <summary>Can I come back after cancelling?</summary>
+            <div><p>Yes. Check out again with the same email address, and you get the same license key back. AI Recall then works with your AI apps again by itself, without setting them up again. The free trial is once per customer, so you pay from the first day.</p></div>
+          </details>
+          <details className="faq">
             <summary>Can I use it for work?</summary>
             <div><p>Yes, including freelance work. Each subscription is for one person. If you&apos;re using it for an employer, check that they&apos;re OK with it.</p></div>
           </details>
