@@ -43,7 +43,7 @@ export default function Privacy() {
       </ul>
       <p>Lines about your connection carry a short code made from your license key or connection ID. The code can’t be turned back into either, but we can match it to your key, for example when you ask for help. The logs don’t contain your license key, your IP address or your memories. Our hosting provider keeps them for up to 7 days.</p>
       <h2>Your email address and payments</h2>
-      <p>Stripe handles payments. It collects your card and billing details, and we never see your full card number. We can see your email address, your subscription, your payment history and limited card details, such as the last four digits. Your license key is stored with your subscription at Stripe, also after the subscription ends, so that you get the same key if you come back.</p>
+      <p>Stripe handles payments. It collects your card and billing details, and we never see your full card number. We can see your email address, your billing details, your subscription, your payment history and limited card details, such as the last four digits. Your license key is stored with your subscription at Stripe, also after the subscription ends, so that you get the same key if you come back.</p>
       <p>The email address you type to start checkout goes to Stripe even if you don’t finish. We use it to check whether you’ve been a customer before.</p>
       <p>We use your email address to:</p>
       <ul>
