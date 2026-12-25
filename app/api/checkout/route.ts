@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateLicenseKey } from "@/lib/license";
-import { PORTAL_URL, PRICE, SUPPORT_EMAIL } from "@/lib/site";
+import { PORTAL_URL, PRICE, SITE_URL, SUPPORT_EMAIL, TERMS_DATE } from "@/lib/site";
+import { SELL_IN, US_ONLY } from "@/lib/country";
 import { cleanEmail, getStripe, PRODUCT, subscriptionsFor } from "@/lib/subscriptions";
 
 export async function POST(req: NextRequest) {
@@ -10,6 +11,11 @@ export async function POST(req: NextRequest) {
   if (process.env.CHECKOUT_ENABLED !== "true") {
     return NextResponse.json({ error: "Checkout is not open yet" }, { status: 503 });
   }
+
+  // A first check, before anyone types in a card. Vercel works the country out from the IP address and
+  // overwrites the header if a visitor sends their own. The webhook checks the billing country too.
+  const country = req.headers.get("x-vercel-ip-country");
+  if (country && country !== SELL_IN) return NextResponse.json({ error: US_ONLY }, { status: 403 });
 
   const body = await req.json().catch(() => null);
   const email = cleanEmail(body?.email);
@@ -43,18 +49,27 @@ export async function POST(req: NextRequest) {
   // For someone coming back, the webhook swaps it for the key they had (`returning_from`).
   const metadata: Record<string, string> = { product: PRODUCT, plan, license_key: generateLicenseKey() };
   if (ended) metadata.returning_from = ended.id;
+  if (TERMS_DATE) metadata.terms = TERMS_DATE;   // which version they agreed to
 
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     // Cards, and the wallets that hold them (Apple Pay, Google Pay). Not bank payments, which can fail
     // days after the key was sent, or pay-later services.
     payment_method_types: ["card"],
+    wallet_options: { link: { display: "never" } },   // Stripe's Link adds bank payments to "card"
     customer_email: email,   // fixed on Stripe's page, so the checks above hold for whoever pays
     line_items: [{ price: priceId, quantity: 1 }],
     subscription_data: { ...(returning ? {} : { trial_period_days: PRICE.trialDays }), metadata },
-    ...(returning && {
-      custom_text: { submit: { message: "Welcome back. The free trial is once per customer, so your subscription starts today." } },
-    }),
+    // Stripe won't go on without the tick, and keeps the answer with the purchase (`consent`).
+    consent_collection: { terms_of_service: "required" },
+    custom_text: {
+      terms_of_service_acceptance: {
+        message: `I agree to the [terms of service](${SITE_URL}/terms). The [privacy policy](${SITE_URL}/privacy) explains how we handle your information.`,
+      },
+      ...(returning && {
+        submit: { message: "Welcome back. The free trial is once per customer, so your subscription starts today." },
+      }),
+    },
     success_url: `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${siteUrl}/pricing`,
     metadata,

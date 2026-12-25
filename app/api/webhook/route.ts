@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { activateLicenseKey, deactivateLicenseKey } from "@/lib/license";
-import { sendLicenseEmail } from "@/lib/email";
+import { SELL_IN, undoPurchase } from "@/lib/country";
+import { sendLicenseEmail, sendNotSoldEmail } from "@/lib/email";
 import { ACTIVE_STATUSES, getStripe, PRODUCT, takeOverKey } from "@/lib/subscriptions";
 
 export async function POST(req: NextRequest) {
@@ -40,6 +41,15 @@ export async function POST(req: NextRequest) {
       let returning = false;
       if (subscriptionId) {
         const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+        const country = session.customer_details?.address?.country;
+        if (!country) console.error(`Checkout ${session.id} has no billing country`);   // cards always have one
+        if (country && country !== SELL_IN) {
+          const refunded = await undoPurchase(stripe, subscription);
+          await deactivateLicenseKey(licenseKey);   // an earlier event may have activated it
+          await sendNotSoldEmail(email, refunded);
+          console.log(`Checkout ${session.id}: billing address outside the US, undone${refunded ? " and refunded" : ""}`);
+          return NextResponse.json({ received: true });
+        }
         if (!ACTIVE_STATUSES.has(subscription.status)) {
           console.log(`Checkout ${session.id}: subscription is ${subscription.status}, not issuing`);
           return NextResponse.json({ received: true });
@@ -90,7 +100,7 @@ export async function POST(req: NextRequest) {
         const currentKey = subscription.metadata?.license_key || licenseKey;
         // Its key now belongs to the subscription they came back with: leave it alone.
         if (subscription.metadata?.key_moved_to) return NextResponse.json({ received: true });
-        const active = ACTIVE_STATUSES.has(subscription.status);
+        const active = subscription.metadata?.product === PRODUCT && ACTIVE_STATUSES.has(subscription.status);
         if (active) await activateLicenseKey(currentKey);
         else await deactivateLicenseKey(currentKey);
         console.log(`License ${active ? "active" : "revoked"} for subscription ${subscription.id} (${subscription.status})`);

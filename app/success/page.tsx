@@ -1,11 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import { SELL_IN } from "@/lib/country";
 import { SUPPORT_EMAIL } from "@/lib/site";
+import { getStripe } from "@/lib/subscriptions";
 
-export const metadata: Metadata = { title: "You're all set", robots: { index: false } };
+export const metadata: Metadata = { title: "Your purchase", robots: { index: false } };
 
-export default function Success() {
+/** Was the billing address outside the US? Then the webhook undoes the purchase (see lib/country.ts). */
+async function notSold(id: unknown): Promise<boolean> {
+  if (typeof id !== "string" || !id.startsWith("cs_")) return false;
+  try {
+    const country = (await getStripe().checkout.sessions.retrieve(id)).customer_details?.address?.country;
+    return !!country && country !== SELL_IN;
+  } catch {
+    return false;   // the email tells them either way
+  }
+}
+
+export default async function Success({ searchParams }: { searchParams: Promise<{ session_id?: string | string[] }> }) {
+  if (await notSold((await searchParams).session_id)) {
+    return (
+      <section className="band">
+        <div className="wrap">
+          <PageHead title="We couldn't start your subscription">
+            For now, we only sell AI Recall in the United States, and your billing address is in another country. We&apos;re cancelling the subscription and paying back anything you were charged. You&apos;ll get an email about it.
+          </PageHead>
+          <p>Live in the United States? Write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and we&apos;ll help.</p>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="band">
       <div className="wrap">

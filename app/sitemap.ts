@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { PRIVACY_IS_DRAFT, SITE_URL } from "@/lib/site";
+import { PRIVACY_DATE, SITE_URL, TERMS_DATE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ["", "/pricing", "/download", "/setup", "/faq", "/support", "/changelog", "/docs/docker-setup"];
-  if (!PRIVACY_IS_DRAFT) paths.push("/privacy");
+  if (TERMS_DATE) paths.push("/terms");
+  if (PRIVACY_DATE) paths.push("/privacy");
   return paths.map((p) => ({ url: SITE_URL + p }));
 }

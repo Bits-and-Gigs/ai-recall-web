@@ -31,6 +31,7 @@ export default function SiteFooter() {
         <nav aria-label="More">
           <h2>More</h2>
           <ul>
+            <li><Link href="/terms">Terms of service</Link></li>
             <li><Link href="/privacy">Privacy policy</Link></li>
             <li><a href="/install.md">Install guide for AI agents</a></li>
           </ul>

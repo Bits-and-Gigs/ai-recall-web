@@ -48,7 +48,7 @@ export default function BuyButton({ plan, primary = false }: { plan: "monthly" |
     <form onSubmit={handleSubmit} className="buy-form">
       <label htmlFor={id}>Your email address</label>
       <input id={id} name="email" type="email" autoComplete="email" required maxLength={254} autoFocus aria-describedby={`${id}-note`} />
-      <p className="small" id={`${id}-note`}>We send your license key here. Been a customer before? Use the same address to get your old key back.</p>
+      <p className="small" id={`${id}-note`}>We send your license key here. Been a customer before? Use the same address to get your old key back. For now, we only sell AI Recall in the United States.</p>
       <button type="submit" disabled={loading} className={className}>
         {loading ? "Opening checkout…" : "Continue to payment details"}
       </button>

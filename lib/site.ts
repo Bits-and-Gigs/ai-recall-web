@@ -5,8 +5,10 @@
 // app/api/checkout/route.ts), so set both at go-live.
 export const COMING_SOON = true;
 
-// The privacy policy shows a "draft" note and stays out of search engines until it's reviewed.
-export const PRIVACY_IS_DRAFT = true;
+// The day each page takes effect, such as "January 1, 2027". While it's empty, the page shows a "draft"
+// note and stays out of search engines. Set both before checkout opens: customers agree to the terms.
+export const TERMS_DATE: string = "";
+export const PRIVACY_DATE: string = "";
 
 // Stripe's no-code customer portal, where people cancel by themselves. While it's empty, the pages
 // and the license email say to cancel by email. Fill it in before launch.

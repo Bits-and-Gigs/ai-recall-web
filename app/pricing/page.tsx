@@ -59,7 +59,7 @@ export default function Pricing() {
             You need a card to start, and you pay nothing for {PRICE.trialDays} days. After that it&apos;s{" "}
             {PRICE.monthly} a month or {PRICE.annual} a year until you cancel. Changed your mind? You can get a
             full refund within 30 days of your first payment, once per customer. Stripe handles the payment,
-            and your license key arrives by email.
+            and your license key arrives by email. For now, we only sell AI Recall in the United States.
           </p>
         </div>
       </section>

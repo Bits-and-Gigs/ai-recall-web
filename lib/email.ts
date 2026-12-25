@@ -86,3 +86,21 @@ export async function sendReplacementKeyEmail(to: string, licenseKey: string): P
   });
   if (error) throw new Error(`Resend: ${error.message}`);
 }
+
+/** Sent when the billing address turns out to be outside the US (see lib/country.ts). */
+export async function sendNotSoldEmail(to: string, refunded: boolean): Promise<void> {
+  const { error } = await getResend().emails.send({
+    from: process.env.RESEND_FROM || "AI Recall <licenses@airecall.app>",
+    replyTo: SUPPORT_EMAIL,
+    to,
+    subject: "We couldn't start your AI Recall subscription",
+    html: `
+      <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; padding: 40px 20px; color: #111;">
+        <h1 style="font-size: 24px; margin-bottom: 8px;">We couldn&apos;t start your subscription</h1>
+        <p style="color: #555; line-height: 1.6;">For now, we only sell AI Recall in the United States, and your billing address is in another country. We&apos;ve cancelled your subscription${refunded ? " and refunded your payment in full. Your bank can take a few days to show it" : ", and you haven&apos;t been charged"}.</p>
+        <p style="color: #555; line-height: 1.6;">Live in the United States? Reply to this email and we&apos;ll help.</p>
+      </div>
+    `,
+  });
+  if (error) throw new Error(`Resend: ${error.message}`);
+}
