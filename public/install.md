@@ -125,7 +125,7 @@ You can do almost all of this yourself.
    3. A browser page opens with a number. In the AI Recall window, check that it shows the same
       number and click **Allow**.
 5. Add the standing instructions to `~/.claude/CLAUDE.md` (create it if needed). If a section
-   called "AI Recall (my memory)" is already there, replace just that section when it differs.
+   called "AI Recall" or "AI Recall (my memory)" is already there, replace just that section when it differs.
    Don't touch the user's other instructions.
 6. After the restart and approval, save the test thought.
 
