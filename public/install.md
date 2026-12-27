@@ -119,8 +119,9 @@ You can do almost all of this yourself.
    ```
    This writes to the user's `~/.claude.json`, not to the project. Don't use `--scope project`,
    which writes `.mcp.json` into the repository.
-3. `claude mcp list` will show `airecall … ! Needs authentication` until the user approves it.
-   That's expected, not an error.
+3. If the URL starts with `http://127.0.0.1`, there's no sign-in: just tell the user to start a new
+   Claude Code session, and go to step 5. Otherwise `claude mcp list` will show
+   `airecall … ! Needs authentication` until the user approves it. That's expected, not an error.
 4. Tell the user, in this order:
    1. Start a new Claude Code session (servers load at startup, so `/mcp` in the current session
       won't list it yet). `claude --continue` keeps the conversation.
@@ -130,7 +131,7 @@ You can do almost all of this yourself.
 5. Add the standing instructions to `~/.claude/CLAUDE.md` (create it if needed). If a section
    called "AI Recall" or "AI Recall (my memory)" is already there, replace just that section when it differs.
    Don't touch the user's other instructions.
-6. After the restart and approval, save the test thought.
+6. After the restart (and approval, if needed), save the test thought.
 
 *Status: tested end to end on Windows (WSL), December 2026.*
 
@@ -214,10 +215,11 @@ Free plan and the mobile apps are not tested.*
 
 You can do almost all of this yourself.
 
-1. Check: `codex mcp list`. If `airecall` is there with the same URL and `OAuth`, it's done. If the
-   URL differs, remove it first: `codex mcp remove airecall`.
-2. Tell the user that a browser page with a two-digit number is about to open, and that they should
-   click **Allow** in the AI Recall window if it shows the same number. Then run:
+1. Check: `codex mcp list`. If `airecall` is there with the same URL, and `OAuth` unless the URL starts with
+   `http://127.0.0.1`, it's done. If the URL differs, remove it first: `codex mcp remove airecall`.
+2. If the URL starts with `http://127.0.0.1`, there's no sign-in: just run the command below. Otherwise,
+   first tell the user that a browser page with a two-digit number is about to open, and that they
+   should click **Allow** in the AI Recall window if it shows the same number. Then run:
    ```
    codex mcp add airecall --url <MCP URL>
    ```
@@ -235,7 +237,7 @@ ChatGPT desktop app, where Codex is a separate mode. The older app is "ChatGPT C
 Standing instructions: `~/.codex/AGENTS.md`.
 
 *Status: tested end to end on Windows with the Codex command line and in the ChatGPT desktop app's
-Codex mode, December 2026.*
+Codex mode, December 2026. The app's Codex mode is also tested with AI Recall in local mode.*
 
 ### Grok Build (formerly Cursor)
 
@@ -251,7 +253,8 @@ Cursor was renamed Grok Build in November 2026. Its settings are still in `~/.cu
    }
    ```
 2. Save the standing instructions as a user rule, if you can.
-3. Tell the user, in this order (no restart is needed):
+3. If the URL starts with `http://127.0.0.1`, there's no sign-in: skip steps 1 and 2 below. Tell the
+   user, in this order (no restart is needed):
    1. Open **Customize** in the sidebar, click **Manage**, then **MCPs**. Next to **airecall**,
       click **Sign In**.
    2. A page with a two-digit number opens. In the AI Recall window, check that it shows the same
@@ -279,7 +282,9 @@ Standing instructions: a user rule (**Customize** → **Manage** → **Rules**).
    already in the old file, move it: chat's **Customizations** → **Migrations** → **Migrate**.
 2. Add the standing instructions to `~/.copilot/copilot-instructions.md` (create it if needed).
    Don't touch the user's other instructions.
-3. Tell the user, in this order:
+3. If the URL starts with `http://127.0.0.1`, there's no sign-in, so don't mention one: tell the user to
+   start a new chat, paste the setup prompt again, and allow AI Recall's tools when Copilot asks.
+   Otherwise tell them, in this order:
    1. Start a new chat and paste the setup prompt again. When it says "MCP authentication
       required", click **Authenticate**, then **Open**.
    2. A page with a two-digit number opens. In the AI Recall window, check that it shows the same
@@ -289,7 +294,7 @@ Standing instructions: a user rule (**Customize** → **Manage** → **Rules**).
 The user must be signed in to GitHub Copilot; the Free plan is enough. If chat only says "Sorry,
 something went wrong" or offers no model right after signing in, quit VS Code and open it again.
 
-*Status: tested end to end on Windows (Copilot Free), December 2026.*
+*Status: tested end to end on Windows (Copilot Free), also with AI Recall in local mode, December 2026.*
 
 ### Other apps
 

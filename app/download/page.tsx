@@ -23,7 +23,7 @@ const platforms = [
     files: [{ label: "Download for Mac", file: `airecall_${VERSION}_aarch64.dmg` }],
     steps: ["Open the file and drag AI Recall to Applications.", "Open it and paste in your license key.", "Look for AI Recall in your menu bar."],
     // Remove once macOS notarization is on (MACOS_NOTARIZE=true in ai-recall).
-    note: "macOS blocks AI Recall the first time you open it, because Apple hasn't finished approving our developer account. Go to System Settings → Privacy & Security, scroll down and click Open Anyway. You only need to do this once.",
+    note: "macOS blocks AI Recall the first time you open it, because Apple hasn't finished approving our developer account. Go to System Settings → Privacy & Security, scroll down and click Open Anyway. In the next box click Open Anyway again (not Move to Trash), then enter your Mac password. You only need to do this once.",
   },
   {
     name: "Linux",
