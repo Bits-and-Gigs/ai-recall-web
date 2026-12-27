@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Cancel from "@/components/Cancel";
 import PageHead from "@/components/PageHead";
 import { pageMeta } from "@/lib/meta";
 import { SUPPORT_EMAIL } from "@/lib/site";
@@ -69,6 +70,10 @@ const fixes: { q: string; a: React.ReactNode }[] = [
         Then open AI Recall again. If macOS still blocks it, click <em>Open Anyway</em> on the same page.
       </>
     ),
+  },
+  {
+    q: "I want to cancel or get a refund",
+    a: <><Cancel /> For a full refund within 30 days of your first payment, use the <Link href="/refund">refund page</Link>.</>,
   },
   {
     q: "I lost my license key",

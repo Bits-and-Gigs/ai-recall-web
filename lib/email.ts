@@ -1,4 +1,5 @@
-import { PORTAL_URL, PRICE, SUPPORT_EMAIL } from "@/lib/site";
+import { dollars, type RefundState } from "@/lib/refund";
+import { PORTAL_URL, PRICE, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 import { Resend } from "resend";
 
 function getResend() {
@@ -40,6 +41,7 @@ export async function sendLicenseEmail(
           ${date
             ? `<strong>Your trial:</strong> it&apos;s free until ${date}. Then you&apos;ll be charged ${price} until you cancel. ${cancel} If you cancel before ${date}, you pay nothing.`
             : `<strong>Your subscription:</strong> ${price} until you cancel. ${cancel}`}
+          Not for you? Get a <a href="${SITE_URL}/refund" style="color: #111;">full refund</a> within 30 days of your first payment, once per customer.
         </p>
         <p style="color: #555; line-height: 1.6;">
           Keep this key private. If you run AI Recall on your own server, follow the
@@ -103,4 +105,60 @@ export async function sendNotSoldEmail(to: string, refunded: boolean): Promise<v
     `,
   });
   if (error) throw new Error(`Resend: ${error.message}`);
+}
+
+/** A short message in the same style as the others. `once`: Resend sends it only once a day with the same value. */
+async function sendNote(to: string, subject: string, title: string, paragraphs: string[], once?: string): Promise<void> {
+  const { error } = await getResend().emails.send({
+    from: process.env.RESEND_FROM || "AI Recall <licenses@airecall.app>",
+    replyTo: SUPPORT_EMAIL,
+    to,
+    subject,
+    html: `
+      <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; padding: 40px 20px; color: #111;">
+        <h1 style="font-size: 24px; margin-bottom: 8px;">${title}</h1>
+        ${paragraphs.map((p) => `<p style="color: #555; line-height: 1.6;">${p}</p>`).join("\n        ")}
+        <p style="color: #666; font-size: 12px; margin-top: 48px; border-top: 1px solid #eee; padding-top: 16px;">
+          Questions? Reply to this email.
+        </p>
+      </div>
+    `,
+  }, once ? { idempotencyKey: once } : undefined);
+  if (error) throw new Error(`Resend: ${error.message}`);
+}
+
+const button = (link: string, text: string) =>
+  `<a href="${link}" style="display: inline-block; background: #111; color: #fff; padding: 12px 20px; border-radius: 8px; text-decoration: none;">${text}</a>`;
+const manage = PORTAL_URL
+  ? `<a href="${PORTAL_URL}" style="color: #111;">Manage subscription</a>`
+  : `an email to <a href="mailto:${SUPPORT_EMAIL}" style="color: #111;">${SUPPORT_EMAIL}</a>`;
+
+/** The answer to someone who typed their address on the refund page. */
+export async function sendRefundLinkEmail(to: string, refund: RefundState, link: string): Promise<void> {
+  const ignore = "Didn&apos;t ask for this? You can ignore it. Nothing changes unless you use the link.";
+  if (refund.state === "ok") {
+    return sendNote(to, "Your AI Recall refund link", "Get your refund", [
+      `You can get ${dollars(refund.amount)} back. Open this link to check the details and confirm. It works for 24 hours.`,
+      button(link, "Continue to your refund"),
+      ignore,
+    ]);
+  }
+  const why = {
+    none: "",
+    unpaid: refund.state === "unpaid" && refund.subscribed
+      ? `You haven&apos;t been charged for AI Recall, so there&apos;s nothing to refund. To make sure you never are, cancel before your trial ends: ${manage}.`
+      : "You were never charged for AI Recall, and your subscription has ended. There&apos;s nothing to refund, and you don&apos;t need to do anything.",
+    used: "You&apos;ve already had your refund, which is once per customer. Banks usually take 5 to 10 days to show it. If something else went wrong, reply to this email.",
+    late: "It&apos;s been more than 30 days since your first payment, so we can&apos;t refund it automatically. If something went wrong or a renewal caught you by surprise, reply to this email and tell us what happened.",
+    ask: "We can&apos;t do this refund automatically. Reply to this email and we&apos;ll look into it.",
+  }[refund.state];
+  return sendNote(to, "About your AI Recall refund", "About your refund", [why]);
+}
+
+export async function sendRefundedEmail(to: string, cents: number, invoice: string): Promise<void> {
+  await sendNote(to, "Your AI Recall refund", "Your refund is on its way", [
+    `We&apos;ve refunded ${dollars(cents)} to the card you paid with. Banks usually take 5 to 10 days to show it. Your subscription has ended, and you won&apos;t be charged again.`,
+    "Your memories are still on your computer or server, and you can still open them in AI Recall.",
+    "Was something missing or broken? Reply and tell us. We read every message.",
+  ], `refunded-${invoice}`);
 }

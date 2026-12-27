@@ -1,0 +1,71 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+
+/** Sends `body` to /api/refund. */
+function useRefund() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  async function send(body: object) {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/refund", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (res.status === 429) throw new Error("Too many tries. Please wait 10 minutes, then try again.");   // Vercel's firewall
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Something went wrong");
+      setDone(true);
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Something went wrong");
+    }
+    setLoading(false);
+  }
+  return { loading, error, done, send };
+}
+
+export function AskForRefund({ support }: { support: string }) {
+  const { loading, error, done, send } = useRefund();
+  if (done) {
+    return (
+      <div className="callout" role="status">
+        <p><b>Check your email.</b> If you&apos;ve subscribed with that address, we&apos;ve sent you a message with the next step. The link in it works for 24 hours.</p>
+        <p>Nothing after a few minutes? Check your spam folder and the address, or write to <a href={`mailto:${support}`}>{support}</a>.</p>
+      </div>
+    );
+  }
+  return (
+    <form className="buy-form" style={{ maxWidth: 420 }} onSubmit={(e) => { e.preventDefault(); send({ email: new FormData(e.currentTarget).get("email") }); }}>
+      <label htmlFor="refund-email">The email address you signed up with</label>
+      <input id="refund-email" name="email" type="email" autoComplete="email" required maxLength={254} />
+      <button type="submit" disabled={loading} className="btn btn--wide btn--primary">{loading ? "Sending…" : "Email me a refund link"}</button>
+      {error && <p className="error" role="alert">{error}</p>}
+    </form>
+  );
+}
+
+export function ConfirmRefund({ token, amount }: { token: string; amount: string }) {
+  const { loading, error, done, send } = useRefund();
+  if (done) {
+    return (
+      <div className="callout" role="status">
+        <p><b>Done. Your {amount} is on its way back to your card.</b> Banks usually take 5 to 10 days to show it. Your subscription has ended, and you won&apos;t be charged again.</p>
+        <p>Your memories are still on your computer or server. Thanks for giving AI Recall a try.</p>
+      </div>
+    );
+  }
+  return (
+    <>
+      <div className="btns">
+        <button type="button" disabled={loading} className="btn btn--primary" onClick={() => send({ token })}>{loading ? "Refunding…" : `Refund ${amount} and end my subscription`}</button>
+        <Link className="btn btn--secondary" href="/">Never mind</Link>
+      </div>
+      {error && <p className="error" role="alert">{error}</p>}
+    </>
+  );
+}

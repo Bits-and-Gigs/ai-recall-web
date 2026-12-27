@@ -3,7 +3,7 @@ import BuyButton from "@/components/BuyButton";
 import Cancel from "@/components/Cancel";
 import PageHead from "@/components/PageHead";
 import { pageMeta } from "@/lib/meta";
-import { COMING_SOON, PRICE, RELAY_REPO, SUPPORT_EMAIL } from "@/lib/site";
+import { COMING_SOON, PRICE, RELAY_REPO } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/pricing",
@@ -63,8 +63,8 @@ export default function Pricing() {
           </div>
           <p className="muted" style={{ marginTop: 24 }}>
             You need a card to start, and you pay nothing for {PRICE.trialDays} days. After that it&apos;s{" "}
-            {PRICE.monthly} a month or {PRICE.annual} a year until you cancel. Changed your mind? You can get a
-            full refund within 30 days of your first payment, once per customer. Stripe handles the payment,
+            {PRICE.monthly} a month or {PRICE.annual} a year until you cancel. Changed your mind? You can get a{" "}
+            <Link href="/refund">full refund</Link> within 30 days of your first payment, once per customer. Stripe handles the payment,
             and your license key arrives by email. For now, we only sell AI Recall in the United States.
           </p>
           {/* Stripe Climate, 1% of revenue. Change or remove this line the day the contribution changes. */}
@@ -138,7 +138,7 @@ export default function Pricing() {
           <h2 style={{ marginBottom: 16 }}>Before you buy</h2>
           <details className="faq">
             <summary>Can I get a refund?</summary>
-            <div><p>Yes. Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> within 30 days of your first payment for a full refund, once per customer.</p></div>
+            <div><p>Yes. Use the <Link href="/refund">refund page</Link> within 30 days of your first payment for a full refund, once per customer.</p></div>
           </details>
           <details className="faq">
             <summary>How do I cancel?</summary>

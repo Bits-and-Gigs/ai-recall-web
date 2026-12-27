@@ -46,7 +46,7 @@ export default function Terms() {
       <p><b>What stops is the connection </b><b>you subscribed to</b><b>.</b> Without a subscription, AI apps can’t look up or save memories through our relay or the server version. You can still use the desktop app for free, as section 2 describes.</p>
       <p><b>You can come back.</b> Subscribe again with the same email address and you get the same license key back. The free trial is once per customer, so you pay from the first day.</p>
       <h2>5. Refunds</h2>
-      <p>If you ask within 30 days of your first payment, we’ll refund that payment in full. Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from the address you signed up with. This is once per customer, and your subscription ends when we refund you.</p>
+      <p>If you ask within 30 days of your first payment, we’ll refund that payment in full. Use <Link href="/refund">airecall.app/refund</Link>, or email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from the address you signed up with. This is once per customer, and your subscription ends when we refund you.</p>
       <p>We don’t have to refund other payments, such as renewals or partly used months and years, unless the law requires it or these terms say we will. But if something went wrong or a renewal caught you by surprise, please ask. We may choose to refund all or part of a payment, case by case. Doing that once doesn’t mean we have to do it again.</p>
       <h2>6. Who your subscription covers</h2>
       <p><b>One person.</b> Each subscription is for one person. You can use the same one for everything: your personal life, freelance work and your job, even if your employer pays you back. If you use it for an employer, check that they’re OK with it.</p>

@@ -49,7 +49,14 @@ export async function tellChanged(s: Stripe.Subscription, before: Partial<Stripe
 
 /** Only the endings `tellChanged` hasn't announced: at once, or because payments kept failing. */
 export async function tellEnded(s: Stripe.Subscription) {
-  if (s.cancel_at_period_end || s.cancel_at) return;
+  if (s.cancel_at_period_end || s.cancel_at || s.metadata.refunded) return;   // refunds: tellRefund
   const why = s.cancellation_details?.reason === "payment_failed" ? "payments kept failing" : "ended at once";
   await tell(`👋 Subscription over (${why}): ${plan(s)} plan.`);
+}
+
+/** `s` null: the refund broke off, and the customer may need help. */
+export async function tellRefund(s: Stripe.Subscription | null, cents: number) {
+  await tell(s
+    ? `💸 Refunded $${(cents / 100).toFixed(2)} and ended: ${plan(s)} plan. They used the refund page.`
+    : "⚠️ A refund from the refund page didn't go through. Check Stripe for a subscription marked refunded whose payment wasn't paid back. The website's log says why.");
 }

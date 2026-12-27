@@ -4,6 +4,7 @@ import { activateLicenseKey, deactivateLicenseKey } from "@/lib/license";
 import { SELL_IN, undoPurchase } from "@/lib/country";
 import { sendLicenseEmail, sendNotSoldEmail } from "@/lib/email";
 import { tellChanged, tellEnded, tellStarted } from "@/lib/notify";
+import { addRefundNote } from "@/lib/refund";
 import { ACTIVE_STATUSES, getStripe, isHandmade, PRODUCT, takeOverKey } from "@/lib/subscriptions";
 
 export async function POST(req: NextRequest) {
@@ -82,7 +83,10 @@ export async function POST(req: NextRequest) {
       await sendLicenseEmail(email, licenseKey, session.metadata?.plan, trialEnd, returning);
       if (started) {
         const subscription = started;
-        after(() => tellStarted(subscription, returning));   // once Stripe has its answer
+        after(async () => {   // once Stripe has its answer
+          await tellStarted(subscription, returning);
+          await addRefundNote(stripe, subscription);
+        });
       }
       console.log(`License issued for checkout ${session.id} (subscription ${session.subscription})`);
     } catch (err) {

@@ -27,6 +27,7 @@ export default function SiteFooter() {
             <li><Link href="/faq">FAQ</Link></li>
             <li><Link href="/support">Support</Link></li>
             {PORTAL_URL && <li><a href={PORTAL_URL}>Manage subscription</a></li>}
+            <li><Link href="/refund">Get a refund</Link></li>
           </ul>
         </nav>
         <nav aria-label="More">
