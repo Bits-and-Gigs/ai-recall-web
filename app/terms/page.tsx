@@ -17,7 +17,7 @@ export default function Terms() {
       <p>These terms are an agreement between you and Bits and Gigs LLC, a Georgia limited liability company (“we” or “us”). They cover the AI Recall desktop app, the AI Recall server version, our relay and the airecall.app website. By buying, installing or using AI Recall, you agree to them. If you don’t agree, please don’t use AI Recall.</p>
       <h2>The short version</h2>
       <ul>
-        <li><b>Price:</b> the desktop app is free with AI apps on the same computer, or through a relay you run yourself. To use our relay or the server version, it’s $10 a month or $96 a year after a 7-day free trial. That renews automatically until you cancel.</li>
+        <li><b>Price:</b> the desktop app is free with coding apps that run on your computer, such as Claude Code, Codex and VS Code, or with any AI app through a relay you run yourself. To use our relay, which ChatGPT, Claude and Gemini need even in their desktop apps, or the server version, it’s $10 a month or $96 a year after a 7-day free trial. That renews automatically until you cancel.</li>
         <li><b>Cancelling:</b> you can cancel online at any time, and get a full refund within 30 days of your first payment.</li>
         <li><b>Who </b><b>a subscription</b><b> covers:</b> one person, for both personal use and work, with one running copy.</li>
         <li><b>Your memories:</b> they’re yours, and they stay on your computer or server. If you cancel, you can still use them in AI Recall, and the desktop app still works for free as described above.</li>
@@ -27,7 +27,7 @@ export default function Terms() {
       <h2>1. Who can use AI Recall</h2>
       <p>You need to be at least 18 years old and able to enter into a contract. We currently sell AI Recall only to people in the United States. You can’t use AI Recall if sanctions or export laws bar us from providing it to you.</p>
       <h2>2. Free use, your free trial, price and renewals</h2>
-      <p><b>Free use.</b> You can use the desktop app without a subscription or a license key from us, for personal use and for work. It works with AI apps that run on the same computer, and with any AI app through a relay that you run yourself. We don’t charge for this. You need a subscription to use our relay or the server version, and the rest of this section is about that.</p>
+      <p><b>Free use.</b> You can use the desktop app without a subscription or a license key from us, for personal use and for work. It works with AI apps that connect to it directly on your computer, which are mostly coding apps such as Claude Code, Codex and VS Code. It doesn’t work this way with ChatGPT, Claude or Gemini, even in their desktop apps, because those connect from the cloud. You can use any compatible AI app for free through a relay that you run yourself. We don’t charge for this. You need a subscription to use our relay or the server version, and the rest of this section is about that.</p>
       <p><b>Free trial.</b> New customers get 7 days free, once per customer. You need a card to start. When the trial ends, we charge your card for your first month or year unless you’ve cancelled. The email with your license key tells you the date.</p>
       <p><b>Price and automatic renewal.</b> AI Recall costs $10 a month or $96 a year, plus any sales tax shown at checkout. Your subscription renews automatically at the end of each month or year, and we charge your card each time until you cancel.</p>
       <p><b>Yearly plans.</b> We’ll email you a reminder about 30 days before your plan renews.</p>

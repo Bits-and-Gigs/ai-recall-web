@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { deactivateLicenseKey } from "@/lib/license";
-import { PRODUCT } from "@/lib/subscriptions";
+import { isHandmade, PRODUCT } from "@/lib/subscriptions";
 
-// Revoke a development license key: one no Stripe subscription holds (made with the ops
-// scripts or the admin dashboard). Called by the desktop app's developer mode when it
+// Revoke a development license key: a free one from the admin dashboard, or one no Stripe
+// subscription holds (made with the ops scripts). Called by the desktop app's developer mode when it
 // deactivates a device, so testing doesn't need a reinstall.
 //
 // No admin secret: proof of holding the key is the authorization, and the only thing a
@@ -32,15 +32,17 @@ export async function POST(req: NextRequest) {
 
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const found = await stripe.subscriptions.search({ query: `metadata['license_key']:'${key}'` });
-  if (found.data.some((s) => s.metadata?.product === PRODUCT)) {
+  const ours = found.data.filter((s) => s.metadata?.product === PRODUCT);
+  if (ours.some((s) => !isHandmade(s))) {
     return NextResponse.json({ error: "This key belongs to a subscription", revoked: false }, { status: 409 });
   }
 
   try {
+    for (const s of ours) if (s.status !== "canceled") await stripe.subscriptions.cancel(s.id);
     await deactivateLicenseKey(key);
   } catch (err) {
-    console.error("Dev revoke: relay call failed:", err);
-    return NextResponse.json({ error: "The relay didn't respond" }, { status: 502 });
+    console.error("Dev revoke failed:", err);
+    return NextResponse.json({ error: "It didn't work. Try again" }, { status: 502 });
   }
   console.log("Dev revoke: a development key was revoked");
   return NextResponse.json({ revoked: true });

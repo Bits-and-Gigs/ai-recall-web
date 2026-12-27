@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { timingSafeEqual } from "crypto";
 import Stripe from "stripe";
+import { authorized, corsHeaders, KEY_PATTERN } from "@/lib/admin";
 import { activateLicenseKey, deactivateLicenseKey, generateLicenseKey } from "@/lib/license";
 import { sendReplacementKeyEmail } from "@/lib/email";
-import { ACTIVE_STATUSES, PRODUCT } from "@/lib/subscriptions";
+import { ACTIVE_STATUSES, isHandmade, PRODUCT } from "@/lib/subscriptions";
 
 // Replace a customer's license key, e.g. after their MCP URL (which contains the key) leaked.
 // Called by the admin dashboard (admin.airecall.app) and ai-recall-ops/replace_key.py, both
@@ -18,41 +18,17 @@ import { ACTIVE_STATUSES, PRODUCT } from "@/lib/subscriptions";
 //   5. remove the old key from the relay
 // If 3 or 4 fails, the earlier steps are undone and the old key keeps working.
 
-const ADMIN_ORIGIN = "https://admin.airecall.app";
-const KEY_PATTERN = /^(air|bwz)-[0-9a-f-]{20,40}$/i;
-
-function corsHeaders(req: NextRequest): Record<string, string> {
-  const origin = req.headers.get("origin");
-  if (origin !== ADMIN_ORIGIN) return {};
-  return {
-    "Access-Control-Allow-Origin": ADMIN_ORIGIN,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Authorization, Content-Type",
-    "Access-Control-Max-Age": "600",
-    Vary: "Origin",
-  };
-}
-
-function authorized(req: NextRequest): boolean {
-  const secret = process.env.RELAY_ADMIN_SECRET;
-  const header = req.headers.get("authorization") ?? "";
-  if (!secret || !header.startsWith("Bearer ")) return false;
-  const given = Buffer.from(header.slice(7));
-  const expected = Buffer.from(secret);
-  return given.length === expected.length && timingSafeEqual(given, expected);
-}
-
 function maskEmail(email: string): string {
   const [user, domain] = email.split("@");
   return `${user.slice(0, 1)}***@${domain ?? ""}`;
 }
 
 export async function OPTIONS(req: NextRequest) {
-  return new NextResponse(null, { status: 204, headers: corsHeaders(req) });
+  return new NextResponse(null, { status: 204, headers: corsHeaders(req, "POST") });
 }
 
 export async function POST(req: NextRequest) {
-  const headers = corsHeaders(req);
+  const headers = corsHeaders(req, "POST");
   const reply = (status: number, body: Record<string, unknown>) =>
     NextResponse.json(body, { status, headers });
 
@@ -87,6 +63,9 @@ export async function POST(req: NextRequest) {
     return reply(409, { error: `${matches.length} subscriptions hold this key; fix them in Stripe first`, subscriptions: matches.map((s) => s.id) });
   }
   const subscription = matches[0];
+  if (isHandmade(subscription)) {
+    return reply(409, { error: "This is a free key. Turn it off in the list of free keys, and make a new one" });
+  }
   const customer = subscription.customer as Stripe.Customer | Stripe.DeletedCustomer;
   const email = "deleted" in customer && customer.deleted ? null : (customer as Stripe.Customer).email;
 

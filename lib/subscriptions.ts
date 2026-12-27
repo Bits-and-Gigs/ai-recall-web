@@ -4,6 +4,10 @@ import Stripe from "stripe";
 // which gets the same sandbox events, leaves them alone.
 export const PRODUCT = process.env.STRIPE_PRODUCT_TAG || "airecall";
 
+/** A free key we gave out ourselves (app/api/admin/keys), not something a customer bought. */
+export const isHandmade = (s: Stripe.Subscription) =>
+  s.metadata?.product === PRODUCT && s.metadata.handmade === "yes";
+
 // Statuses that keep a working key. past_due keeps it during Stripe's payment retries;
 // unpaid, paused, canceled and incomplete_expired revoke it. If an unpaid or paused
 // subscription becomes active again, the same key is re-activated.

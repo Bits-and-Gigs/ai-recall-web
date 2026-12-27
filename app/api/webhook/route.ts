@@ -4,7 +4,7 @@ import { activateLicenseKey, deactivateLicenseKey } from "@/lib/license";
 import { SELL_IN, undoPurchase } from "@/lib/country";
 import { sendLicenseEmail, sendNotSoldEmail } from "@/lib/email";
 import { tellChanged, tellEnded, tellStarted } from "@/lib/notify";
-import { ACTIVE_STATUSES, getStripe, PRODUCT, takeOverKey } from "@/lib/subscriptions";
+import { ACTIVE_STATUSES, getStripe, isHandmade, PRODUCT, takeOverKey } from "@/lib/subscriptions";
 
 export async function POST(req: NextRequest) {
   const stripe = getStripe();
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
         const active = subscription.metadata?.product === PRODUCT && ACTIVE_STATUSES.has(subscription.status);
         if (active) await activateLicenseKey(currentKey);
         else await deactivateLicenseKey(currentKey);
-        after(() => event.type === "customer.subscription.deleted"
+        if (!isHandmade(subscription)) after(() => event.type === "customer.subscription.deleted"
           ? tellEnded(snapshot)
           : tellChanged(snapshot, (event.data.previous_attributes ?? {}) as Partial<Stripe.Subscription>));
         console.log(`License ${active ? "active" : "revoked"} for subscription ${subscription.id} (${subscription.status})`);
