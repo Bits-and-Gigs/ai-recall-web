@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ApprovalPicture from "@/components/ApprovalPicture";
+import ChooseVersion from "@/components/ChooseVersion";
 import MemoryDiagram from "@/components/MemoryDiagram";
 import { pageMeta } from "@/lib/meta";
 import { CTA, PRICE, RELAY_REPO } from "@/lib/site";
@@ -27,8 +28,8 @@ export default function Home() {
               <Link className="btn btn--secondary" href="/setup">See how setup works</Link>
             </div>
             <p className="small">
-              {PRICE.monthly} a month after a {PRICE.trialDays}-day free trial. Only use coding apps
-              like Claude Code or VS Code? <Link href="/compatibility">See which ones are free</Link>.
+              {PRICE.monthly} a month after a {PRICE.trialDays}-day free trial, or free if you only use coding apps
+              like Claude Code or VS Code. <Link href="#choose">See which one you need</Link>.
             </p>
             <p className="tag">Keep your AI&apos;s memory on your computer, not in a datacenter.</p>
             <p className="small">
@@ -66,6 +67,8 @@ export default function Home() {
           </ol>
         </div>
       </section>
+
+      <ChooseVersion />
 
       <section className="band">
         <div className="wrap">

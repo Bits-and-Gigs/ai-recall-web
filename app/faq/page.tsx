@@ -26,7 +26,7 @@ const groups: [string, [string, ReactNode][]][] = [
   ]],
   ["Setup and devices", [
     ["Do I need to be technical?", <p key="a">Not for the desktop app. You install it, paste in your license key (or choose to use it free), copy a prompt into your AI app and, for apps like ChatGPT and Claude, click Allow. The server version is for people who are comfortable with Docker.</p>],
-    ["Should I get the desktop app or the server version?", <p key="a">Most people should get the desktop app. Choose the server version if you want your memory available around the clock and already run a server. <Link href="/download#compare">Compare them</Link>.</p>],
+    ["Should I get the desktop app or the server version?", <p key="a">Most people should get the desktop app. Choose the server version if you want your memory available around the clock and already run a server. The subscription costs the same for both. <Link href="/pricing#choose">See which one you need</Link>, or <Link href="/download#compare">compare them in detail</Link>.</p>],
     ["Which computers does the desktop app run on?", <p key="a">Windows 10 or later (64-bit), macOS 14 or later on Apple Silicon, and most 64-bit Linux distributions.</p>],
     ["Does my computer need to stay on?", <p key="a">With the desktop app, yes. Your AI apps reach your memory through it, so it has to be running. It starts when you sign in, and closing the window leaves it running in the background.</p>],
     ["What happens when my computer is off?", <p key="a">Your AI apps still work, but they can&apos;t look up or save memories until your computer is on and AI Recall is running again.</p>],

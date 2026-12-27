@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BuyButton from "@/components/BuyButton";
 import Cancel from "@/components/Cancel";
+import ChooseVersion from "@/components/ChooseVersion";
 import PageHead from "@/components/PageHead";
 import { pageMeta } from "@/lib/meta";
 import { COMING_SOON, PRICE, RELAY_REPO } from "@/lib/site";
@@ -19,22 +20,15 @@ const included = [
   "Your memories stay yours: export them whenever you like, even after you cancel",
 ];
 
-const where = [
-  ["Only in coding apps on this computer, such as Claude Code, Codex and VS Code", "Free"],
-  ["In ChatGPT, Claude or Gemini, in the browser or their desktop apps", "Subscription"],
-  ["On more than one computer", "Subscription"],
-  ["Anywhere, and I'm happy to run my own relay", "Free"],
-];
-
 export default function Pricing() {
   return (
     <>
       <section className="band">
         <div className="wrap">
           <PageHead title="Pricing">
-            One plan, paid monthly or yearly, connects ChatGPT, Claude, Gemini and more. Try it free for{" "}
-            {PRICE.trialDays} days. Only use coding apps like Claude Code or VS Code?{" "}
-            <Link href="/compatibility">See which ones are free</Link>.
+            <b>Not a developer? You probably want this subscription.</b> It connects ChatGPT, Claude, Gemini and more
+            to one memory. Only use coding apps like Claude Code or VS Code? Then it&apos;s free.{" "}
+            <Link href="#choose">Compare your options</Link>
           </PageHead>
           <p className="muted" style={{ marginBottom: 24 }}>
             Runs on Windows 10 or later, Macs with an Apple chip (M1 or newer) on macOS 14 or later, and most
@@ -44,7 +38,7 @@ export default function Pricing() {
             <b>On your phone?</b> AI Recall runs on a computer.
             {!COMING_SOON && " You can start your trial here, then open our email on your computer to install it."}
           </p>
-          <div className="grid2">
+          <div className="grid2" id="plans">
             <div className="card">
               <h2>Monthly</h2>
               <p className="price">{PRICE.monthly} <span>a month</span></p>
@@ -72,6 +66,8 @@ export default function Pricing() {
         </div>
       </section>
 
+      <ChooseVersion lead={false} />
+
       <section className="band" id="free">
         <div className="wrap">
           <div className="sec-head">
@@ -80,15 +76,6 @@ export default function Pricing() {
               The desktop app is the same either way, with no limit on memories. What you pay us for is the
               connection between your computer and AI apps that run somewhere else.
             </p>
-          </div>
-          <h3 style={{ marginBottom: 8 }}>Where do you use AI?</h3>
-          <div className="scroll" style={{ marginBottom: 24 }}>
-            <table className="stacks">
-              <thead><tr><th scope="col">Where</th><th scope="col">What you need</th></tr></thead>
-              <tbody>
-                {where.map(([place, need]) => <tr key={place}><th scope="row">{place}</th><td>{need}</td></tr>)}
-              </tbody>
-            </table>
           </div>
           <div className="grid2">
             <div className="card">

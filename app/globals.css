@@ -57,7 +57,7 @@ ul, ol { padding-left: 1.3em; }
 .sec-head, .page-head { display: grid; gap: 12px; max-width: 720px; margin-bottom: 32px; }
 .lead { font-size: 18px; line-height: 1.6; color: var(--ink-muted); max-width: 62ch; }
 .muted { color: var(--ink-muted); }
-.muted b { color: var(--ink); }
+.muted b, .lead b, .page-head b { color: var(--ink); }
 .small { font-size: 14px; line-height: 1.5; color: var(--ink-subtle); }
 .error { margin-top: 8px; color: var(--danger); font-size: 14px; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }

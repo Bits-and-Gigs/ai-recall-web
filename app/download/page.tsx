@@ -53,7 +53,7 @@ export default function Download() {
           <PageHead title="Download AI Recall">
             {COMING_SOON
               ? "Downloads open at launch. Here's what you'll need."
-              : <>You&apos;ll need the license key from your <Link href="/pricing">free trial</Link>, or you can <Link href="/pricing#free">use it free</Link> with AI apps on the same computer. Version {VERSION}, and <Link href="/changelog">what&apos;s new in it</Link>.</>}
+              : <>You&apos;ll need the license key from your <Link href="/pricing">free trial</Link>, or you can <Link href="/pricing#free">use it free</Link> with coding apps on the same computer. <Link href="/pricing#choose">Not sure which one you need?</Link> Version {VERSION}, and <Link href="/changelog">what&apos;s new in it</Link>.</>}
           </PageHead>
           <p className="callout phone-only" style={{ marginBottom: 24 }}>
             <b>On your phone?</b> AI Recall runs on a computer. Open this page there to install it.
