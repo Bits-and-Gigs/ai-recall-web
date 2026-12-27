@@ -12,7 +12,7 @@ export const PRIVACY_DATE: string = "";
 
 // Stripe's no-code customer portal, where people cancel by themselves. While it's empty, the pages
 // and the license email say to cancel by email. Fill it in before launch.
-export const PORTAL_URL: string = "";
+export const PORTAL_URL: string = "https://billing.stripe.com/p/login/3cI7sMceKeij4m1akvdby00";
 
 export const SITE_URL = "https://airecall.app";
 export const SUPPORT_EMAIL = "support@airecall.app";
