@@ -109,7 +109,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2>Private, and honest about how</h2>
-            <p className="muted">Your memory is a file on your own computer. We don&apos;t keep a copy.</p>
+            <p className="muted">Your memory is a file on your own computer. We don&apos;t keep a copy, and you can export everything whenever you like.</p>
           </div>
           <div className="grid3">
             <div className="card">

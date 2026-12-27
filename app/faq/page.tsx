@@ -43,6 +43,22 @@ const groups: [string, [string, ReactNode][]][] = [
     ["Can I see, edit or delete what's been saved?", <p key="a">Yes, all of it, in the AI Recall app. You can also ask your assistant to update or forget something.</p>],
     ["How many memories can it hold?", <p key="a">There&apos;s no set limit. In our test on a Windows PC, looking through 10,000 memories took about a twentieth of a second, and 100,000 took under a second.</p>],
     ["How do I back them up?", <p key="a">In AI Recall, open Settings and click Export. It saves all your memories in one file. To put them back, click Import and choose that file. Keep it somewhere private, because anyone who opens it can read your memories.</p>],
+    ["What can I do with an exported file?", <>
+      <p>Export works for everyone: free, subscribed or cancelled. You can use the file to:</p>
+      <ul>
+        <li>put your memories back, or add them to AI Recall on another computer or in the server version</li>
+        <li>read them yourself: it&apos;s a plain text file (JSON) that opens in any text editor</li>
+        <li>give them to an AI app that isn&apos;t connected, by attaching the file to a chat or pasting from it. The company behind that app then sees all of it, and it&apos;s up to the app what it remembers.</li>
+      </ul>
+      <p>What it doesn&apos;t do:</p>
+      <ul>
+        <li><b>Stay up to date.</b> It&apos;s a copy from the moment you export. Later changes aren&apos;t in it, so export again now and then.</li>
+        <li><b>Keep two computers in step.</b> Import only adds memories you don&apos;t have yet. It never changes or deletes any, and one you deleted since comes back.</li>
+        <li><b>Load straight into other memory apps.</b> The format is our own. It&apos;s simple, so someone technical can convert it.</li>
+        <li><b>Protect itself.</b> The file isn&apos;t encrypted, so keep it somewhere private.</li>
+        <li><b>Include your setup.</b> Your license key, settings and connected apps aren&apos;t in it.</li>
+      </ul>
+    </>],
     ["How do I move to a new computer?", <p key="a">Click Export in Settings, install AI Recall on the new computer, and import the file there. With a subscription, enter your license key on the new computer too. It works on one computer at a time. Then connect your AI apps again with the new setup prompt.</p>],
     ["What happens if I uninstall?", <p key="a">Your memories stay on your computer, so you can&apos;t lose them by accident. To remove them too, delete the <code>.airecall</code> folder in your home folder.</p>],
   ]],

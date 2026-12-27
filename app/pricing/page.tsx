@@ -18,7 +18,7 @@ const included = [
   "Move it to a new computer whenever you like",
   "As many AI apps and memories as you like",
   "All updates",
-  "Your memories stay yours, even if you cancel",
+  "Your memories stay yours: export them whenever you like, even after you cancel",
 ];
 
 const where = [
