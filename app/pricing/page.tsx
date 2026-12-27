@@ -68,6 +68,8 @@ export default function Pricing() {
             full refund within 30 days of your first payment, once per customer. Stripe handles the payment,
             and your license key arrives by email. For now, we only sell AI Recall in the United States.
           </p>
+          {/* Stripe Climate, 1% of revenue. Change or remove this line the day the contribution changes. */}
+          <p className="muted" style={{ marginTop: 12 }}>1% of your purchase goes to removing CO₂ from the atmosphere.</p>
         </div>
       </section>
 
