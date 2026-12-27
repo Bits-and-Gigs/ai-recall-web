@@ -23,6 +23,7 @@ export default function BuyButton({ plan, primary = false }: { plan: "monthly" |
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan, email }),
       });
+      if (res.status === 429) throw new Error("Too many tries. Please wait 10 minutes, then try again.");   // Vercel's firewall
       const data = await res.json();
       setManage(data.manage ?? null);
       if (!res.ok) throw new Error(data.error || "Something went wrong");

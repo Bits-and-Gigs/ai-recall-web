@@ -156,7 +156,7 @@ export default function Pricing() {
           </details>
           <details className="faq">
             <summary>What happens to my memories if I cancel?</summary>
-            <div><p>You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. The connection to your AI apps through our relay or the server version stops. To keep using the desktop app with <Link href="/pricing#free">AI apps on the same computer, for free</Link>, choose that when AI Recall says your subscription isn&apos;t active. Apps you set up with a subscription need the setup prompt again.</p></div>
+            <div><p>You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. The connection to your AI apps through our relay or the server version stops. AI apps you set up in Local mode keep working, because <Link href="/pricing#free">AI apps on the same computer are free</Link>. To use the others on your computer that way too, choose free use when AI Recall says your subscription isn&apos;t active, then paste the setup prompt into them again.</p></div>
           </details>
           <details className="faq">
             <summary>Can I come back after cancelling?</summary>
