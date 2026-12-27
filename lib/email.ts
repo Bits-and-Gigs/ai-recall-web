@@ -155,10 +155,11 @@ export async function sendRefundLinkEmail(to: string, refund: RefundState, link:
   return sendNote(to, "About your AI Recall refund", "About your refund", [why]);
 }
 
-export async function sendRefundedEmail(to: string, cents: number, invoice: string): Promise<void> {
+export async function sendRefundedEmail(to: string, cents: number, left: number, invoice: string): Promise<void> {
   await sendNote(to, "Your AI Recall refund", "Your refund is on its way", [
     `We&apos;ve refunded ${dollars(cents)} to the card you paid with. Banks usually take 5 to 10 days to show it. Your subscription has ended, and you won&apos;t be charged again.`,
-    "Your memories are still on your computer or server, and you can still open them in AI Recall.",
+    ...(left ? [`Thank you for leaving us the ${dollars(left)} that Stripe charged for your payment. It helps us keep offering refunds.`] : []),
+    "Your memories are still on your computer or server, and you can still open them in AI Recall. To take them somewhere else, open Settings and click Export: you get a plain text file to use however you like.",
     "Was something missing or broken? Reply and tell us. We read every message.",
   ], `refunded-${invoice}`);
 }

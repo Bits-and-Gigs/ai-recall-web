@@ -11,7 +11,7 @@ export type RefundState =
   | { state: "none" }              // never a customer
   | { state: "unpaid"; subscribed: boolean }   // a trial, or one that ended before the first payment
   | { state: "used" | "late" | "ask" }   // "ask": a person has to look at it
-  | { state: "ok"; first: string; amount: number; charges: Stripe.Charge[]; open: Stripe.Subscription[]; plan: Stripe.Subscription };
+  | { state: "ok"; first: string; amount: number; fees: number; charges: { charge: Stripe.Charge; left: number; fee: number }[]; open: Stripe.Subscription[]; plan: Stripe.Subscription };
 
 /**
  * What this address can get back. It ends the subscription, so it covers everything paid since the
@@ -46,17 +46,35 @@ export async function refundFor(stripe: Stripe, email: string): Promise<RefundSt
   const charges = [...first, ...(await Promise.all(paid.slice(1).map((p) => chargesOf(p.invoice)))).flat()]
     .filter((c) => !c.refunded);
   if (!first.length || charges.some((c) => c.disputed)) return { state: "ask" };
+  const parts = await Promise.all(charges.map(async (charge) => (
+    { charge, left: charge.amount - charge.amount_refunded, fee: await feeOf(stripe, charge) })));
   return {
-    state: "ok", first: paid[0].invoice.id!, charges, open, plan: paid[paid.length - 1].sub,
-    amount: charges.reduce((sum, c) => sum + c.amount - c.amount_refunded, 0),
+    state: "ok", first: paid[0].invoice.id!, charges: parts, open, plan: paid[paid.length - 1].sub,
+    amount: parts.reduce((sum, p) => sum + p.left, 0),
+    // 0: don't offer to keep them. We only ever keep the exact fees, so all of them have to be known.
+    fees: parts.every((p) => p.fee > 0) ? parts.reduce((sum, p) => sum + Math.min(p.fee, p.left), 0) : 0,
   };
 }
 
+/** What Stripe charged us for a payment, which it keeps when we refund it. 0 if it doesn't say. */
+async function feeOf(stripe: Stripe, charge: Stripe.Charge): Promise<number> {
+  const id = typeof charge.balance_transaction === "string" ? charge.balance_transaction : charge.balance_transaction?.id;
+  if (!id) return 0;
+  try {
+    return (await stripe.balanceTransactions.retrieve(id)).fee;
+  } catch (err) {   // such as a key without permission to read them
+    console.error(`Can't read the fee for ${charge.id}:`, err instanceof Error ? err.message : "unknown");
+    return 0;
+  }
+}
+
 /**
- * End the subscription, then pay everything back. If it breaks off halfway, asking again finishes it:
+ * End the subscription, then pay everything back, or everything but the fees if the customer chose to
+ * leave us those. Returns how much. If it breaks off halfway, asking again finishes it:
  * the first payment goes last, and until that one is refunded, the refund doesn't count as used.
  */
-export async function giveRefund(stripe: Stripe, refund: Extract<RefundState, { state: "ok" }>) {
+export async function giveRefund(stripe: Stripe, refund: Extract<RefundState, { state: "ok" }>, leaveFees: boolean): Promise<number> {
+  let total = 0;
   for (const s of refund.open) {
     await stripe.subscriptions.update(s.id, { metadata: { refunded: "yes" } });   // for lib/notify.ts
     try {
@@ -65,13 +83,17 @@ export async function giveRefund(stripe: Stripe, refund: Extract<RefundState, { 
       if ((await stripe.subscriptions.retrieve(s.id)).status !== "canceled") throw err;
     }
   }
-  for (const c of [...refund.charges].reverse()) {
+  for (const { charge: c, left, fee } of [...refund.charges].reverse()) {
+    const amount = leaveFees && refund.fees ? left - fee : left;
+    if (amount <= 0) continue;   // done before it broke off
     try {
-      await stripe.refunds.create({ charge: c.id, reason: "requested_by_customer" }, { idempotencyKey: `promised-${c.id}`, maxNetworkRetries: 4 });
+      await stripe.refunds.create({ charge: c.id, amount, reason: "requested_by_customer" }, { idempotencyKey: `promised-${c.id}-${amount}`, maxNetworkRetries: 4 });
     } catch (err) {
-      if (!(await stripe.charges.retrieve(c.id)).refunded) throw err;
+      if ((await stripe.charges.retrieve(c.id)).amount_refunded < c.amount_refunded + amount) throw err;
     }
+    total += amount;
   }
+  return total;
 }
 
 /**

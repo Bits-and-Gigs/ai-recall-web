@@ -49,20 +49,30 @@ export function AskForRefund({ support }: { support: string }) {
   );
 }
 
-export function ConfirmRefund({ token, amount }: { token: string; amount: string }) {
+export function ConfirmRefund({ token, amount, fees, less }: { token: string; amount: string; fees?: string; less?: string }) {
   const { loading, error, done, send } = useRefund();
+  const [leave, setLeave] = useState(false);
   if (done) {
     return (
       <div className="callout" role="status">
-        <p><b>Done. Your {amount} is on its way back to your card.</b> Banks usually take 5 to 10 days to show it. Your subscription has ended, and you won&apos;t be charged again.</p>
-        <p>Your memories are still on your computer or server. Thanks for giving AI Recall a try.</p>
+        <p><b>Done. Your {leave ? less : amount} is on its way back to your card.</b> Banks usually take 5 to 10 days to show it. Your subscription has ended, and you won&apos;t be charged again.</p>
+        <p>Your memories are still on your computer or server. To take them somewhere else, click Export in AI Recall&apos;s Settings. Thanks for giving AI Recall a try{leave && ", and for covering the fees"}.</p>
       </div>
     );
   }
   return (
     <>
+      {fees && (
+        <fieldset className="choices">
+          <legend>How much would you like back?</legend>
+          <label><input type="radio" name="amount" checked={!leave} disabled={loading} onChange={() => setLeave(false)} />
+            <span><b>{amount}, the full refund</b></span></label>
+          <label><input type="radio" name="amount" checked={leave} disabled={loading} onChange={() => setLeave(true)} />
+            <span><b>{less}, and leave us the {fees} in fees</b><br />Stripe keeps its fee when we refund you. Covering it is optional. It helps make our refund policy more sustainable, and we don&apos;t make any profit from it.</span></label>
+        </fieldset>
+      )}
       <div className="btns">
-        <button type="button" disabled={loading} className="btn btn--primary" onClick={() => send({ token })}>{loading ? "Refunding…" : `Refund ${amount} and end my subscription`}</button>
+        <button type="button" disabled={loading} className="btn btn--primary" onClick={() => send({ token, leave_fees: leave })}>{loading ? "Refunding…" : `Refund ${leave ? less : amount} and end my subscription`}</button>
         <Link className="btn btn--secondary" href="/">Never mind</Link>
       </div>
       {error && <p className="error" role="alert">{error}</p>}

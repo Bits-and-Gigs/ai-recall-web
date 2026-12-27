@@ -5,7 +5,8 @@ import { giveRefund, openRefundLink, refundFor, refundLink } from "@/lib/refund"
 import { SUPPORT_EMAIL } from "@/lib/site";
 import { cleanEmail, getStripe } from "@/lib/subscriptions";
 
-/** `{ email }` sends that address a link. `{ token }`, from the link, gives the refund. */
+/** `{ email }` sends that address a link. `{ token }`, from the link, gives the refund, and
+ *  with `leave_fees: true` all of it except what Stripe charged us. */
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const stripe = getStripe();
@@ -33,12 +34,13 @@ export async function POST(req: NextRequest) {
     const refund = await refundFor(stripe, email);
     if (refund.state === "used") return NextResponse.json({ error: "You've already had your refund." }, { status: 409 });
     if (refund.state !== "ok") return NextResponse.json({ error: `We can't do this one automatically. Write to ${SUPPORT_EMAIL} and we'll look into it.` }, { status: 409 });
-    await giveRefund(stripe, refund);
+    const amount = await giveRefund(stripe, refund, body.leave_fees === true);
+    const left = refund.amount - amount;   // what they chose to leave us
     after(async () => {
-      await tellRefund(refund.plan, refund.amount);
-      await sendRefundedEmail(email, refund.amount, refund.first).catch((err) => console.error("Couldn't confirm a refund by email:", err.message));
+      await tellRefund(refund.plan, amount, left);
+      await sendRefundedEmail(email, amount, left, refund.first).catch((err) => console.error("Couldn't confirm a refund by email:", err.message));
     });
-    return NextResponse.json({ refunded: refund.amount });
+    return NextResponse.json({ refunded: amount });
   } catch (err) {
     console.error("A refund failed:", err instanceof Error ? err.message : "unknown");
     after(() => tellRefund(null, 0));

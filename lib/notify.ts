@@ -55,8 +55,8 @@ export async function tellEnded(s: Stripe.Subscription) {
 }
 
 /** `s` null: the refund broke off, and the customer may need help. */
-export async function tellRefund(s: Stripe.Subscription | null, cents: number) {
+export async function tellRefund(s: Stripe.Subscription | null, cents: number, left = 0) {
   await tell(s
-    ? `💸 Refunded $${(cents / 100).toFixed(2)} and ended: ${plan(s)} plan. They used the refund page.`
+    ? `💸 Refunded $${(cents / 100).toFixed(2)} and ended: ${plan(s)} plan. They used the refund page${left ? ` and left us the $${(left / 100).toFixed(2)} in fees` : ""}.`
     : "⚠️ A refund from the refund page didn't go through. Check Stripe for a subscription marked refunded whose payment wasn't paid back. The website's log says why.");
 }

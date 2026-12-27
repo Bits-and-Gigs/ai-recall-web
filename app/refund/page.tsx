@@ -21,13 +21,13 @@ async function FromLink({ token }: { token: string }) {
     const amount = dollars(refund.amount);
     return (
       <>
-        <p>We&apos;ll pay back <b>{amount}</b> to the card you used. Before you confirm:</p>
+        <p>You can get <b>{amount}</b> back to the card you used. Before you confirm:</p>
         <ul>
           <li>Your subscription ends right away, and AI apps that need it can&apos;t use your memories anymore.</li>
-          <li>Your memories stay on your computer or server. You can still open and edit them in AI Recall.</li>
+          <li>Your memories stay on your computer or server. You can still open and edit them in AI Recall, or export them all to a plain text file and use it however you like.</li>
           <li>The refund is once per customer. You can subscribe again later, without a free trial.</li>
         </ul>
-        <ConfirmRefund token={token} amount={amount} />
+        <ConfirmRefund token={token} amount={amount} {...(refund.fees && { fees: dollars(refund.fees), less: dollars(refund.amount - refund.fees) })} />
       </>
     );
   }
@@ -50,7 +50,7 @@ export default async function Refund({ searchParams }: { searchParams: Promise<{
             <h2>Good to know</h2>
             <ul>
               <li><b>Still in your free trial?</b> You haven&apos;t been charged. Cancel before it ends and you pay nothing. <Cancel /></li>
-              <li><b>Your memories stay yours.</b> They&apos;re on your computer or server, and you can still open them in AI Recall.</li>
+              <li><b>Your memories stay yours.</b> They&apos;re on your computer or server, and you can still open them in AI Recall after you leave. You can also export them all to a plain text file and use it however you like: click Export in Settings. <Link href="/faq">See what you can do with the file</Link>.</li>
               <li><b>More than 30 days, or a renewal you didn&apos;t expect?</b> Write to {mail} and tell us what happened.</li>
               <li><b>Something not working?</b> <Link href="/support">We may be able to fix it</Link>.</li>
             </ul>
