@@ -7,7 +7,7 @@ import { CTA, PRICE, RELAY_REPO } from "@/lib/site";
 export const metadata = pageMeta(
   "/",
   "AI Recall: one memory for ChatGPT, Claude and Gemini",
-  `Tell one AI app something once and the others can use it. AI Recall keeps your AI's memory on your own computer. ${PRICE.monthly} a month, with a ${PRICE.trialDays}-day free trial.`,
+  `Tell one AI app something once and the others can use it. AI Recall keeps your AI's memory on your own computer. Free with AI apps on the same computer, or ${PRICE.monthly} a month for ChatGPT, Claude and Gemini too.`,
   true,
 );
 
@@ -26,6 +26,10 @@ export default function Home() {
               <Link className="btn btn--primary" href="/pricing">{CTA}</Link>
               <Link className="btn btn--secondary" href="/setup">See how setup works</Link>
             </div>
+            <p className="small">
+              {PRICE.monthly} a month after a {PRICE.trialDays}-day free trial. Only use AI apps on your computer, like
+              Claude Code? <Link href="/pricing#free">Then it&apos;s free</Link>.
+            </p>
             <p className="tag">Keep your AI&apos;s memory on your computer, not in a datacenter.</p>
             <p className="small">
               Works with ChatGPT, Claude and Gemini, plus coding tools like Claude Code and VS Code.{" "}
@@ -49,7 +53,7 @@ export default function Home() {
           <ol className="steps">
             <li>
               <h3>Install AI Recall</h3>
-              <p>Start your {PRICE.trialDays}-day free trial, install the desktop app and paste in the license key we email you.</p>
+              <p>Start your {PRICE.trialDays}-day free trial, install the desktop app and paste in the license key we email you. Or skip the trial and use it free with AI apps on that computer.</p>
             </li>
             <li>
               <h3>Copy the setup prompt</h3>
@@ -57,7 +61,7 @@ export default function Home() {
             </li>
             <li>
               <h3>Click Allow</h3>
-              <p>AI Recall asks you on your own computer before a new app can use your memory. Say yes, and you&apos;re done.</p>
+              <p>AI Recall asks you on your own computer before an app like ChatGPT or Claude can use your memory. Say yes, and you&apos;re done.</p>
             </li>
           </ol>
         </div>
@@ -89,12 +93,13 @@ export default function Home() {
       <section className="band">
         <div className="wrap grid2 center">
           <div className="stack">
-            <h2>Nothing connects without your OK</h2>
+            <h2>ChatGPT, Claude and Gemini need your OK</h2>
             <p className="muted">
-              The first time an AI app connects, your browser shows a number and AI Recall shows the same
+              The first time an AI app connects through our relay, your browser shows a number and AI Recall shows the same
               one on your computer. If they match, click Allow. Until you do, that app can&apos;t read a thing.
             </p>
             <p className="muted">Changed your mind? Remove any app in Settings, and it loses access straight away.</p>
+            <p className="small">With the free option, AI apps on your own computer connect without asking.</p>
           </div>
           <ApprovalPicture />
         </div>
@@ -114,8 +119,8 @@ export default function Home() {
             <div className="card">
               <h3>Passed along, never kept</h3>
               <p>
-                Cloud AI apps reach your computer through our relay. It passes requests along without
-                logging or storing what&apos;s in them. <a href={RELAY_REPO}>Its code is public</a>.
+                Cloud AI apps reach your computer through our relay. It can read requests while it
+                passes them along, but it never logs or stores what&apos;s in them. <a href={RELAY_REPO}>Its code is public</a>.
               </p>
             </div>
             <div className="card">

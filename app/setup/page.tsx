@@ -15,12 +15,12 @@ export default function Setup() {
         <div className="wrap">
           <PageHead title="Connect your AI apps">
             First <Link href="/download">install AI Recall</Link>. Then connect each AI app once. It takes a
-            copy, a paste and a click on Allow.
+            copy, a paste and, for apps like ChatGPT and Claude, a click on Allow.
           </PageHead>
           <ol className="steps">
             <li>
               <h2>Copy the setup prompt</h2>
-              <p>In AI Recall, click <b>Copy setup prompt</b>. It includes your MCP URL, the private web address your AI apps use to reach your memory.</p>
+              <p>In AI Recall, click <b>Copy setup prompt</b>. It includes your MCP URL, the private address your AI apps use to reach your memory.</p>
             </li>
             <li>
               <h2>Paste it into your AI app</h2>
@@ -31,6 +31,14 @@ export default function Setup() {
               <p>Your browser and AI Recall show the same number. Click Allow. Then tell your AI something to remember, and watch it appear in AI Recall.</p>
             </li>
           </ol>
+          <div className="callout" style={{ marginTop: 24 }}>
+            <p>
+              <b>Using AI Recall free on this computer?</b> Skip step 3 and any sign-in step below: your apps connect
+              right away. It works with coding apps like Claude Code, Codex and VS Code. ChatGPT, Claude and Gemini
+              can&apos;t use it, even in their desktop apps, because they connect over the internet. (Codex mode in the ChatGPT app is fine.){" "}
+              <Link href="/pricing#free">What&apos;s free</Link>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -55,10 +63,10 @@ export default function Setup() {
         <div className="wrap wrap--text stack">
           <h2>Keep your MCP URL to yourself</h2>
           <p className="muted">
-            With the desktop app, nobody can use your URL without your OK, but anyone who has it can ask. So
-            don&apos;t put it in files you share. If it gets out, choose <b>Change my MCP URL</b>{" "}
+            With a subscription and the desktop app, nobody can use your URL without your OK, but anyone who has it can ask.
+            So don&apos;t put it in files you share. If it gets out, choose <b>Change my MCP URL</b>{" "}
             in Settings:
-            it&apos;s free, and your memories stay put.
+            it&apos;s free, and your memories stay put. If you use AI Recall free, your URL only works on your own computer.
           </p>
           <div className="callout">
             <p><b>On your own server, the URL works like a password.</b> The server version doesn&apos;t ask before an app connects, so only give the URL to apps you trust.</p>

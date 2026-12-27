@@ -33,8 +33,8 @@ export async function sendLicenseEmail(
         </div>
 
         <p style="color: #555; margin-top: 32px; line-height: 1.6;">
-          ${returning ? "<strong>Still have AI Recall?</strong> Open it, and your AI apps can use your memories again within about 10 minutes. <strong>On a new computer:</strong>" : "<strong>Next:</strong>"} open this email on your Windows, Mac or Linux computer and
-          <a href="https://airecall.app/download" style="color: #111;">download AI Recall</a>. Paste in the key when it asks.
+          ${returning ? "<strong>Still have AI Recall?</strong> Open it, and your AI apps can use your memories again within about 10 minutes. If you switched to free use, choose Relay in Settings first. <strong>On a new computer:</strong>" : "<strong>Next:</strong>"} open this email on your Windows, Mac or Linux computer and
+          <a href="https://airecall.app/download" style="color: #111;">download AI Recall</a>. Paste in the key when it asks.${returning ? "" : " Already using AI Recall free? Choose Relay in Settings, and it asks for the key."}
         </p>
         <p style="color: #555; line-height: 1.6;">
           ${date
@@ -55,7 +55,7 @@ export async function sendLicenseEmail(
   if (error) throw new Error(`Resend: ${error.message}`);
 }
 
-/** Sent when support replaces a customer's key (e.g. their MCP URL, which contains it, leaked). */
+/** Sent when support replaces a customer's key (e.g. it leaked). Their MCP URL changes with it. */
 export async function sendReplacementKeyEmail(to: string, licenseKey: string): Promise<void> {
   const { error } = await getResend().emails.send({
     from: process.env.RESEND_FROM || "AI Recall <licenses@airecall.app>",

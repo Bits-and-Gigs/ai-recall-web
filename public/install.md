@@ -23,7 +23,8 @@ https://relay.airecall.app/c-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/mcp
   global configuration. Don't repeat it back unless a step needs it.
 - If it starts with `http://127.0.0.1` or `http://localhost`, AI Recall is in local mode: it only
   works for apps on the same computer. Those apps connect right away, with no sign-in or approval.
-  If you run on the web or on a phone, you can't reach that URL: tell the user, and that switching
+  Chat apps such as Claude, ChatGPT and Gemini connect from their company's servers, so they can't reach
+  that URL, even from their desktop apps. (Codex mode in the ChatGPT app can.) If you're one of those, or run on the web or a phone, tell the user, and that switching
   to Relay in AI Recall's Settings (it needs a license key, or a relay they run) makes it work.
 - If the user runs AI Recall on their own server (Docker), the URL is in that server's logs:
   `docker compose logs airecall | grep "MCP URL"`.
@@ -310,7 +311,8 @@ window.
 - **The tools don't appear after adding the server:** restart the app or start a new
   conversation or session.
 - **It connected before but stopped working:** check that the AI Recall app is running (tray or
-  menu bar icon). If the user changed their MCP URL, update the server in each app. If the app was
+  menu bar icon). If the user changed their MCP URL, update the server in each app. If they
+  switched AI Recall from Relay to Local, apps set up with the relay URL need the setup prompt again. If the app was
   removed under Connected apps, sign in again.
 - **The browser page says AI Recall is offline:** the app isn't running or hasn't connected yet.
   The user should open it on their computer, wait until it's connected, and reload the page. If

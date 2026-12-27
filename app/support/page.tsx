@@ -18,14 +18,21 @@ const fixes: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         AI Recall has to be running: look for its icon in the tray (Windows, Linux) or the menu bar
-        (Mac). If you quit it, open it again. The app&apos;s setup guide should show{" "}
-        <em>Relay connected</em>. Closing the window is fine; quitting isn&apos;t.
+        (Mac). If you quit it, open it again. Closing the window is fine; quitting isn&apos;t.
+        <br /><br />
+        <b>With a subscription:</b> the setup guide should show <em>Relay connected</em> (Settings has{" "}
+        <em>Show setup guide</em>). If AI Recall says your subscription isn&apos;t active, a payment may have failed.
+        <br /><br />
+        <b>Using it free:</b> only AI apps on the same computer can connect, not ChatGPT, Claude or Gemini.
+        <br /><br />
+        <b>Just switched between Relay and Local?</b> Apps on this computer that you set up in Relay mode need the
+        setup prompt again in Local mode.
       </>
     ),
   },
   {
     q: "The app is stuck on “Starting…” or says it couldn't start",
-    a: <>Quit AI Recall from its tray or menu bar icon and open it again. If it happens again, email us and attach your log file (see above).</>,
+    a: <>Quit AI Recall from its tray or menu bar icon and open it again. If it happens again, email us and attach your log file (see below).</>,
   },
   {
     q: "Connecting an AI app",
@@ -71,9 +78,11 @@ const fixes: { q: string; a: React.ReactNode }[] = [
     q: "I shared my MCP URL by mistake",
     a: (
       <>
-        <b>Desktop app:</b> nobody can use it to see your memories unless you click Allow in AI Recall. To
+        <b>Desktop app with a subscription:</b> nobody can use it to see your memories unless you click Allow in AI Recall. To
         stop others from asking, open Settings and choose &ldquo;Change my MCP URL&rdquo;. It&apos;s free, and
         your license and memories stay the same. Then add the new URL to your AI apps.
+        <br /><br />
+        <b>Using it free:</b> there&apos;s nothing to do. That URL only works on your own computer.
         <br /><br />
         <b>Your own server:</b> change it now, because anyone who has the URL can read and change your
         memories. Delete the <code>server_token</code> file in the data folder, restart the server, and add

@@ -13,7 +13,7 @@ const platforms = [
     name: "Windows",
     needs: "Windows 10 or later (64-bit)",
     files: [{ label: "Download for Windows", file: `airecall_${VERSION}_x64-setup.exe` }],
-    steps: ["Run the installer.", "Paste in your license key.", "Look for AI Recall in your system tray."],
+    steps: ["Run the installer.", "Paste in your license key, or choose to use it free.", "Look for AI Recall in your system tray."],
     // Remove once Microsoft stops showing it (it goes by how many people have downloaded the file).
     note: "Microsoft Edge may say the installer isn't commonly downloaded, because AI Recall is new. Check that the publisher is Bits and Gigs LLC, then click the arrow next to Delete and choose to keep it.",
   },
@@ -21,7 +21,7 @@ const platforms = [
     name: "macOS",
     needs: "macOS 14 or later, Apple Silicon (M1 or newer)",
     files: [{ label: "Download for Mac", file: `airecall_${VERSION}_aarch64.dmg` }],
-    steps: ["Open the file and drag AI Recall to Applications.", "Open it and paste in your license key.", "Look for AI Recall in your menu bar."],
+    steps: ["Open the file and drag AI Recall to Applications.", "Open it and paste in your license key, or choose to use it free.", "Look for AI Recall in your menu bar."],
     // Remove once macOS notarization is on (MACOS_NOTARIZE=true in ai-recall).
     note: "macOS blocks AI Recall the first time you open it, because Apple hasn't finished approving our developer account. Go to System Settings → Privacy & Security, scroll down and click Open Anyway. In the next box click Open Anyway again (not Move to Trash), then enter your Mac password. You only need to do this once.",
   },
@@ -32,7 +32,7 @@ const platforms = [
       { label: "Download AppImage", file: `airecall_${VERSION}_amd64.AppImage` },
       { label: "Download .deb", file: `airecall_${VERSION}_amd64.deb` },
     ],
-    steps: ["Make the AppImage executable, then run it.", "Paste in your license key.", "Prefer the .deb? It needs Ubuntu 22.04 or Debian 12 or later, and you install updates yourself."],
+    steps: ["Make the AppImage executable, then run it.", "Paste in your license key, or choose to use it free.", "Prefer the .deb? It needs Ubuntu 22.04 or Debian 12 or later, and you install updates yourself."],
   },
 ];
 
@@ -40,9 +40,9 @@ const rows = [
   ["Where your memory lives", "On this computer", "On a server you run"],
   ["When AI apps can reach it", "While this computer is on and the app is running", "Whenever the server is running"],
   ["What you need", "A Windows, Mac or Linux computer", "A Linux server with Docker, a domain name, and ports 80 and 443 open"],
-  ["Connecting a new AI app", "You click Allow on your computer", "The app needs your MCP URL, which works like a password"],
+  ["Connecting a new AI app", "You click Allow on your computer. With the free option, apps on the same computer connect without asking", "The app needs your MCP URL, which works like a password"],
   ["Updates", "Automatic, except the Linux .deb", "One Docker command"],
-  ["Price", "Free with AI apps on the same computer, or a subscription for the rest", "Subscription"],
+  ["Price", "Free with AI apps on the same computer or through your own relay, or a subscription for the rest", "Subscription"],
 ];
 
 export default function Download() {

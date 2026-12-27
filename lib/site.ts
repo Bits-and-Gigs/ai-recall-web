@@ -19,7 +19,7 @@ export const SUPPORT_EMAIL = "support@airecall.app";
 export const RELAY_REPO = "https://github.com/Bits-and-Gigs/ai-recall-relay";
 
 /** The app version the download page links to. Must be a published release. */
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.3";
 
 export const PRICE = { monthly: "$10", annual: "$96", annualPerMonth: "$8", trialDays: 7 };
 

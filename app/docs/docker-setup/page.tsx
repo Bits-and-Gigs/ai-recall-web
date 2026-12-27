@@ -18,7 +18,7 @@ export default function DockerSetup() {
           <li>A Linux server with <a href="https://docs.docker.com/engine/install/">Docker</a> installed</li>
           <li>A domain or subdomain that points to your server&apos;s IP address</li>
           <li>Ports 80 and 443 open in your firewall</li>
-          <li>Your AI Recall license key</li>
+          <li>Your AI Recall license key, from a <Link href="/pricing">free trial or subscription</Link></li>
         </ul>
 
         <h2>1. Create a folder</h2>

@@ -10,7 +10,7 @@ import { COMING_SOON, PRICE, RELAY_REPO, SUPPORT_EMAIL } from "@/lib/site";
 export const metadata = pageMeta(
   "/pricing",
   "Pricing and supported AI apps",
-  `AI Recall costs ${PRICE.monthly} a month or ${PRICE.annual} a year, with a ${PRICE.trialDays}-day free trial.`,
+  `AI Recall costs ${PRICE.monthly} a month or ${PRICE.annual} a year, with a ${PRICE.trialDays}-day free trial. It's free with AI apps on the same computer.`,
 );
 
 const included = [
@@ -156,11 +156,11 @@ export default function Pricing() {
           </details>
           <details className="faq">
             <summary>What happens to my memories if I cancel?</summary>
-            <div><p>You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. The desktop app also keeps working with <Link href="/pricing#free">AI apps on the same computer, for free</Link>. Only the connection through our relay or the server version stops.</p></div>
+            <div><p>You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. The connection to your AI apps through our relay or the server version stops. To keep using the desktop app with <Link href="/pricing#free">AI apps on the same computer, for free</Link>, choose that when AI Recall says your subscription isn&apos;t active. Apps you set up with a subscription need the setup prompt again.</p></div>
           </details>
           <details className="faq">
             <summary>Can I come back after cancelling?</summary>
-            <div><p>Yes. Check out again with the same email address, and you get the same license key back. AI Recall then works with your AI apps again by itself, without setting them up again. The free trial is once per customer, so you pay from the first day.</p></div>
+            <div><p>Yes. Check out again with the same email address, and you get the same license key back. AI Recall then works with your AI apps again by itself, without setting them up again. If you switched to free use in between, choose Relay in Settings first. The free trial is once per customer, so you pay from the first day.</p></div>
           </details>
           <details className="faq">
             <summary>Can I use it for work?</summary>
