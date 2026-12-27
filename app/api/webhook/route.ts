@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { activateLicenseKey, deactivateLicenseKey } from "@/lib/license";
 import { SELL_IN, undoPurchase } from "@/lib/country";
 import { sendLicenseEmail, sendNotSoldEmail } from "@/lib/email";
+import { tellChanged, tellEnded, tellStarted } from "@/lib/notify";
 import { ACTIVE_STATUSES, getStripe, PRODUCT, takeOverKey } from "@/lib/subscriptions";
 
 export async function POST(req: NextRequest) {
@@ -39,6 +40,7 @@ export async function POST(req: NextRequest) {
         typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
       let trialEnd: number | null = null;
       let returning = false;
+      let started: Stripe.Subscription | null = null;
       if (subscriptionId) {
         const subscription = await stripe.subscriptions.retrieve(subscriptionId);
         const country = session.customer_details?.address?.country;
@@ -73,10 +75,15 @@ export async function POST(req: NextRequest) {
           return NextResponse.json({ received: true });
         }
         trialEnd = subscription.trial_end;
+        started = subscription;
       }
       // Both steps are safe to repeat: a webhook retry re-sends the same key.
       await activateLicenseKey(licenseKey);
       await sendLicenseEmail(email, licenseKey, session.metadata?.plan, trialEnd, returning);
+      if (started) {
+        const subscription = started;
+        after(() => tellStarted(subscription, returning));   // once Stripe has its answer
+      }
       console.log(`License issued for checkout ${session.id} (subscription ${session.subscription})`);
     } catch (err) {
       console.error(`Failed to issue license for checkout ${session.id}:`, err);
@@ -103,6 +110,9 @@ export async function POST(req: NextRequest) {
         const active = subscription.metadata?.product === PRODUCT && ACTIVE_STATUSES.has(subscription.status);
         if (active) await activateLicenseKey(currentKey);
         else await deactivateLicenseKey(currentKey);
+        after(() => event.type === "customer.subscription.deleted"
+          ? tellEnded(snapshot)
+          : tellChanged(snapshot, (event.data.previous_attributes ?? {}) as Partial<Stripe.Subscription>));
         console.log(`License ${active ? "active" : "revoked"} for subscription ${subscription.id} (${subscription.status})`);
       } catch (err) {
         console.error(`Failed to update license for subscription ${snapshot.id}:`, err);
