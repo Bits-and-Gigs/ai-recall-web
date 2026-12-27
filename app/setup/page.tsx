@@ -34,8 +34,8 @@ export default function Setup() {
           <div className="callout" style={{ marginTop: 24 }}>
             <p>
               <b>Using AI Recall free on this computer?</b> Skip step 3 and any sign-in step below: your apps connect
-              right away. It works with coding apps like Claude Code, Codex and VS Code. ChatGPT, Claude and Gemini
-              can&apos;t use it, even in their desktop apps, because they connect over the internet. (Codex mode in the ChatGPT app is fine.){" "}
+              right away. It works with coding apps like Claude Code, VS Code and Codex (also in the ChatGPT desktop
+              app). It doesn&apos;t work with ChatGPT, Claude or Gemini, on the web or in their desktop apps.{" "}
               <Link href="/pricing#free">What&apos;s free</Link>
             </p>
           </div>

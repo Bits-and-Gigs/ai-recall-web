@@ -23,8 +23,8 @@ https://relay.airecall.app/c-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/mcp
   global configuration. Don't repeat it back unless a step needs it.
 - If it starts with `http://127.0.0.1` or `http://localhost`, AI Recall is in local mode: it only
   works for apps on the same computer. Those apps connect right away, with no sign-in or approval.
-  Chat apps such as Claude, ChatGPT and Gemini connect from their company's servers, so they can't reach
-  that URL, even from their desktop apps. (Codex mode in the ChatGPT app can.) If you're one of those, or run on the web or a phone, tell the user, and that switching
+  It doesn't work with ChatGPT, Claude or Gemini, on the web, on a phone or in their desktop apps
+  (Codex mode in the ChatGPT app does work). If you're one of those, tell the user, and that switching
   to Relay in AI Recall's Settings (it needs a license key, or a relay they run) makes it work.
 - If the user runs AI Recall on their own server (Docker), the URL is in that server's logs:
   `docker compose logs airecall | grep "MCP URL"`.
