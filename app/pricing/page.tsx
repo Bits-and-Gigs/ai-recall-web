@@ -21,6 +21,13 @@ const included = [
   "Your memories stay yours, even if you cancel",
 ];
 
+const where = [
+  ["Only in coding apps on this computer, such as Claude Code, Codex and VS Code", "Free"],
+  ["In ChatGPT, Claude or Gemini, in the browser or their own apps", "Subscription"],
+  ["On more than one computer", "Subscription"],
+  ["Anywhere, and I'm happy to run my own relay", "Free"],
+];
+
 export default function Pricing() {
   return (
     <>
@@ -73,6 +80,15 @@ export default function Pricing() {
               connection between your computer and AI apps that run somewhere else.
             </p>
           </div>
+          <h3 style={{ marginBottom: 8 }}>Where do you use AI?</h3>
+          <div className="scroll" style={{ marginBottom: 24 }}>
+            <table className="stacks">
+              <thead><tr><th scope="col">Where</th><th scope="col">What you need</th></tr></thead>
+              <tbody>
+                {where.map(([place, need]) => <tr key={place}><th scope="row">{place}</th><td>{need}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
           <div className="grid2">
             <div className="card">
               <h3>Free</h3>
@@ -95,7 +111,8 @@ export default function Pricing() {
           </div>
           <p className="muted" style={{ marginTop: 24 }}>
             To use it free, install the desktop app and choose &ldquo;Use it free on this computer&rdquo; when it
-            asks for a license key. If you subscribe later, your memories stay where they are.
+            asks for a license key. If you subscribe later, your memories stay where they are, and the AI apps you&apos;ve
+            already set up keep working.
           </p>
         </div>
       </section>

@@ -50,7 +50,11 @@ const groups: [string, [string, ReactNode][]][] = [
       <p>Yes. The desktop app is free with AI apps on the same computer, such as Claude Code, Codex and VS Code. Choose &ldquo;Use it free on this computer&rdquo; when it asks for a license key. You don&apos;t need an account or a card, and you can use it for work.</p>
       <p>Apps like ChatGPT, Claude and Gemini on the web can&apos;t reach your computer directly, so they need a relay in between. The subscription pays for the one we run. If you&apos;re technical, you can <a href={RELAY_REPO}>run your own relay</a> and use that for free too.</p>
     </>],
-    ["What's the catch with the free version?", <p key="a">There isn&apos;t one: it doesn&apos;t expire, and it has no limit on memories. We can&apos;t promise help by email for it, and any app on your computer can use your memories without asking you first. With a subscription, you approve each new app.</p>],
+    ["What's the catch with the free version?", <p key="a">There isn&apos;t one: it doesn&apos;t expire, and it has no limit on memories. We can&apos;t promise help by email for it, and any app on your computer can use your memories without asking you first. With a subscription, you approve each app that connects through our relay.</p>],
+    ["Can I switch between free and paid?", <>
+      <p>Yes, and your memories stay where they are. When you subscribe, choose Relay in Settings and enter your license key. AI apps you set up for free keep working.</p>
+      <p>When you go back to free, AI apps on the web and on other computers stop. So do apps on this computer that you set up with a subscription, until you paste the setup prompt into them again.</p>
+    </>],
     ["How much does the subscription cost?", <p key="a">{PRICE.monthly} a month, or {PRICE.annual} a year, which works out to {PRICE.annualPerMonth} a month. The first {PRICE.trialDays} days are free. Starting the trial takes a card, and you won&apos;t be charged if you cancel before it ends.</p>],
     ["What does my subscription cover?", <p key="a">One running copy, either the desktop app or the server version. You can move it to another computer whenever you like, and connect as many AI apps as you want.</p>],
     ["Can I get a refund, or cancel?", <p key="a">Yes to both. <Cancel /> Everything keeps working until the end of the period you&apos;ve paid for. For a full refund, email {mail} within 30 days of your first payment. Refunds are once per customer.</p>],
