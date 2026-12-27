@@ -1,16 +1,14 @@
 import Link from "next/link";
 import BuyButton from "@/components/BuyButton";
 import Cancel from "@/components/Cancel";
-import LevelBadge from "@/components/LevelBadge";
 import PageHead from "@/components/PageHead";
-import { APPS } from "@/lib/apps";
 import { pageMeta } from "@/lib/meta";
 import { COMING_SOON, PRICE, RELAY_REPO, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/pricing",
-  "Pricing and supported AI apps",
-  `AI Recall costs ${PRICE.monthly} a month or ${PRICE.annual} a year, with a ${PRICE.trialDays}-day free trial. It's free with AI apps on the same computer.`,
+  "Pricing",
+  `AI Recall costs ${PRICE.monthly} a month or ${PRICE.annual} a year, with a ${PRICE.trialDays}-day free trial. It's free with coding apps like Claude Code and VS Code.`,
 );
 
 const included = [
@@ -23,7 +21,7 @@ const included = [
 
 const where = [
   ["Only in coding apps on this computer, such as Claude Code, Codex and VS Code", "Free"],
-  ["In ChatGPT, Claude or Gemini, in the browser or their own apps", "Subscription"],
+  ["In ChatGPT, Claude or Gemini, in the browser or their desktop apps", "Subscription"],
   ["On more than one computer", "Subscription"],
   ["Anywhere, and I'm happy to run my own relay", "Free"],
 ];
@@ -34,8 +32,9 @@ export default function Pricing() {
       <section className="band">
         <div className="wrap">
           <PageHead title="Pricing">
-            Free with AI apps on the same computer. One plan, paid monthly or yearly, connects the rest,
-            such as ChatGPT, Claude and Gemini. Try it free for {PRICE.trialDays} days.
+            One plan, paid monthly or yearly, connects ChatGPT, Claude, Gemini and more. Try it free for{" "}
+            {PRICE.trialDays} days. Only use coding apps like Claude Code or VS Code?{" "}
+            <Link href="/compatibility">See which ones are free</Link>.
           </PageHead>
           <p className="muted" style={{ marginBottom: 24 }}>
             Runs on Windows 10 or later, Macs with an Apple chip (M1 or newer) on macOS 14 or later, and most
@@ -95,7 +94,8 @@ export default function Pricing() {
             <div className="card">
               <h3>Free</h3>
               <ul>
-                <li>AI apps on the same computer, such as Claude Code, Codex and VS Code</li>
+                <li>Coding apps on your computer: Claude Code, Codex and VS Code. <Link href="/compatibility">Check your app</Link></li>
+                <li>Not ChatGPT, Claude or Gemini, even their desktop apps</li>
                 <li>Any AI app, through a relay you run yourself. <a href={RELAY_REPO}>Its code is public</a></li>
                 <li>No license key from us, no account and no card</li>
                 <li>For personal use and for work</li>
@@ -104,7 +104,8 @@ export default function Pricing() {
             <div className="card">
               <h3>With a subscription</h3>
               <ul>
-                <li>ChatGPT, Claude and Gemini on the web, and AI apps on your other computers</li>
+                <li>ChatGPT, Claude and Gemini, in the browser and their desktop apps</li>
+                <li>AI apps on your other computers</li>
                 <li>We run the relay, so there&apos;s no server to set up</li>
                 <li>The server version, if you&apos;d rather run AI Recall on your own server</li>
                 <li>Help by email when something doesn&apos;t work</li>
@@ -124,24 +125,11 @@ export default function Pricing() {
           <div className="sec-head">
             <h2>Check that it works with your AI app</h2>
             <p className="muted">
-              We tested each of these with AI Recall in December 2026. Using something else? It may work if
-              the app lets you add a custom connector, also called an MCP server. <Link href="/setup#apps">See the steps for each app</Link>
+              Our list shows which apps work free and which need a subscription. We can only test some apps, so
+              if yours is missing and nothing says it isn&apos;t compatible, it&apos;s worth trying with the free trial.
             </p>
           </div>
-          <div className="scroll">
-            <table className="stacks">
-              <thead><tr><th scope="col">App</th><th scope="col">Status</th><th scope="col">Good to know</th></tr></thead>
-              <tbody>
-                {APPS.map((a) => (
-                  <tr key={a.id}>
-                    <th scope="row">{a.name}</th>
-                    <td><LevelBadge level={a.level} /></td>
-                    <td>{a.note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Link className="btn btn--secondary" href="/compatibility">See which AI apps work</Link>
         </div>
       </section>
 
@@ -158,7 +146,7 @@ export default function Pricing() {
           </details>
           <details className="faq">
             <summary>What happens to my memories if I cancel?</summary>
-            <div><p>You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. The connection to your AI apps through our relay or the server version stops. AI apps you set up in Local mode keep working, because <Link href="/pricing#free">AI apps on the same computer are free</Link>. To use the others on your computer that way too, choose free use when AI Recall says your subscription isn&apos;t active, then paste the setup prompt into them again.</p></div>
+            <div><p>You keep them. Once your subscription ends, you can still open, search, add, edit and delete them in AI Recall. The connection to your AI apps through our relay or the server version stops. AI apps you set up in Local mode keep working, because <Link href="/compatibility">coding apps on your computer are free</Link>. To use the others on your computer that way too, choose free use when AI Recall says your subscription isn&apos;t active, then paste the setup prompt into them again.</p></div>
           </details>
           <details className="faq">
             <summary>Can I come back after cancelling?</summary>

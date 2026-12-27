@@ -15,6 +15,7 @@ export default function SiteFooter() {
           <ul>
             <li><Link href="/download">Download</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
+            <li><Link href="/compatibility">Supported AI apps</Link></li>
             <li><Link href="/changelog">Changelog</Link></li>
           </ul>
         </nav>

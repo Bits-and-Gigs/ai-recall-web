@@ -7,7 +7,7 @@ import { CTA, PRICE, RELAY_REPO } from "@/lib/site";
 export const metadata = pageMeta(
   "/",
   "AI Recall: one memory for ChatGPT, Claude and Gemini",
-  `Tell one AI app something once and the others can use it. AI Recall keeps your AI's memory on your own computer. Free with AI apps on the same computer, or ${PRICE.monthly} a month for ChatGPT, Claude and Gemini too.`,
+  `Tell one AI app something once and the others can use it. AI Recall keeps your AI's memory on your own computer. ${PRICE.monthly} a month with ChatGPT, Claude and Gemini, or free with coding apps like Claude Code and VS Code.`,
   true,
 );
 
@@ -27,13 +27,13 @@ export default function Home() {
               <Link className="btn btn--secondary" href="/setup">See how setup works</Link>
             </div>
             <p className="small">
-              {PRICE.monthly} a month after a {PRICE.trialDays}-day free trial. Only use AI apps on your computer, like
-              Claude Code? <Link href="/pricing#free">Then it&apos;s free</Link>.
+              {PRICE.monthly} a month after a {PRICE.trialDays}-day free trial. Only use coding apps
+              like Claude Code or VS Code? <Link href="/compatibility">See which ones are free</Link>.
             </p>
             <p className="tag">Keep your AI&apos;s memory on your computer, not in a datacenter.</p>
             <p className="small">
               Works with ChatGPT, Claude and Gemini, plus coding tools like Claude Code and VS Code.{" "}
-              <Link href="/pricing#apps">Check your app and plan</Link>
+              <Link href="/compatibility">Check your app</Link>
             </p>
             <p className="small">
               A desktop app for Windows, Mac and Linux. Your AI apps can use your memory while your
@@ -53,7 +53,7 @@ export default function Home() {
           <ol className="steps">
             <li>
               <h3>Install AI Recall</h3>
-              <p>Start your {PRICE.trialDays}-day free trial, install the desktop app and paste in the license key we email you. Or skip the trial and use it free with AI apps on that computer.</p>
+              <p>Start your {PRICE.trialDays}-day free trial, install the desktop app and paste in the license key we email you. Only use <Link href="/compatibility">coding apps that work free</Link>? Skip the trial.</p>
             </li>
             <li>
               <h3>Copy the setup prompt</h3>
@@ -99,7 +99,7 @@ export default function Home() {
               one on your computer. If they match, click Allow. Until you do, that app can&apos;t read a thing.
             </p>
             <p className="muted">Changed your mind? Remove any app in Settings, and it loses access straight away.</p>
-            <p className="small">With the free option, AI apps on your own computer connect without asking.</p>
+            <p className="small">With the free option, coding apps on your computer connect without asking.</p>
           </div>
           <ApprovalPicture />
         </div>
@@ -140,8 +140,8 @@ export default function Home() {
             <h2>Give your assistant a memory</h2>
             <p className="muted">
               {PRICE.monthly} a month, or {PRICE.annual} a year. One plan covers every AI app you connect.
-              Try it free for {PRICE.trialDays} days. Only use AI apps on your computer, like Claude Code?{" "}
-              <Link href="/pricing#free">Then it&apos;s free</Link>.
+              Try it free for {PRICE.trialDays} days. Only use coding apps like Claude Code?{" "}
+              <Link href="/compatibility">See which ones are free</Link>.
             </p>
           </div>
           <div className="btns">

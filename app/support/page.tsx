@@ -23,7 +23,7 @@ const fixes: { q: string; a: React.ReactNode }[] = [
         <b>With a subscription:</b> the setup guide should show <em>Relay connected</em> (Settings has{" "}
         <em>Show setup guide</em>). If AI Recall says your subscription isn&apos;t active, a payment may have failed.
         <br /><br />
-        <b>Using it free:</b> only AI apps on the same computer can connect, not ChatGPT, Claude or Gemini.
+        <b>Using it free:</b> coding apps on your computer can connect, such as Claude Code and VS Code. ChatGPT, Claude and Gemini need a subscription, even their desktop apps. <Link href="/compatibility">Check your app</Link>
         <br /><br />
         <b>Just switched between Relay and Local?</b> Apps on this computer that you set up in Relay mode need the
         setup prompt again in Local mode.

@@ -1,6 +1,6 @@
 /**
- * Which AI apps work with AI Recall, and how to add it to each. The setup and pricing pages and the
- * FAQ all read this list, in this order: everyday apps first. A level comes from a real test on the current version, never from a guess.
+ * Which AI apps work with AI Recall, and how to add it to each. The setup and compatibility pages
+ * and the FAQ all read this list, in this order: everyday apps first. A level comes from a real test on the current version, never from a guess.
  * Steps for AI agents are in public/install.md: keep the two in line.
  */
 export type Level = "works" | "partial" | "retesting" | "untested" | "broken";
@@ -13,10 +13,21 @@ export const LEVELS: Record<Level, string> = {
   broken: "Doesn't work yet",
 };
 
+/** Without a subscription (Local mode). Like a level, "yes" only after a real test. "no": the app runs in the cloud. */
+export type FreeUse = "yes" | "no" | "untested";
+
+export const FREE_USE: Record<FreeUse, string> = {
+  yes: "Works free",
+  no: "Needs a subscription",
+  untested: "Not tested yet",
+};
+
 export type AiApp = {
   id: string;
   name: string;
+  /** With a subscription. */
   level: Level;
+  free: FreeUse;
   /** One line about plans or limits, shown wherever the level is shown. */
   note: string;
   /** `code` marks inline code, **bold** marks bold. */
@@ -31,7 +42,8 @@ export const APPS: AiApp[] = [
     id: "chatgpt",
     name: "ChatGPT",
     level: "works",
-    note: "Works on chatgpt.com and in the Windows desktop app, including on the Free plan.",
+    free: "no",
+    note: "Works on chatgpt.com and in the Windows desktop app, even if you don't pay for ChatGPT.",
     steps: [
       "On chatgpt.com or in the desktop app, open **Plugins** in the sidebar.",
       "Click **Add**, then **Add custom MCP server**.",
@@ -46,7 +58,8 @@ export const APPS: AiApp[] = [
     id: "claude",
     name: "Claude",
     level: "works",
-    note: "Works on claude.ai and in the Windows desktop app. The Free plan allows one custom connector, so AI Recall would use it.",
+    free: "no",
+    note: "Works on claude.ai and in the Windows desktop app. If you don't pay for Claude, it allows one custom connector, so AI Recall would use it.",
     steps: [
       "On claude.ai or in the desktop app, open **Plugins** in the sidebar.",
       "Click **Add**, then **Add custom connector**.",
@@ -59,7 +72,8 @@ export const APPS: AiApp[] = [
     id: "gemini",
     name: "Gemini",
     level: "works",
-    note: "Works on gemini.google.com for adults in the US, in English, with a personal Google account. Tested on the Pro plan, not yet on the free one.",
+    free: "no",
+    note: "Works on gemini.google.com for adults in the US, in English, with a personal Google account. Tested with Google's Pro plan, not yet without one.",
     steps: [
       "On gemini.google.com, open **Customize** in the sidebar, then **Connectors**.",
       "Click **Custom**, paste your MCP URL and click **Next**.",
@@ -73,6 +87,7 @@ export const APPS: AiApp[] = [
     id: "claude-code",
     name: "Claude Code",
     level: "works",
+    free: "yes",
     note: "For coding.",
     steps: [
       "Run the command below once. It adds AI Recall to every project and keeps your URL out of project files.",
@@ -86,7 +101,8 @@ export const APPS: AiApp[] = [
     id: "codex",
     name: "Codex",
     level: "works",
-    note: "For coding. Works on the command line and in the ChatGPT desktop app. Tested on Windows.",
+    free: "yes",
+    note: "For coding. Works on the command line and in the ChatGPT desktop app's Codex mode. Tested on Windows.",
     steps: [
       "Run the command below. It opens your browser to connect.",
       "When AI Recall shows the same number on your computer, click **Allow**.",
@@ -99,6 +115,7 @@ export const APPS: AiApp[] = [
     id: "vscode",
     name: "VS Code",
     level: "works",
+    free: "yes",
     note: "For coding, with GitHub Copilot, including Copilot Free. Tested on Windows.",
     steps: [
       "Sign in to GitHub Copilot in VS Code first. If you've only just signed in, quit VS Code and open it again.",
@@ -114,7 +131,8 @@ export const APPS: AiApp[] = [
     id: "cursor",
     name: "Grok Build (formerly Cursor)",
     level: "works",
-    note: "For coding. This is the new name for Cursor. Works on the Free plan. Tested on Windows.",
+    free: "untested",
+    note: "For coding. This is the new name for Cursor. Works even if you don't pay for Grok Build. Tested on Windows.",
     steps: [
       "Add AI Recall to `~/.cursor/mcp.json`, your own settings file, next to any servers already there.",
       "Open **Customize** in the sidebar, click **Manage**, then **MCPs**. Next to **airecall**, click **Sign In**.",

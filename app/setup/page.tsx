@@ -36,7 +36,7 @@ export default function Setup() {
               <b>Using AI Recall free on this computer?</b> Skip step 3 and any sign-in step below: your apps connect
               right away. It works with coding apps like Claude Code, VS Code and Codex (also in the ChatGPT desktop
               app). It doesn&apos;t work with ChatGPT, Claude or Gemini, on the web or in their desktop apps.{" "}
-              <Link href="/pricing#free">What&apos;s free</Link>
+              <Link href="/compatibility">Check your app</Link>
             </p>
           </div>
         </div>
@@ -53,7 +53,8 @@ export default function Setup() {
           </div>
           <AppTabs />
           <p className="small" style={{ marginTop: 24 }}>
-            Using something else? Any app that supports remote MCP servers with sign-in should work. Menus
+            Using something else? Unless something says it isn&apos;t compatible, it&apos;s worth trying: any app that
+            supports remote MCP servers with sign-in should work. <Link href="/compatibility">More about other apps</Link>. Menus
             change often, so if yours looks different, look for Connectors, Integrations or MCP servers.
           </p>
         </div>

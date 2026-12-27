@@ -40,9 +40,9 @@ const rows = [
   ["Where your memory lives", "On this computer", "On a server you run"],
   ["When AI apps can reach it", "While this computer is on and the app is running", "Whenever the server is running"],
   ["What you need", "A Windows, Mac or Linux computer", "A Linux server with Docker, a domain name, and ports 80 and 443 open"],
-  ["Connecting a new AI app", "You click Allow on your computer. With the free option, apps on the same computer connect without asking", "The app needs your MCP URL, which works like a password"],
+  ["Connecting a new AI app", "You click Allow on your computer. With the free option, coding apps on your computer connect without asking", "The app needs your MCP URL, which works like a password"],
   ["Updates", "Automatic, except the Linux .deb", "One Docker command"],
-  ["Price", "Free with AI apps on the same computer or through your own relay, or a subscription for the rest", "Subscription"],
+  ["Price", "Free with coding apps such as Claude Code and VS Code, or through your own relay. A subscription for ChatGPT, Claude and Gemini", "Subscription"],
 ];
 
 export default function Download() {
