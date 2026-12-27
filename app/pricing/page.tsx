@@ -172,7 +172,7 @@ export default function Pricing() {
           </details>
           <details className="faq">
             <summary>Is there a plan for teams or companies?</summary>
-            <div><p>Not yet, but a company can pay for a separate subscription for each person. Plans with extra features for teams are coming.</p></div>
+            <div><p>Not yet, but a company can pay for a separate subscription for each person.</p></div>
           </details>
         </div>
       </section>
