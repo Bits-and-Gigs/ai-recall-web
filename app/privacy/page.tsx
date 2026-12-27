@@ -57,6 +57,7 @@ export default function Privacy() {
       <p>If we give you a license key ourselves, for example to test AI Recall, we keep your email address with it at Stripe.</p>
       <h2>When you contact support</h2>
       <p>We get your email address and whatever you send us. The app’s Report a problem button starts an email with your AI Recall version, your operating system, some settings and your connection status. It leaves out your memories, license key and MCP URL, and you can read it before you send it. We only see your log file if you choose to attach it. It can contain error details, so look it over first.</p>
+      <p>After a refund, we ask what we could have done better. Answering is optional. If you do, we get what you write and your email address, so we can reply.</p>
       <h2>What the app contacts by itself</h2>
       <p>Besides our relay, AI Recall contacts our download server every few hours to check for updates and announcements. If you turn off automatic updates in Settings, the desktop app still checks for updates, but only downloads one when you choose to install it. The Linux .deb package and the server version only check. These requests don’t include your memories or your license key. As with any internet request, the server that answers sees your IP address.</p>
       <h2>This website</h2>
@@ -69,10 +70,10 @@ export default function Privacy() {
           <thead><tr><th scope="col">Company</th><th scope="col">What it does for us</th><th scope="col">What it handles</th></tr></thead>
           <tbody>
             <tr><th scope="row">Stripe</th><td data-label="What it does for us">Payments and subscriptions</td><td data-label="What it handles">Email address, payment and billing details, license key</td></tr>
-            <tr><th scope="row">Resend</th><td data-label="What it does for us">Sends our emails about your license key, subscription, payments and refunds</td><td data-label="What it handles">Email address and the email, including your license key if we’re sending it</td></tr>
+            <tr><th scope="row">Resend</th><td data-label="What it does for us">Sends our emails about your license key, subscription, payments and refunds, and passes on feedback you write after a refund</td><td data-label="What it handles">Email address and the email, including your license key if we’re sending it</td></tr>
             <tr><th scope="row">Zoho</th><td data-label="What it does for us">Our support mailbox</td><td data-label="What it handles">Emails you send us and our replies</td></tr>
             <tr><th scope="row">Fly.io</th><td data-label="What it does for us">Hosts the relay</td><td data-label="What it handles">Requests passing through, active license keys, service logs, IP address and basic request details</td></tr>
-            <tr><th scope="row">Vercel</th><td data-label="What it does for us">Hosts this website and estimates your country at checkout</td><td data-label="What it handles">IP address and browser details, website logs, the email address you type at checkout or to ask for a refund, and your license key when we issue it</td></tr>
+            <tr><th scope="row">Vercel</th><td data-label="What it does for us">Hosts this website and estimates your country at checkout</td><td data-label="What it handles">IP address and browser details, website logs, the email address you type at checkout or to ask for a refund, feedback you write after a refund, and your license key when we issue it</td></tr>
             <tr><th scope="row">Cloudflare</th><td data-label="What it does for us">Hosts downloads and updates</td><td data-label="What it handles">IP address and basic request details</td></tr>
             <tr><th scope="row">GitHub</th><td data-label="What it does for us">Hosts the server version’s download</td><td data-label="What it handles">IP address and basic request details</td></tr>
           </tbody>

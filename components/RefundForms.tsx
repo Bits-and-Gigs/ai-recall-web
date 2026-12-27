@@ -49,15 +49,33 @@ export function AskForRefund({ support }: { support: string }) {
   );
 }
 
+/** Optional, and only once the money is on its way, so it can't look like a condition. */
+function Feedback({ token }: { token: string }) {
+  const { loading, error, done, send } = useRefund();
+  if (done) return <p role="status"><b>Thank you.</b> We read every message.</p>;
+  return (
+    <form className="buy-form" style={{ maxWidth: 560 }} onSubmit={(e) => { e.preventDefault(); send({ token, feedback: new FormData(e.currentTarget).get("feedback") }); }}>
+      <label htmlFor="feedback"><b>What could we have done better?</b> (optional)</label>
+      <textarea id="feedback" name="feedback" rows={4} required maxLength={4000} aria-describedby="feedback-note" />
+      <p id="feedback-note" className="small">We get what you write and your email address, so we can reply. Please leave out your license key and MCP URL.</p>
+      <div><button type="submit" disabled={loading} className="btn btn--secondary">{loading ? "Sending…" : "Send feedback"}</button></div>
+      {error && <p className="error" role="alert">{error}</p>}
+    </form>
+  );
+}
+
 export function ConfirmRefund({ token, amount, fees, less }: { token: string; amount: string; fees?: string; less?: string }) {
   const { loading, error, done, send } = useRefund();
   const [leave, setLeave] = useState(false);
   if (done) {
     return (
-      <div className="callout" role="status">
-        <p><b>Done. Your {leave ? less : amount} is on its way back to your card.</b> Banks usually take 5 to 10 days to show it. Your subscription has ended, and you won&apos;t be charged again.</p>
-        <p>Your memories are still on your computer or server. To take them somewhere else, click Export in AI Recall&apos;s Settings. Thanks for giving AI Recall a try{leave && ", and for covering the fees"}.</p>
-      </div>
+      <>
+        <div className="callout" role="status">
+          <p><b>Done. Your {leave ? less : amount} is on its way back to your card.</b> Banks usually take 5 to 10 days to show it. Your subscription has ended, and you won&apos;t be charged again.</p>
+          <p>Your memories are still on your computer or server. To take them somewhere else, click Export in AI Recall&apos;s Settings. Thanks for giving AI Recall a try{leave && ", and for covering the fees"}.</p>
+        </div>
+        <Feedback token={token} />
+      </>
     );
   }
   return (

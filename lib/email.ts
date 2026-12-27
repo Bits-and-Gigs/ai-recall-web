@@ -163,3 +163,15 @@ export async function sendRefundedEmail(to: string, cents: number, left: number,
     "Was something missing or broken? Reply and tell us. We read every message.",
   ], `refunded-${invoice}`);
 }
+
+/** What someone wrote on the refund page, to our own mailbox. As plain text: it's a stranger's words. */
+export async function sendFeedback(from: string, text: string): Promise<void> {
+  const { error } = await getResend().emails.send({
+    from: process.env.RESEND_FROM || "AI Recall <licenses@airecall.app>",
+    replyTo: from,
+    to: SUPPORT_EMAIL,
+    subject: "Feedback after a refund",
+    text: `${text}\n\n--\nFrom ${from}, on the refund page. Your reply goes to them.`,
+  });
+  if (error) throw new Error(`Resend: ${error.message}`);
+}

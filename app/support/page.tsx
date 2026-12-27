@@ -101,7 +101,7 @@ export default function Support() {
   return (
     <section className="band">
       <div className="wrap wrap--text doc">
-        <PageHead title="Get help">Something not working? Try the common fixes below, or write to us.</PageHead>
+        <PageHead title="Get help">Something not working? Try the common fixes below, or write to us. Have an idea instead? <a href="#feedback">Tell us</a>.</PageHead>
 
         <h2 style={{ margin: 0 }}>Common fixes</h2>
         <div>
@@ -146,6 +146,13 @@ export default function Support() {
             </tbody>
           </table>
         </div>
+
+        <h2 id="feedback">Help us make AI Recall better</h2>
+        <p>
+          What&apos;s missing, confusing or annoying, in the app or on this website? What do you wish it did? Tell us
+          at <a href={`mailto:${SUPPORT_EMAIL}?subject=AI%20Recall%20feedback`}>{SUPPORT_EMAIL}</a>. A sentence is
+          enough, and we read every message.
+        </p>
       </div>
     </section>
   );

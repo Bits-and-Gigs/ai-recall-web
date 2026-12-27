@@ -99,7 +99,8 @@ ul, ol { padding-left: 1.3em; }
 .btn--secondary:hover { background: var(--surface-raised); }
 .btn--wide { width: 100%; }
 .buy-form { display: grid; gap: 8px; width: 100%; }
-.buy-form input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--bg); color: var(--ink); font: inherit; }
+.buy-form input, .buy-form textarea { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--bg); color: var(--ink); font: inherit; }
+.buy-form textarea { resize: vertical; }
 .choices { display: grid; gap: 12px; margin: 0 0 20px; padding: 0; border: 0; }
 .choices legend { padding: 0; margin-bottom: 12px; color: var(--ink); }
 .choices label { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); cursor: pointer; }

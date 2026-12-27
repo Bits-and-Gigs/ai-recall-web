@@ -1,12 +1,13 @@
 import { after, NextRequest, NextResponse } from "next/server";
-import { sendRefundedEmail, sendRefundLinkEmail } from "@/lib/email";
+import { sendFeedback, sendRefundedEmail, sendRefundLinkEmail } from "@/lib/email";
 import { tellRefund } from "@/lib/notify";
 import { giveRefund, openRefundLink, refundFor, refundLink } from "@/lib/refund";
 import { SUPPORT_EMAIL } from "@/lib/site";
 import { cleanEmail, getStripe } from "@/lib/subscriptions";
 
 /** `{ email }` sends that address a link. `{ token }`, from the link, gives the refund, and
- *  with `leave_fees: true` all of it except what Stripe charged us. */
+ *  with `leave_fees: true` all of it except what Stripe charged us. `{ token, feedback }` passes on
+ *  what they wrote afterwards. It needs the link, so strangers can't use up our emails with it. */
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const stripe = getStripe();
@@ -26,6 +27,20 @@ export async function POST(req: NextRequest) {
       }
     });
     return NextResponse.json({ sent: true });
+  }
+
+  if (body.feedback !== undefined) {
+    const text = typeof body.feedback === "string" ? body.feedback.trim() : "";
+    if (!text || text.length > 4000) return NextResponse.json({ error: "Write up to 4,000 characters" }, { status: 400 });
+    try {
+      const email = await openRefundLink(stripe, body.token);
+      if (!email) return NextResponse.json({ error: `This page has expired. Please write to ${SUPPORT_EMAIL} instead.` }, { status: 410 });
+      await sendFeedback(email, text);
+      return NextResponse.json({ sent: true });
+    } catch (err) {
+      console.error("Couldn't pass on feedback:", err instanceof Error ? err.message : "unknown");
+      return NextResponse.json({ error: `That didn't work. Please try again, or write to ${SUPPORT_EMAIL}.` }, { status: 500 });
+    }
   }
 
   try {
