@@ -57,7 +57,7 @@ export async function sendLicenseEmail(
   if (error) throw new Error(`Resend: ${error.message}`);
 }
 
-/** Sent when support replaces a customer's key (e.g. it leaked). Their MCP URL changes with it. */
+/** Sent when support replaces a customer's key (e.g. it leaked). Their MCP URL stays the same: it doesn't contain the key. */
 export async function sendReplacementKeyEmail(to: string, licenseKey: string): Promise<void> {
   const { error } = await getResend().emails.send({
     from: process.env.RESEND_FROM || "AI Recall <licenses@airecall.app>",
@@ -76,9 +76,9 @@ export async function sendReplacementKeyEmail(to: string, licenseKey: string): P
         <h2 style="font-size: 18px; margin-top: 40px;">What to do now</h2>
         <ol style="color: #555; line-height: 1.8;">
           <li><strong>Desktop app:</strong> open AI Recall and enter the new key when it asks. <strong>Docker:</strong> set <code>LICENSE_KEY</code> to the new key in your <code>.env</code> file and restart the container.</li>
-          <li>Your MCP URL has changed. Copy the new one from the app and update it in each AI app you've connected, removing the old one.</li>
+          <li>That's all. Your MCP URL stays the same, so your AI apps keep working once the new key is in.</li>
         </ol>
-        <p style="color: #555;">Your saved memories aren't affected. Keep the new key and URL private, like a password.</p>
+        <p style="color: #555;">Your saved memories aren't affected. Keep the new key private, like a password.</p>
 
         <p style="color: #999; font-size: 12px; margin-top: 48px; border-top: 1px solid #eee; padding-top: 16px;">
           Didn't ask for this? Reply to this email and we'll help you out.

@@ -5,7 +5,7 @@ import { activateLicenseKey, deactivateLicenseKey, generateLicenseKey } from "@/
 import { sendReplacementKeyEmail } from "@/lib/email";
 import { ACTIVE_STATUSES, isHandmade, PRODUCT } from "@/lib/subscriptions";
 
-// Replace a customer's license key, e.g. after their MCP URL (which contains the key) leaked.
+// Replace a customer's license key, e.g. after it leaked. Their MCP URL stays the same.
 // Called by the admin dashboard (admin.airecall.app) and ai-recall-ops/replace_key.py, both
 // authenticated with the relay's admin secret.
 //
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
 
   if (!authorized(req)) return reply(401, { error: "Unauthorized" });
 
-  let body: { license_key?: unknown; dry_run?: unknown };
+  let body: { license_key?: unknown; subscription?: unknown; dry_run?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -48,12 +48,18 @@ export async function POST(req: NextRequest) {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
   // 1. Find the subscription. Search is eventually consistent: a subscription created in the
-  // last minute or so may not show up yet.
-  const found = await stripe.subscriptions.search({
-    query: `metadata['license_key']:'${oldKey}'`,
-    expand: ["data.customer"],
-  });
-  const matches = found.data.filter((s) => s.metadata?.product === PRODUCT && !s.metadata.key_moved_to);
+  // last minutes may not show up yet. replace_all_keys.py knows the subscription, so it says which.
+  let candidates: Stripe.Subscription[];
+  if (typeof body.subscription === "string" && /^sub_\w+$/.test(body.subscription)) {
+    const one = await stripe.subscriptions.retrieve(body.subscription, { expand: ["customer"] }).catch(() => null);
+    candidates = one?.metadata.license_key === oldKey ? [one] : [];
+  } else {
+    candidates = (await stripe.subscriptions.search({
+      query: `metadata['license_key']:'${oldKey}'`,
+      expand: ["data.customer"],
+    })).data;
+  }
+  const matches = candidates.filter((s) => s.metadata?.product === PRODUCT && !s.metadata.key_moved_to);
   if (matches.length === 0) {
     return reply(404, {
       error: "No subscription holds this key. It may be a manually issued key (use the ops scripts), already replaced, or from the last minute.",
