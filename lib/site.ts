@@ -7,8 +7,8 @@ export const COMING_SOON = false;
 
 // The day each page takes effect, such as "January 1, 2027". While it's empty, the page shows a "draft"
 // note and stays out of search engines. Set both before checkout opens: customers agree to the terms.
-export const TERMS_DATE: string = "December 27, 2026";
-export const PRIVACY_DATE: string = "December 27, 2026";
+export const TERMS_DATE: string = "December 28, 2026";
+export const PRIVACY_DATE: string = "December 28, 2026";
 
 // Stripe's no-code customer portal, where people cancel by themselves. While it's empty, the pages
 // and the license email say to cancel by email. Fill it in before launch.
@@ -18,7 +18,7 @@ export const SITE_URL = "https://airecall.app";
 export const SUPPORT_EMAIL = "support@airecall.app";
 
 /** The app version the download page links to. Must be a published release. */
-export const VERSION = "0.1.5";
+export const VERSION = "0.2.0";
 
 export const PRICE = { monthly: "$10", annual: "$96", annualPerMonth: "$8", trialDays: 7 };
 
