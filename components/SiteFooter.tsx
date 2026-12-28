@@ -35,6 +35,7 @@ export default function SiteFooter() {
           <ul>
             <li><Link href="/terms">Terms of service</Link></li>
             <li><Link href="/privacy">Privacy policy</Link></li>
+            <li><Link href="/encryption">How encryption works</Link></li>
             <li><a href="/install.md">Install guide for AI agents</a></li>
           </ul>
         </nav>

@@ -42,7 +42,7 @@ const rows = [
   ["What you need", "A Windows, Mac or Linux computer", "A Linux server with Docker, a domain name, and ports 80 and 443 open"],
   ["Connecting a new AI app", "You click Allow on your computer. With the free option, coding apps on your computer connect without asking", "The app needs your MCP URL, which works like a password"],
   ["Updates", "Automatic, except the Linux .deb", "One Docker command"],
-  ["Price", "Free with coding apps such as Claude Code and VS Code, or through your own relay. A subscription for ChatGPT, Claude and Gemini", "Subscription"],
+  ["Price", "Free with coding apps such as Claude Code and VS Code. A subscription for ChatGPT, Claude and Gemini", "Subscription"],
 ];
 
 export default function Download() {

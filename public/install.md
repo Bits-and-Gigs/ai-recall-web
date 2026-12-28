@@ -14,7 +14,7 @@ locally.
 "Copy MCP URL" copies it on its own. It usually looks like:
 
 ```
-https://relay.airecall.app/c-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/mcp
+https://xxxxxxxxxxxx.xxxxxxxxxxxxxxxx.airecallrelay.com/c-xxxxxxxxxxxxxxxx/mcp
 ```
 
 - **Keep the URL private.** Each app still needs the user's OK on their computer, but anyone with
@@ -25,7 +25,7 @@ https://relay.airecall.app/c-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/mcp
   works for apps on the same computer. Those apps connect right away, with no sign-in or approval.
   It doesn't work with ChatGPT, Claude or Gemini, on the web, on a phone or in their desktop apps
   (Codex mode in the ChatGPT app does work). If you're one of those, tell the user, and that switching
-  to Relay in AI Recall's Settings (it needs a license key, or a relay they run) makes it work.
+  to Relay in AI Recall's Settings (it needs a license key) makes it work.
 - If the user runs AI Recall on their own server (Docker), the URL is in that server's logs:
   `docker compose logs airecall | grep "MCP URL"`.
 - If you don't have the URL, ask the user to click "Copy setup prompt" in the AI Recall app and
@@ -314,10 +314,10 @@ window.
   menu bar icon). If the user changed their MCP URL, update the server in each app. If they
   switched AI Recall from Relay to Local, apps set up with the relay URL need the setup prompt again. If the app was
   removed under Connected apps, sign in again.
-- **The browser page says AI Recall is offline:** the app isn't running or hasn't connected yet.
-  The user should open it on their computer, wait until it's connected, and reload the page. If
-  that doesn't help, their MCP URL may have changed or their subscription ended; the app shows
-  which.
+- **The URL doesn't open, or the app can't reach the server:** AI Recall isn't running, or that computer is
+  off, asleep or offline. The user should open AI Recall on their computer, wait until it's connected, and
+  try again. If that doesn't help, their MCP URL may have changed or their subscription ended; the app
+  shows which.
 - **The browser page says this URL is out of date:** copy the new one from the AI Recall app.
 - **AI Recall says it's in use on another computer:** a license works on one computer at a time.
   "Use it on this computer" moves it.

@@ -4,7 +4,7 @@ import Cancel from "@/components/Cancel";
 import PageHead from "@/components/PageHead";
 import { APPS } from "@/lib/apps";
 import { pageMeta } from "@/lib/meta";
-import { PRICE, RELAY_REPO, SUPPORT_EMAIL } from "@/lib/site";
+import { PRICE, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/faq",
@@ -38,7 +38,7 @@ const groups: [string, [string, ReactNode][]][] = [
   ]],
   ["Your memories", [
     ["Where are my memories stored?", <p key="a">On the machine that runs AI Recall. The desktop app keeps them in a folder called <code>.airecall</code> in your home folder. The server version keeps them on your server.</p>],
-    ["Can you see my memories?", <p key="a">We don&apos;t store them. With the desktop app and a subscription, requests from cloud AI apps pass through our relay, which can technically see them on the way but never logs or stores what&apos;s in them. <a href={RELAY_REPO}>The relay&apos;s code is public</a>. With the server version, they don&apos;t pass through us at all. <Link href="/privacy">More about privacy</Link>.</p>],
+    ["Can you see my memories?", <p key="a">No. They&apos;re stored on your computer or server, not ours. With the desktop app and a subscription, cloud AI apps connect through our relay, but the connection is end-to-end encrypted and only your computer has the key. With the server version, nothing passes through us at all. The company behind your AI app does see the memories that app looks up. <Link href="/encryption">How to check this yourself</Link>.</p>],
     ["Can the company behind my AI app see them?", <p key="a">It sees the ones your assistant looks up or saves, because they become part of that chat. It can&apos;t see the rest.</p>],
     ["Can I see, edit or delete what's been saved?", <p key="a">Yes, all of it, in the AI Recall app. You can also ask your assistant to update or forget something.</p>],
     ["How many memories can it hold?", <p key="a">There&apos;s no set limit. In our test on a Windows PC, looking through 10,000 memories took about a twentieth of a second, and 100,000 took under a second.</p>],
@@ -65,7 +65,7 @@ const groups: [string, [string, ReactNode][]][] = [
   ["Buying and updates", [
     ["Is there a free version?", <>
       <p>Yes. The desktop app is free with coding apps that run on your computer, such as Claude Code, Codex and VS Code. <Link href="/compatibility">See which apps work free</Link>. Choose &ldquo;Use it free on this computer&rdquo; when it asks for a license key. You don&apos;t need an account or a card, and you can use it for work.</p>
-      <p>ChatGPT, Claude and Gemini need a subscription, even if you use their desktop apps. They run in the cloud, so they need a relay to reach your computer. The subscription pays for the one we run. If you&apos;re technical, you can <a href={RELAY_REPO}>run your own relay</a> and use that for free too.</p>
+      <p>ChatGPT, Claude and Gemini need a subscription, even if you use their desktop apps. They run in the cloud, so they need a relay to reach your computer. The subscription pays for the one we run.</p>
     </>],
     ["What's the catch with the free version?", <p key="a">There isn&apos;t one: it doesn&apos;t expire, and it has no limit on memories. We can&apos;t promise help by email for it, and any app on your computer can use your memories without asking you first. With a subscription, you approve each app that connects through our relay.</p>],
     ["Can I switch between free and paid?", <>

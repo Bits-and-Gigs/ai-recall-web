@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import { PRIVACY_DATE, RELAY_REPO, SUPPORT_EMAIL } from "@/lib/site";
+import { PRIVACY_DATE, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -14,11 +15,11 @@ export default function Privacy() {
   return (
     <LegalPage title="AI Recall privacy policy" effective={PRIVACY_DATE}>
       <p>Your memories live on your computer or your server, and we don’t keep a copy. This page explains what we do handle, why, and for how long.</p>
-      <p>Bits and Gigs LLC (“we” or “us”) makes AI Recall. This policy covers the AI Recall desktop app, the server version, our relay at relay.airecall.app and the airecall.app website.</p>
+      <p>Bits and Gigs LLC (“we” or “us”) makes AI Recall. This policy covers the AI Recall desktop app, the server version, our relay (relay.airecall.app and airecallrelay.com) and the airecall.app website.</p>
       <h2>The short version</h2>
       <ul>
         <li><b>Your memories:</b> stored on your machine, not on ours.</li>
-        <li><b>The relay:</b> with the desktop app, requests from your AI apps pass through our relay. It can read them while it passes them along, but it doesn’t log or store what’s in them. If you only use AI apps that connect directly on your computer, such as Claude Code, nothing goes through the relay.</li>
+        <li><b>The relay:</b> with the desktop app and a subscription, your AI apps reach your computer through our relay. The connection is encrypted from the AI app to your computer, so our relay can’t read what passes through it. If you only use AI apps that connect directly on your computer, such as Claude Code, nothing goes through the relay.</li>
         <li><b>What we keep:</b> your email address, your license key and your subscription details.</li>
         <li><b>What we don’t do:</b> we don’t sell your information, show ads or use analytics trackers, and we don’t use your memories to train AI.</li>
       </ul>
@@ -27,22 +28,24 @@ export default function Privacy() {
       <p>Uninstalling the desktop app leaves your memories in place, in the <code>.airecall</code> folder in your home folder, until you delete it. AI Recall doesn’t encrypt that folder, so we suggest turning on your computer’s own disk encryption. The folder also holds your license key, your settings, a list of the AI apps you’ve connected and a log file.</p>
       <p><b>Your AI apps see what they use.</b> When an AI app you’ve connected saves or looks up a memory, that text becomes part of your conversation with it. The company behind that app handles it under its own privacy policy.</p>
       <h2>What passes through our relay</h2>
-      <p><b>Desktop app.</b> AI apps reach your computer through our relay. The connection is encrypted on both sides, but the relay decrypts requests while it passes them along, so this isn’t end-to-end encryption. The relay doesn’t log or store what’s in your requests or the answers. <a href={RELAY_REPO}>Its code is public</a>, so anyone can check.</p>
+      <p><b>Desktop app.</b> AI apps reach your computer through our relay. The connection is end-to-end encrypted between the AI app and your computer. The keys that unlock it are made on your computer and stay there, so our relay can’t read your requests or the answers. It can see which address a connection is for, when it’s made and how much data it carries. The company behind your AI app still sees what that app saves and looks up. <Link href="/encryption">How to check this yourself</Link>.</p>
+      <p><b>Your address and certificate.</b> AI Recall gives your computer its own web address, made of random-looking letters and numbers. To encrypt connections to it, we get a certificate for that address from Google Trust Services or Let’s Encrypt. Certificates are listed publicly, as they are for every website, and that can’t be undone. The listing shows part of your address and when the certificate was made. It doesn’t show your name, email address, license key, full address or memories.</p>
       <p><b>Desktop app, only on this computer.</b> If you set AI Recall to work only on this computer, AI apps such as Claude Code connect to it directly. Nothing goes through our relay, and you don’t need to give us your email address or have a license key.</p>
       <p><b>Server version.</b> AI apps connect straight to your server, so your memories never pass through us. Your server sends the relay your license key and a random ID to check your license. It does this when it starts and once a day, or every 10 minutes while the license isn’t active.</p>
-      <p><b>Your own relay.</b> If you set AI Recall to use a relay that someone else runs, this policy doesn’t cover that relay.</p>
       <h2>What our relay keeps</h2>
       <p><b>License keys.</b> The relay keeps a list of active license keys, without names or email addresses. We remove your key when your subscription ends. Backups can hold it for about 5 more days.</p>
-      <p><b>Usage counts.</b> With the desktop app, the relay counts requests for each license key and how much data they contained, and notes when the key was last used. With the server version, it only remembers which server is using the key, by its random ID. We use this to spot abuse, keep the service fast and allow one running copy per subscription. It’s only in the relay’s working memory, so it’s never saved to disk and it’s gone when the relay restarts.</p>
-      <p><b>IP addresses.</b> With the desktop app, the relay uses the IP address of requests that your app hasn’t accepted yet, to limit how many one sender can make. It holds that address in working memory, at most until your app disconnects or the relay restarts, and doesn’t log or save it.</p>
-      <p><b>Requests to connect.</b> When an AI app asks to connect, the relay holds the details of that request in working memory for a few minutes, until you answer in AI Recall or the request runs out.</p>
+      <p><b>Addresses.</b> The relay keeps the public part of your address, its certificates, and a code made from your license key. We use this to renew and cancel certificates and to limit how many addresses one license can get. The code can’t be turned back into your key, but we can match it to your key. We delete all of this about 200 days after your last certificate.</p>
+      <p><b>Usage counts.</b> With the desktop app, the relay counts connections for each license key and how much data they carried, and notes when the key was last used. With the server version, it only remembers which server is using the key, by its random ID. We use this to spot abuse, keep the service fast and allow one running copy per subscription. It’s only in the relay’s working memory, so it’s never saved to disk and it’s gone when the relay restarts.</p>
+      <p><b>IP addresses.</b> Our relay doesn’t use, log or save IP addresses. Our hosting provider handles them to deliver connections, as any host does.</p>
+      <p><b>Requests to connect.</b> When an AI app asks to connect, your own computer handles that request. The relay doesn’t see it.</p>
       <p><b>Service logs.</b> The relay writes short logs that help us keep it running. They record:</p>
       <ul>
-        <li>when your AI Recall app connects or disconnects</li>
-        <li>when an AI app registers, with that app’s name, asks to connect, or is connected</li>
-        <li>when a server version checks its license, with part of its random ID</li>
+        <li>when we add or remove license keys, as a number only</li>
+        <li>when a certificate is made, and which service made it</li>
+        <li>when something goes wrong with a certificate, which can include the public part of your address</li>
+        <li>when a server version starts, with a short code made from its license key</li>
       </ul>
-      <p>Lines about your connection carry a short code made from your license key or connection ID. The code can’t be turned back into either, but we can match it to your key, for example when you ask for help. The logs don’t contain your license key, your IP address or your memories. Our hosting provider keeps them for up to 7 days.</p>
+      <p>The code can’t be turned back into your key, but we can match it to your key, for example when you ask for help. The logs don’t contain your license key, your IP address or your memories. Our hosting provider keeps them for up to 7 days.</p>
       <h2>Your email address and payments</h2>
       <p>Stripe handles payments. It collects your card and billing details, and we never see your full card number. We can see your email address, your billing details, your subscription, your payment history and limited card details, such as the last four digits. Your license key is stored with your subscription at Stripe, also after the subscription ends, so that you get the same key if you come back.</p>
       <p>The email address you type to start checkout goes to Stripe even if you don’t finish. We use it to check whether you’ve been a customer before.</p>
@@ -72,9 +75,10 @@ export default function Privacy() {
             <tr><th scope="row">Stripe</th><td data-label="What it does for us">Payments and subscriptions</td><td data-label="What it handles">Email address, payment and billing details, license key</td></tr>
             <tr><th scope="row">Resend</th><td data-label="What it does for us">Sends our emails about your license key, subscription, payments and refunds, and passes on feedback you write after a refund</td><td data-label="What it handles">Email address and the email, including your license key if we’re sending it</td></tr>
             <tr><th scope="row">Zoho</th><td data-label="What it does for us">Our support mailbox</td><td data-label="What it handles">Emails you send us and our replies</td></tr>
-            <tr><th scope="row">Fly.io</th><td data-label="What it does for us">Hosts the relay</td><td data-label="What it handles">Requests passing through, active license keys, service logs, IP address and basic request details</td></tr>
+            <tr><th scope="row">Fly.io</th><td data-label="What it does for us">Hosts the relay</td><td data-label="What it handles">Encrypted connections passing through, active license keys, the public part of your address, service logs, IP address and basic connection details</td></tr>
             <tr><th scope="row">Vercel</th><td data-label="What it does for us">Hosts this website and estimates your country at checkout</td><td data-label="What it handles">IP address and browser details, website logs, the email address you type at checkout or to ask for a refund, feedback you write after a refund, and your license key when we issue it</td></tr>
-            <tr><th scope="row">Cloudflare</th><td data-label="What it does for us">Hosts downloads and updates</td><td data-label="What it handles">IP address and basic request details</td></tr>
+            <tr><th scope="row">Cloudflare</th><td data-label="What it does for us">Hosts downloads and updates, and our domains’ address records</td><td data-label="What it handles">IP address and basic request details, and the public part of your address</td></tr>
+            <tr><th scope="row">Google Trust Services and Let’s Encrypt</th><td data-label="What it does for us">Make the certificates that encrypt your connection</td><td data-label="What it handles">The public part of your address</td></tr>
             <tr><th scope="row">GitHub</th><td data-label="What it does for us">Hosts the server version’s download</td><td data-label="What it handles">IP address and basic request details</td></tr>
           </tbody>
         </table>
@@ -89,8 +93,10 @@ export default function Privacy() {
           <tbody>
             <tr><th scope="row">Your memories</th><td data-label="How long">We don’t have them. They stay on your machine until you delete them</td></tr>
             <tr><th scope="row">License key on the relay</th><td data-label="How long">While your subscription is active, plus about 5 days in backups</td></tr>
+            <tr><th scope="row">Your address and certificates on the relay</th><td data-label="How long">About 200 days after your last certificate, plus about 5 days in backups</td></tr>
+            <tr><th scope="row">Public lists of certificates</th><td data-label="How long">Run by others, and permanent</td></tr>
             <tr><th scope="row">Usage counts</th><td data-label="How long">Until the relay restarts</td></tr>
-            <tr><th scope="row">The server version’s random ID</th><td data-label="How long">Until the relay restarts, with part of it in the relay logs</td></tr>
+            <tr><th scope="row">The server version’s random ID</th><td data-label="How long">Until the relay restarts</td></tr>
             <tr><th scope="row">Relay logs</th><td data-label="How long">Up to 7 days</td></tr>
             <tr><th scope="row">Website logs</th><td data-label="How long">Up to 30 days</td></tr>
             <tr><th scope="row">Emails we send through Resend</th><td data-label="How long">Up to 30 days</td></tr>
@@ -110,7 +116,7 @@ export default function Privacy() {
       <p>We’ll answer within 30 days, wherever you live. We may ask you to confirm that the email address is yours. We may need to keep some records, such as payments, for taxes or legal reasons. If you ask us to delete your details while you have a subscription, we’ll need to end it first.</p>
       <p>To see, change or delete your memories, use AI Recall itself, since we don’t have them.</p>
       <h2>Security</h2>
-      <p>Connections to our relay and website are encrypted. We limit who can reach our systems, and we store as little as we can. No system is perfectly secure, so keep your license key private. With the server version, keep your MCP URL private too. If a security problem affects your information, we’ll tell you as the law requires.</p>
+      <p>Connections to our website are encrypted, and connections through our relay are end-to-end encrypted. We limit who can reach our systems, and we store as little as we can. No system is perfectly secure, so keep your license key private. With the server version, keep your MCP URL private too. If a security problem affects your information, we’ll tell you as the law requires.</p>
       <h2>Children</h2>
       <p>AI Recall is for adults aged 18 and over. We don’t knowingly collect information from children. If you think a child has given us information, email us and we’ll delete it.</p>
       <h2>Changes to this policy</h2>

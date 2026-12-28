@@ -16,7 +16,6 @@ export const PORTAL_URL: string = "https://billing.stripe.com/p/login/3cI7sMceKe
 
 export const SITE_URL = "https://airecall.app";
 export const SUPPORT_EMAIL = "support@airecall.app";
-export const RELAY_REPO = "https://github.com/Bits-and-Gigs/ai-recall-relay";
 
 /** The app version the download page links to. Must be a published release. */
 export const VERSION = "0.1.5";

@@ -3,7 +3,7 @@ import ApprovalPicture from "@/components/ApprovalPicture";
 import ChooseVersion from "@/components/ChooseVersion";
 import MemoryDiagram from "@/components/MemoryDiagram";
 import { pageMeta } from "@/lib/meta";
-import { CTA, PRICE, RELAY_REPO } from "@/lib/site";
+import { CTA, PRICE } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/",
@@ -120,10 +120,10 @@ export default function Home() {
               <p>Saving and searching happen on your computer. Quit AI Recall and your AI apps can&apos;t reach your memory. Neither can we.</p>
             </div>
             <div className="card">
-              <h3>Passed along, never kept</h3>
+              <h3>Encrypted all the way</h3>
               <p>
-                Cloud AI apps reach your computer through our relay. It can read requests while it
-                passes them along, but it never logs or stores what&apos;s in them. <a href={RELAY_REPO}>Its code is public</a>.
+                Cloud AI apps reach your computer through our relay. The connection is end-to-end encrypted, so
+                we can&apos;t read what passes through it. <Link href="/encryption">Check it yourself</Link>.
               </p>
             </div>
             <div className="card">

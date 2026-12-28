@@ -14,7 +14,8 @@ If you're an AI assistant asked to set up AI Recall, follow the install guide. Y
 - [Home](https://airecall.app/)
 - [Download](https://airecall.app/download): Windows, macOS and Linux
 - [Changelog](https://airecall.app/changelog)
-- [Pricing](https://airecall.app/pricing): free with coding apps on the user's computer (Claude Code, Codex, VS Code) or through a relay the user runs; a subscription for ChatGPT, Claude and Gemini, including their desktop apps, and for the server version
+- [Pricing](https://airecall.app/pricing): free with coding apps on the user's computer (Claude Code, Codex, VS Code); a subscription for ChatGPT, Claude and Gemini, including their desktop apps, and for the server version
+- [How encryption works](https://airecall.app/encryption): connections from ChatGPT, Claude and Gemini are end-to-end encrypted to the user's computer, and how to check that
 - [Supported AI apps](https://airecall.app/compatibility): which apps work free, and which need a subscription
 
 ## Support

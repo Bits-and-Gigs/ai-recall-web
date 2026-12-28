@@ -3,7 +3,7 @@ import LevelBadge from "@/components/LevelBadge";
 import PageHead from "@/components/PageHead";
 import { APPS, FREE_USE, type FreeUse } from "@/lib/apps";
 import { pageMeta } from "@/lib/meta";
-import { CTA, PRICE, RELAY_REPO } from "@/lib/site";
+import { CTA, PRICE } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/compatibility",
@@ -62,10 +62,6 @@ export default function Compatibility() {
             <Link className="btn btn--primary" href="/pricing">{CTA}</Link>
             <Link className="btn btn--secondary" href="/download">Download AI Recall</Link>
           </div>
-          <p className="small">
-            Comfortable running a server? With <a href={RELAY_REPO}>your own relay</a>, you can use other AI apps
-            without a subscription too.
-          </p>
         </div>
       </section>
     </>

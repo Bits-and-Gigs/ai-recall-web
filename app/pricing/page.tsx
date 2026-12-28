@@ -4,7 +4,7 @@ import Cancel from "@/components/Cancel";
 import ChooseVersion from "@/components/ChooseVersion";
 import PageHead from "@/components/PageHead";
 import { pageMeta } from "@/lib/meta";
-import { COMING_SOON, PRICE, RELAY_REPO } from "@/lib/site";
+import { COMING_SOON, PRICE } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/pricing",
@@ -83,7 +83,6 @@ export default function Pricing() {
               <ul>
                 <li>Coding apps on your computer: Claude Code, Codex and VS Code. <Link href="/compatibility">Check your app</Link></li>
                 <li>Not ChatGPT, Claude or Gemini, even their desktop apps</li>
-                <li>Any AI app, through a relay you run yourself. <a href={RELAY_REPO}>Its code is public</a></li>
                 <li>No license key from us, no account and no card</li>
                 <li>For personal use and for work</li>
               </ul>
@@ -94,6 +93,7 @@ export default function Pricing() {
                 <li>ChatGPT, Claude and Gemini, in the browser and their desktop apps</li>
                 <li>AI apps on your other computers</li>
                 <li>We run the relay, so there&apos;s no server to set up</li>
+                <li>End-to-end encrypted, so we can&apos;t read your memories</li>
                 <li>The server version, if you&apos;d rather run AI Recall on your own server</li>
                 <li>Help by email when something doesn&apos;t work</li>
               </ul>
