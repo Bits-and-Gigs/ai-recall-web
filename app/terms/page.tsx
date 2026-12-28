@@ -64,7 +64,6 @@ export default function Terms() {
         <li>get around the license check or the limits of our relay or the server version (using the desktop app for free, as section 2 describes, is fine)</li>
       </ul>
       <p><b>Open-source parts.</b> AI Recall includes software made by others under open-source licenses. Those licenses apply to those parts, and nothing here limits the rights they give you.</p>
-      <p><b>The relay’s code.</b> We publish the code of our relay so that anyone can check what it does. Any right to copy or reuse that code comes from the license published with it, not from these terms.</p>
       <h2>8. Fair use of our service</h2>
       <p>With the desktop app and a subscription, your AI apps reach your computer through our relay. To keep it working well for everyone, we set reasonable limits, such as how many requests you can send in a minute and how big they can be. These limits may change.</p>
       <p>Don’t use AI Recall to break the law, to harm others, or to attack, overload or get into systems that aren’t yours. That includes ours.</p>
