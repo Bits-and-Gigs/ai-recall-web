@@ -79,9 +79,10 @@ export const APPS: AiApp[] = [
       "Click **Custom**, paste your MCP URL and click **Next**.",
       "Read Google's notice, tick the box if you agree and click **Connect**.",
       "A page with a number opens. AI Recall shows that **Google** wants to connect. If the number is the same, click **Allow**.",
+      "Back in Gemini, click **Connect** once more to save the app.",
       "Gemini asks before it uses AI Recall. Allow it.",
     ],
-    instructions: "Settings, then Personal Intelligence, then Instructions for Gemini. Gemini won't save the full note, so add the two shorter ones below, one at a time.",
+    instructions: "Settings, then Personal Intelligence, then Instructions for Gemini. Gemini won't save the full note, so add the four shorter ones below, one at a time.",
   },
   {
     id: "claude-code",

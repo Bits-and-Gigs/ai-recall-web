@@ -192,21 +192,32 @@ The user adds it; you can't do this for them.
    clicks **Connect**.
 4. A page with a two-digit number opens. The AI Recall window on their computer says that **Google**
    wants to connect: check that the number is the same and click **Allow**.
-5. Start a new chat and mention AI Recall by name the first time. Gemini asks before it uses AI
+5. Back in Gemini, click **Connect** once more to save the app. If it says an app with this name is
+   already connected, an old AI Recall entry is still there: remove it under Connectors first.
+6. Start a new chat and mention AI Recall by name the first time. Gemini asks before it uses AI
    Recall's tools, even to search. If it keeps "Thinking" for over a minute after that, reload the
    page and allow it again.
 
 Standing instructions: Settings (the gear) → **Personal Intelligence** → **Instructions for
 Gemini**. Add to what's there; don't replace it. Gemini takes several short
-entries rather than one long text, so give the user these two instead of the full block. For each: click
-**Add**, paste it, click **Submit** and wait until the window closes by itself.
+entries rather than one long text, so give the user these four instead of the full block. For each: click
+**Add**, paste it, click **Submit** and wait until the window closes by itself. If Gemini says it can't
+save one, leave that one out.
 
 ```
 AI Recall is my long-term memory, shared by all my AI apps. Before answering anything that may depend on me (preferences, projects, people, past decisions), search AI Recall with search_thoughts and use what it finds. When I ask you to remember something, or share a lasting preference, decision or fact about me, save it to AI Recall with capture_thought: one clear idea per thought that makes sense on its own.
 ```
 
 ```
-When using AI Recall: start each thought with who or what it's about. If you save something about me in your own memory, save it to AI Recall too, because my other AI apps can't see yours. Leave out one-off details and anything that belongs in a project's own files. If a saved thought is out of date, use update_thought instead of saving a duplicate. Only use delete_thought when I ask you to forget something, or to remove a duplicate you just saved.
+When using AI Recall: start each thought with who or what it's about. Leave out one-off details and anything that belongs in a project's own files.
+```
+
+```
+When using AI Recall: if a saved thought is out of date, use update_thought instead of saving a duplicate.
+```
+
+```
+When using AI Recall: only use delete_thought when I ask you to forget something, or to remove a duplicate you just saved.
 ```
 
 Google offers custom connectors to people 18 or over in the US, in English, with a personal Google

@@ -98,7 +98,7 @@ export default function Setup() {
               </tbody>
             </table>
           </div>
-          {geminiNotes().map((text, i) => <CodeBlock key={text} label={`Gemini, note ${i + 1} of 2`} text={text} wrap />)}
+          {geminiNotes().map((text, i, all) => <CodeBlock key={text} label={`Gemini, note ${i + 1} of ${all.length}`} text={text} wrap />)}
           </div>
           </details>
           <p className="small">

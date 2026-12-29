@@ -10,10 +10,10 @@ export function standingInstructions(): string {
   return note[1];
 }
 
-/** Gemini refuses the full note, so it gets these two shorter ones instead. */
+/** Gemini refuses the full note, so it gets these four shorter ones instead. */
 export function geminiNotes(): string[] {
   const section = guide().split("### Gemini\n")[1]?.split("\n### ")[0] ?? "";
   const notes = [...section.matchAll(/```\n([\s\S]*?)\n```/g)].map((m) => m[1]);
-  if (notes.length !== 2) throw new Error("public/install.md no longer has Gemini's two notes");
+  if (notes.length !== 4) throw new Error("public/install.md no longer has Gemini's four notes");
   return notes;
 }
