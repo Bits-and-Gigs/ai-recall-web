@@ -80,6 +80,12 @@ const fixes: { q: string; a: React.ReactNode }[] = [
     a: <>Search your email for “Your AI Recall license key”. Can&apos;t find it? Email us from the address you bought with.</>,
   },
   {
+    q: "An app is listed twice in Connected apps",
+    a: <>That happens when you add AI Recall to the same AI app again: the old entry stays. It does no harm, but you can remove it.
+      Open Settings, then <em>Connected apps</em>, and remove the one that wasn&apos;t used lately. If you&apos;re about to reconnect
+      an app anyway, remove it there first, and you won&apos;t have to work out which one is old.</>,
+  },
+  {
     q: "I shared my MCP URL by mistake",
     a: (
       <>
