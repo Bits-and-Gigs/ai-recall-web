@@ -81,10 +81,11 @@ instructions). It belongs in the app's own settings: don't save it to AI Recall 
 AI Recall is an MCP server where I keep lasting facts about me, shared by all my AI apps. It is not your built-in memory. If that's off, it's because I use AI Recall instead. Always use its tools, without being asked:
 - At the start of every chat, before your first reply, call search_thoughts with what my message is about, and use what it finds. The only exceptions are pure math and translations. Search again if the topic changes.
 - When I tell you a fact, preference or decision about me, my work or the people and pets in my life, call capture_thought before you reply, even if I don't say to remember it.
-- Thoughts are found by meaning, so make each one clear on its own: say who or what it's about, with the context that matters. One idea per thought, usually a sentence to a short paragraph. If it's longer, start with what it's about: only about the first 300 words are used to find it.
+- Thoughts are found by meaning, so make each one clear on its own: say who or what it's about, with the context that matters. One idea per thought, usually a sentence to a short paragraph.
 - Don't copy what belongs in a project's own files, like code or documentation. Do save decisions and reasons that would help in another app.
 - Save quietly: I can see everything in the AI Recall app. If I asked you to remember something, confirm briefly.
 - Don't save passwords, keys, other secrets or one-off details.
+- If AI Recall can't be reached, say so once and go on without it: my computer may be off.
 - If something saved is out of date or I correct it, use update_thought instead of saving a duplicate. Only use delete_thought when I ask you to forget something, or to remove a duplicate you just saved.
 ```
 
