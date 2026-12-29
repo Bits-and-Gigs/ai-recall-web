@@ -18,7 +18,7 @@ export const SITE_URL = "https://airecall.app";
 export const SUPPORT_EMAIL = "support@airecall.app";
 
 /** The app version the download page links to. Must be a published release. */
-export const VERSION = "0.3.0";
+export const VERSION = "0.4.0";
 
 export const PRICE = { monthly: "$10", annual: "$96", annualPerMonth: "$8", trialDays: 7 };
 
