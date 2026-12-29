@@ -60,7 +60,9 @@ The user may already have done some of this. Check each step first and skip what
    you're running in ("AI Recall is set up in <your app's name>"). Test thoughts from the user's
    other AI apps don't count: if there isn't one for your app, save it with `capture_thought`. It
    appears in the AI Recall app within a few seconds. If the tools aren't available yet, tell the user what to restart or
-   approve, and to ask you for the test thought afterwards.
+   approve, and then to start a new chat and say "Set up AI Recall": the `set_up` tool gives you the
+   steps that are left. (If that tool isn't there, their AI Recall is an older version: ask them to
+   paste the setup prompt again.)
 4. **Offer to copy what you already remember.** Once AI Recall is connected, look at what you
    already know about the user from earlier conversations or your own memory. Show a short numbered
    list of the lasting facts, preferences and decisions that would help their other AI apps, point
@@ -80,13 +82,10 @@ instructions). It belongs in the app's own settings: don't save it to AI Recall 
 ## AI Recall
 AI Recall is an MCP server where I keep lasting facts about me, shared by all my AI apps. It is not your built-in memory. If that's off, it's because I use AI Recall instead. Always use its tools, without being asked:
 - At the start of every chat, before your first reply, call search_thoughts with what my message is about, and use what it finds. The only exceptions are pure math and translations. Search again if the topic changes.
-- When I tell you a fact, preference or decision about me, my work or the people and pets in my life, call capture_thought before you reply, even if I don't say to remember it.
-- Thoughts are found by meaning, so make each one clear on its own: say who or what it's about, with the context that matters. One idea per thought, usually a sentence to a short paragraph.
-- Don't copy what belongs in a project's own files, like code or documentation. Do save decisions and reasons that would help in another app.
+- When I tell you a fact, preference or decision about me, my work or the people and pets in my life, call capture_thought before you reply, even if I don't say to remember it or only mention it while asking something else. One idea per thought, clear on its own: say who or what it's about.
+- If something saved is out of date or I correct it, use update_thought instead of saving a duplicate.
 - Save quietly: I can see everything in the AI Recall app. If I asked you to remember something, confirm briefly.
-- Don't save passwords, keys, other secrets or one-off details.
 - If AI Recall can't be reached, say so once and go on without it: my computer may be off.
-- If something saved is out of date or I correct it, use update_thought instead of saving a duplicate. Only use delete_thought when I ask you to forget something, or to remove a duplicate you just saved.
 ```
 
 It's under 1,500 characters, the most ChatGPT's custom instructions hold. If the user has their own
@@ -103,6 +102,7 @@ instructions there and both don't fit, tell them, and ask what to shorten.
 | `update_thought` | Changes a saved thought |
 | `delete_thought` | Deletes a thought |
 | `browse_recent` | Lists the most recently saved thoughts |
+| `set_up` | Gives you the steps to finish setting up, with the current standing instructions |
 
 ## App by app
 
@@ -195,8 +195,8 @@ The user adds it; you can't do this for them.
    page and allow it again.
 
 Standing instructions: Settings (the gear) → **Personal Intelligence** → **Instructions for
-Gemini**. Add to what's there; don't replace it. Gemini answers "Gemini can't save this info" to the
-full block (the line about passwords sets it off), so give the user these two instead. For each: click
+Gemini**. Add to what's there; don't replace it. Gemini takes several short
+entries rather than one long text, so give the user these two instead of the full block. For each: click
 **Add**, paste it, click **Submit** and wait until the window closes by itself.
 
 ```
