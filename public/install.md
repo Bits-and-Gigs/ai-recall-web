@@ -194,9 +194,10 @@ The user adds it; you can't do this for them.
    wants to connect: check that the number is the same and click **Allow**.
 5. Back in Gemini, click **Connect** once more to save the app. If it says an app with this name is
    already connected, an old AI Recall entry is still there: remove it under Connectors first.
-6. Start a new chat and mention AI Recall by name. In our tests Gemini only used it then, even with
-   the standing instructions, so tell the user that. Gemini asks before it uses AI
-   Recall's tools, even to search. If it keeps "Thinking" for over a minute after that, reload the
+6. Start a new chat with "Use AI Recall in this chat." Gemini only opens a connected app once it's named
+   in the chat, even with the standing instructions; after that it uses AI Recall without being told.
+   Tell the user to start chats that way, and to say "save that" for things to keep. Gemini may ask
+   before it uses AI Recall's tools, even to search. If it keeps "Thinking" for over a minute after that, reload the
    page and allow it again.
 
 Standing instructions: Settings (the gear) → **Personal Intelligence** → **Instructions for
