@@ -25,6 +25,7 @@ export default function SiteFooter() {
             <li><Link href="/setup">Connect your AI apps</Link></li>
             <li><Link href="/docs/docker-setup">Server setup (Docker)</Link></li>
             <li><Link href="/faq">FAQ</Link></li>
+            <li><Link href="/usage">Your AI plan&apos;s limits</Link></li>
             <li><Link href="/support">Support</Link></li>
             {PORTAL_URL && <li><a href={PORTAL_URL}>Manage subscription</a></li>}
             <li><Link href="/refund">Get a refund</Link></li>
