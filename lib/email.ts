@@ -1,3 +1,4 @@
+import { createHash } from "crypto";
 import { dollars, type RefundState } from "@/lib/refund";
 import { PORTAL_URL, PRICE, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 import { Resend } from "resend";
@@ -35,7 +36,7 @@ export async function sendLicenseEmail(
 
         <p style="color: #555; margin-top: 32px; line-height: 1.6;">
           ${returning ? "<strong>Still have AI Recall?</strong> Open it, and your AI apps can use your memories again within about 10 minutes. If you switched to free use, choose Relay in Settings first. <strong>On a new computer:</strong>" : "<strong>Next:</strong>"} open this email on your Windows, Mac or Linux computer and
-          <a href="https://airecall.app/download" style="color: #111;">download AI Recall</a>. Paste in the key when it asks.${returning ? "" : " Already using AI Recall free? Choose Relay in Settings, and it asks for the key."}
+          <a href="${SITE_URL}/download" style="color: #111;">download AI Recall</a>. Paste in the key when it asks.${returning ? "" : " Already using AI Recall free? Choose Relay in Settings, and it asks for the key."}
         </p>
         <p style="color: #555; line-height: 1.6;">
           ${date
@@ -45,11 +46,11 @@ export async function sendLicenseEmail(
         </p>
         <p style="color: #555; line-height: 1.6;">
           Keep this key private. If you run AI Recall on your own server, follow the
-          <a href="https://airecall.app/docs/docker-setup" style="color: #111;">server setup guide</a> instead.
+          <a href="${SITE_URL}/docs/docker-setup" style="color: #111;">server setup guide</a> instead.
         </p>
 
         <p style="color: #666; font-size: 12px; margin-top: 48px; border-top: 1px solid #eee; padding-top: 16px;">
-          Questions? Reply to this email, or see <a href="https://airecall.app/support" style="color: #666;">airecall.app/support</a>.
+          Questions? Reply to this email, or see <a href="${SITE_URL}/support" style="color: #666;">${SITE_URL.replace("https://", "")}/support</a>.
         </p>
       </div>
     `,
@@ -61,7 +62,7 @@ export async function sendLicenseEmail(
 export async function sendReplacementKeyEmail(to: string, licenseKey: string): Promise<void> {
   const { error } = await getResend().emails.send({
     from: process.env.RESEND_FROM || "AI Recall <licenses@airecall.app>",
-    replyTo: "support@airecall.app",
+    replyTo: SUPPORT_EMAIL,
     to,
     subject: "Your new AI Recall license key",
     html: `
@@ -133,15 +134,25 @@ const manage = PORTAL_URL
   ? `<a href="${PORTAL_URL}" style="color: #111;">Manage subscription</a>`
   : `an email to <a href="mailto:${SUPPORT_EMAIL}" style="color: #111;">${SUPPORT_EMAIL}</a>`;
 
-/** The answer to someone who typed their address on the refund page. */
+/** Sent when someone who already has a subscription bought another (see isSecond in lib/subscriptions.ts). */
+export async function sendSecondEmail(to: string, refunded: boolean): Promise<void> {
+  await sendNote(to, "You already have an AI Recall subscription", "You already have a subscription", [
+    `It looks like you signed up twice, so we&apos;ve cancelled the second subscription${refunded ? " and refunded that payment in full. Your bank can take a few days to show it" : ", and you haven&apos;t been charged for it"}.`,
+    "Your first subscription and its license key stay as they are. Can&apos;t find the key? Reply to this email and we&apos;ll help.",
+  ]);
+}
+
+/** The answer to someone who typed their address on the refund page. Anyone can type it, again and
+ *  again, so the same answer goes out once an hour (`link` changes every hour). */
 export async function sendRefundLinkEmail(to: string, refund: RefundState, link: string): Promise<void> {
+  const once = (text: string) => `refund-link-${createHash("sha256").update(`${to} ${link} ${text}`).digest("hex")}`;
   const ignore = "Didn&apos;t ask for this? You can ignore it. Nothing changes unless you use the link.";
   if (refund.state === "ok") {
     return sendNote(to, "Your AI Recall refund link", "Get your refund", [
       `You can get ${dollars(refund.amount)} back. Open this link to check the details and confirm. It works for 24 hours.`,
       button(link, "Continue to your refund"),
       ignore,
-    ]);
+    ], once(dollars(refund.amount)));
   }
   const why = {
     none: "",
@@ -152,7 +163,7 @@ export async function sendRefundLinkEmail(to: string, refund: RefundState, link:
     late: "It&apos;s been more than 30 days since your first payment, so we can&apos;t refund it automatically. If something went wrong or a renewal caught you by surprise, reply to this email and tell us what happened.",
     ask: "We can&apos;t do this refund automatically. Reply to this email and we&apos;ll look into it.",
   }[refund.state];
-  return sendNote(to, "About your AI Recall refund", "About your refund", [why]);
+  return sendNote(to, "About your AI Recall refund", "About your refund", [why], once(why));
 }
 
 export async function sendRefundedEmail(to: string, cents: number, left: number, invoice: string): Promise<void> {

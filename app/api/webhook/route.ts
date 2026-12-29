@@ -2,10 +2,10 @@ import { after, NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { activateLicenseKey, deactivateLicenseKey } from "@/lib/license";
 import { SELL_IN, undoPurchase } from "@/lib/country";
-import { sendLicenseEmail, sendNotSoldEmail } from "@/lib/email";
+import { sendLicenseEmail, sendNotSoldEmail, sendSecondEmail } from "@/lib/email";
 import { tellChanged, tellEnded, tellStarted } from "@/lib/notify";
 import { addRefundNote } from "@/lib/refund";
-import { ACTIVE_STATUSES, getStripe, isHandmade, PRODUCT, takeOverKey } from "@/lib/subscriptions";
+import { ACTIVE_STATUSES, getStripe, isHandmade, isSecond, PRODUCT, takeOverKey } from "@/lib/subscriptions";
 
 export async function POST(req: NextRequest) {
   const stripe = getStripe();
@@ -51,6 +51,14 @@ export async function POST(req: NextRequest) {
           await deactivateLicenseKey(licenseKey);   // an earlier event may have activated it
           await sendNotSoldEmail(email, refunded);
           console.log(`Checkout ${session.id}: billing address outside the US, undone${refunded ? " and refunded" : ""}`);
+          return NextResponse.json({ received: true });
+        }
+        // They paid in two checkouts that were open at once: keep the first subscription.
+        if (await isSecond(stripe, email, subscription)) {
+          const refunded = await undoPurchase(stripe, subscription);
+          await deactivateLicenseKey(licenseKey);   // an earlier event may have activated it
+          await sendSecondEmail(email, refunded);
+          console.log(`Checkout ${session.id}: already has a subscription, undone${refunded ? " and refunded" : ""}`);
           return NextResponse.json({ received: true });
         }
         if (!ACTIVE_STATUSES.has(subscription.status)) {

@@ -5,7 +5,7 @@ import { AskForRefund, ConfirmRefund } from "@/components/RefundForms";
 import { pageMeta } from "@/lib/meta";
 import { dollars, openRefundLink, refundFor } from "@/lib/refund";
 import { SUPPORT_EMAIL } from "@/lib/site";
-import { getStripe } from "@/lib/subscriptions";
+import { allSubscriptions, getStripe } from "@/lib/subscriptions";
 
 export const metadata = pageMeta("/refund", "Get a refund", "Get a full refund for AI Recall within 30 days of your first payment.");
 
@@ -16,7 +16,7 @@ async function FromLink({ token }: { token: string }) {
   const stripe = getStripe();
   const email = await openRefundLink(stripe, token);
   if (!email) return <><p>This link has expired or isn&apos;t complete. We can send you a new one.</p><AskForRefund support={SUPPORT_EMAIL} /></>;
-  const refund = await refundFor(stripe, email);
+  const refund = await refundFor(stripe, await allSubscriptions(stripe, email));
   if (refund.state === "ok") {
     const amount = dollars(refund.amount);
     return (

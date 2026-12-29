@@ -7,8 +7,8 @@ export const SELL_IN = "US";
 export const US_ONLY = `For now, we only sell AI Recall in the United States. If that's where you live, write to ${SUPPORT_EMAIL} and we'll help.`;
 
 /**
- * Undo a purchase with a billing address outside the US. Stripe's page can't refuse one, so this is
- * done right after: pay back anything charged (someone coming back pays at once; a trial costs
+ * Undo a purchase with a billing address outside the US, or a second one by someone who already has a
+ * subscription. Stripe's page can't refuse those, so this is done right after: pay back anything charged (someone coming back pays at once; a trial costs
  * nothing yet) and end the subscription. The new product name keeps it from counting as an earlier
  * subscription, so a mistake doesn't cost anyone their free trial. Safe to repeat.
  */

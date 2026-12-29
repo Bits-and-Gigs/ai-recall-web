@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import Stripe from "stripe";
+import type Stripe from "stripe";
 import { authorized, corsHeaders, KEY_PATTERN } from "@/lib/admin";
 import { activateLicenseKey, deactivateLicenseKey, generateLicenseKey } from "@/lib/license";
 import { sendReplacementKeyEmail } from "@/lib/email";
-import { ACTIVE_STATUSES, isHandmade, PRODUCT } from "@/lib/subscriptions";
+import { ACTIVE_STATUSES, getStripe, isHandmade, PRODUCT } from "@/lib/subscriptions";
 
 // Replace a customer's license key, e.g. after it leaked. Their MCP URL stays the same.
 // Called by the admin dashboard (admin.airecall.app) and ai-recall-ops/replace_key.py, both
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
   if (!KEY_PATTERN.test(oldKey)) return reply(400, { error: "That doesn't look like a license key" });
 
   if (!process.env.STRIPE_SECRET_KEY) return reply(500, { error: "STRIPE_SECRET_KEY is not set" });
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+  const stripe = getStripe();
 
   // 1. Find the subscription. Search is eventually consistent: a subscription created in the
   // last minutes may not show up yet. replace_all_keys.py knows the subscription, so it says which.
@@ -54,10 +54,15 @@ export async function POST(req: NextRequest) {
     const one = await stripe.subscriptions.retrieve(body.subscription, { expand: ["customer"] }).catch(() => null);
     candidates = one?.metadata.license_key === oldKey ? [one] : [];
   } else {
-    candidates = (await stripe.subscriptions.search({
-      query: `metadata['license_key']:'${oldKey}'`,
-      expand: ["data.customer"],
-    })).data;
+    try {
+      candidates = (await stripe.subscriptions.search({
+        query: `metadata['license_key']:'${oldKey}'`,
+        expand: ["data.customer"],
+      })).data;
+    } catch (err) {
+      console.error("Replace key: the search failed:", err instanceof Error ? err.message : "unknown");
+      return reply(502, { error: "Stripe's search failed; nothing changed" });
+    }
   }
   const matches = candidates.filter((s) => s.metadata?.product === PRODUCT && !s.metadata.key_moved_to);
   if (matches.length === 0) {
@@ -90,7 +95,12 @@ export async function POST(req: NextRequest) {
   // 2–5. Replace it.
   const newKey = generateLicenseKey();
   const replacedAt = new Date().toISOString();
-  await activateLicenseKey(newKey);
+  try {
+    await activateLicenseKey(newKey);
+  } catch (err) {
+    console.error(`Replace key: adding a key for subscription ${subscription.id} failed:`, err);
+    return reply(502, { ...summary, error: "The relay didn't accept the new key; the old one still works" });
+  }
 
   try {
     await stripe.subscriptions.update(subscription.id, {

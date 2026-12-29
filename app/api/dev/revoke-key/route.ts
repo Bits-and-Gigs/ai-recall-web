@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import Stripe from "stripe";
+import { KEY_PATTERN } from "@/lib/admin";
 import { deactivateLicenseKey } from "@/lib/license";
-import { isHandmade, PRODUCT } from "@/lib/subscriptions";
+import { getStripe, isHandmade, PRODUCT } from "@/lib/subscriptions";
 
 // Revoke a development license key: a free one from the admin dashboard, or one no Stripe
 // subscription holds (made with the ops scripts). Called by the desktop app's developer mode when it
@@ -12,8 +12,6 @@ import { isHandmade, PRODUCT } from "@/lib/subscriptions";
 // whatever the subscription's status, so a paying customer can't lose theirs this way.
 // Stripe search is eventually consistent, so a key bought in the last minute or so could be
 // missed; that only affects the key's own holder.
-
-const KEY_PATTERN = /^(air|bwz)-[0-9a-f-]{20,40}$/i;
 
 export async function POST(req: NextRequest) {
   let body: { license_key?: unknown };
@@ -30,7 +28,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Not configured" }, { status: 500 });
   }
 
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+  const stripe = getStripe();
   const found = await stripe.subscriptions.search({ query: `metadata['license_key']:'${key}'` });
   const ours = found.data.filter((s) => s.metadata?.product === PRODUCT);
   if (ours.some((s) => !isHandmade(s))) {

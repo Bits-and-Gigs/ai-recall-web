@@ -3,7 +3,7 @@ import { sendFeedback, sendRefundedEmail, sendRefundLinkEmail } from "@/lib/emai
 import { tellRefund } from "@/lib/notify";
 import { giveRefund, openRefundLink, refundFor, refundLink } from "@/lib/refund";
 import { SUPPORT_EMAIL } from "@/lib/site";
-import { cleanEmail, getStripe } from "@/lib/subscriptions";
+import { allSubscriptions, cleanEmail, getStripe } from "@/lib/subscriptions";
 
 /** `{ email }` sends that address a link. `{ token }`, from the link, gives the refund, and
  *  with `leave_fees: true` all of it except what Stripe charged us. `{ token, feedback }` passes on
@@ -18,10 +18,11 @@ export async function POST(req: NextRequest) {
     // Looked up after answering, so neither the answer nor its speed shows who is a customer.
     after(async () => {
       try {
-        const refund = await refundFor(stripe, email);
+        const subs = await allSubscriptions(stripe, email);
+        const refund = await refundFor(stripe, subs);
         if (refund.state === "none") return;
-        const customer = (await stripe.customers.list({ email, limit: 1 })).data[0];
-        await sendRefundLinkEmail(email, refund, refundLink(customer.id));
+        const { customer } = subs[0];
+        await sendRefundLinkEmail(email, refund, refundLink(typeof customer === "string" ? customer : customer.id));
       } catch (err) {
         console.error("Couldn't send a refund link:", err instanceof Error ? err.message : "unknown");
       }
@@ -46,7 +47,7 @@ export async function POST(req: NextRequest) {
   try {
     const email = await openRefundLink(stripe, body.token);
     if (!email) return NextResponse.json({ error: "This link has expired. Ask for a new one at airecall.app/refund." }, { status: 410 });
-    const refund = await refundFor(stripe, email);
+    const refund = await refundFor(stripe, await allSubscriptions(stripe, email));
     if (refund.state === "used") return NextResponse.json({ error: "You've already had your refund." }, { status: 409 });
     if (refund.state !== "ok") return NextResponse.json({ error: `We can't do this one automatically. Write to ${SUPPORT_EMAIL} and we'll look into it.` }, { status: 409 });
     const amount = await giveRefund(stripe, refund, body.leave_fees === true);

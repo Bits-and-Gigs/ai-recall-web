@@ -28,26 +28,42 @@ export function cleanEmail(value: unknown): string | null {
 }
 
 /**
- * What this email address has had before. Every checkout makes a new Stripe customer, so one person
- * can have several. (Reusing the old customer would show their saved card to anyone who types their
- * address, since nobody has proved it's theirs at that point.)
+ * Every subscription this email address has had, those of the newest customer first. Every checkout
+ * makes a new Stripe customer, so one person can have several. (Reusing the old customer would show
+ * their saved card to anyone who types their address, since nobody has proved it's theirs at that point.)
+ */
+export async function allSubscriptions(stripe: Stripe, email: string): Promise<Stripe.Subscription[]> {
+  const customers = await stripe.customers.list({ email, limit: 100 });
+  const lists = await Promise.all(
+    customers.data.map((c) => stripe.subscriptions.list({ customer: c.id, status: "all", limit: 100 })),
+  );
+  return lists.flatMap((l) => l.data)
+    .filter((s) => s.metadata?.product === PRODUCT && s.status !== "incomplete");
+}
+
+/**
+ * What this email address has had before.
  *   current: a subscription that hasn't ended, also if a payment is overdue
  *   ended:   the last one that ended and still holds its key
  *   returning: there was one before, so no second free trial
  */
 export async function subscriptionsFor(stripe: Stripe, email: string) {
-  const customers = await stripe.customers.list({ email, limit: 100 });
-  const lists = await Promise.all(
-    customers.data.map((c) => stripe.subscriptions.list({ customer: c.id, status: "all", limit: 100 })),
-  );
-  const ours = lists.flatMap((l) => l.data)
-    .filter((s) => s.metadata?.product === PRODUCT && s.status !== "incomplete")
+  const ours = (await allSubscriptions(stripe, email))
     .sort((a, b) => (b.ended_at ?? 0) - (a.ended_at ?? 0));
   return {
     current: ours.find((s) => !ENDED_STATUSES.has(s.status)),
     ended: ours.find((s) => ENDED_STATUSES.has(s.status) && s.metadata.license_key && !s.metadata.key_moved_to),
     returning: ours.length > 0,
   };
+}
+
+/**
+ * Did this address already have a subscription when it bought this one? Checkout refuses that, but two
+ * checkouts can be open at once. The older one counts, so both webhooks agree on which to keep.
+ */
+export async function isSecond(stripe: Stripe, email: string, subscription: Stripe.Subscription): Promise<boolean> {
+  return (await allSubscriptions(stripe, email)).some((s) => s.id !== subscription.id && !ENDED_STATUSES.has(s.status) &&
+    (s.created < subscription.created || (s.created === subscription.created && s.id < subscription.id)));
 }
 
 /**

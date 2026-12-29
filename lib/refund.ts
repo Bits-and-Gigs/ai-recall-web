@@ -1,6 +1,5 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import type Stripe from "stripe";
-import { PRODUCT } from "@/lib/subscriptions";
 
 // The refund we promise (the terms, section 5): 30 days from the first payment, once per customer.
 // Two more days here, for time zones and for someone who asks on the last day and confirms the next.
@@ -14,15 +13,12 @@ export type RefundState =
   | { state: "ok"; first: string; amount: number; fees: number; charges: { charge: Stripe.Charge; left: number; fee: number }[]; open: Stripe.Subscription[]; plan: Stripe.Subscription };
 
 /**
- * What this address can get back. It ends the subscription, so it covers everything paid since the
- * first payment: a second month can start inside the 30 days. Looks at every customer with the
- * address, because each checkout makes a new one.
+ * What someone can get back, from all their subscriptions (`allSubscriptions`). It ends the
+ * subscription, so it covers everything paid since the first payment: a second month can start inside
+ * the 30 days.
  */
-export async function refundFor(stripe: Stripe, email: string): Promise<RefundState> {
-  const customers = await stripe.customers.list({ email, limit: 100 });
-  const subs = (await Promise.all(customers.data.map((c) =>
-    stripe.subscriptions.list({ customer: c.id, status: "all", limit: 100 })))).flatMap((l) => l.data)
-    .filter((s) => s.metadata?.product === PRODUCT && s.status !== "incomplete" && s.status !== "incomplete_expired");
+export async function refundFor(stripe: Stripe, all: Stripe.Subscription[]): Promise<RefundState> {
+  const subs = all.filter((s) => s.status !== "incomplete_expired");
   if (!subs.length) return { state: "none" };
   const open = subs.filter((s) => s.status !== "canceled");
 
@@ -123,8 +119,9 @@ function sign(text: string): string {
   return createHmac("sha256", secret).update(`refund-link:${text}`).digest("base64url");
 }
 
+/** Works for 24 hours, rounded up to a whole hour: the same link all hour lets sendRefundLinkEmail see repeats. */
 export function refundLink(customer: string): string {
-  const text = `${customer}.${Math.floor(Date.now() / 1000) + DAY}`;
+  const text = `${customer}.${Math.ceil(Date.now() / 3600_000) * 3600 + DAY}`;
   return `${process.env.NEXT_PUBLIC_SITE_URL || "https://airecall.app"}/refund?token=${text}.${sign(text)}`;
 }
 

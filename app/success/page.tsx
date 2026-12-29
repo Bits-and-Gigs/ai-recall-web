@@ -3,23 +3,27 @@ import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import { SELL_IN } from "@/lib/country";
 import { SUPPORT_EMAIL } from "@/lib/site";
-import { getStripe } from "@/lib/subscriptions";
+import { getStripe, isSecond } from "@/lib/subscriptions";
 
 export const metadata: Metadata = { title: "Your purchase", robots: { index: false } };
 
-/** Was the billing address outside the US? Then the webhook undoes the purchase (see lib/country.ts). */
-async function notSold(id: unknown): Promise<boolean> {
-  if (typeof id !== "string" || !id.startsWith("cs_")) return false;
+/** Does the webhook undo this purchase (see lib/country.ts)? "country": the billing address is outside
+ *  the US. "second": they already have a subscription. */
+async function undone(id: unknown): Promise<"country" | "second" | null> {
+  if (typeof id !== "string" || !id.startsWith("cs_")) return null;
   try {
-    const country = (await getStripe().checkout.sessions.retrieve(id)).customer_details?.address?.country;
-    return !!country && country !== SELL_IN;
-  } catch {
-    return false;   // the email tells them either way
-  }
+    const stripe = getStripe();
+    const { customer_details, subscription } = await stripe.checkout.sessions.retrieve(id, { expand: ["subscription"] });
+    const country = customer_details?.address?.country, email = customer_details?.email;
+    if (country && country !== SELL_IN) return "country";
+    if (email && subscription && typeof subscription !== "string" && await isSecond(stripe, email, subscription)) return "second";
+  } catch {}   // the email tells them either way
+  return null;
 }
 
 export default async function Success({ searchParams }: { searchParams: Promise<{ session_id?: string | string[] }> }) {
-  if (await notSold((await searchParams).session_id)) {
+  const why = await undone((await searchParams).session_id);
+  if (why === "country") {
     return (
       <section className="band">
         <div className="wrap">
@@ -27,6 +31,18 @@ export default async function Success({ searchParams }: { searchParams: Promise<
             For now, we only sell AI Recall in the United States, and your billing address is in another country. We&apos;re cancelling the subscription and paying back anything you were charged. You&apos;ll get an email about it.
           </PageHead>
           <p>Live in the United States? Write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and we&apos;ll help.</p>
+        </div>
+      </section>
+    );
+  }
+  if (why === "second") {
+    return (
+      <section className="band">
+        <div className="wrap">
+          <PageHead title="You already have a subscription">
+            So we&apos;re cancelling this second one and paying back anything you were charged for it. Your first subscription and its license key stay as they are. You&apos;ll get an email about it.
+          </PageHead>
+          <p>Can&apos;t find your license key? Write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and we&apos;ll help.</p>
         </div>
       </section>
     );
