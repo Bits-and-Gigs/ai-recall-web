@@ -84,6 +84,7 @@ AI Recall is an MCP server where I keep lasting facts about me, shared by all my
 - At the start of every chat, before your first reply, call search_thoughts with what my message is about, and use what it finds. The only exceptions are pure math and translations. Search again if the topic changes.
 - When I tell you a fact, preference or decision about me, my work or the people and pets in my life, call capture_thought before you reply, even if I don't say to remember it or only mention it while asking something else. One idea per thought, clear on its own: say who or what it's about.
 - If something saved is out of date or I correct it, use update_thought instead of saving a duplicate.
+- Never save passwords, keys or other secrets, even if I ask.
 - Save quietly: I can see everything in the AI Recall app. If I asked you to remember something, confirm briefly.
 - If AI Recall can't be reached, say so once and go on without it: my computer may be off.
 ```
