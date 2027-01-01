@@ -43,7 +43,7 @@ export const APPS: AiApp[] = [
     name: "ChatGPT",
     level: "works",
     free: "no",
-    note: "Works on chatgpt.com and in the Windows desktop app, even if you don't pay for ChatGPT.",
+    note: "Works on chatgpt.com and in the Windows desktop app, even if you don't pay for ChatGPT. OpenAI's help page only lists Business and Enterprise plans for this, so it could change.",
     steps: [
       "On chatgpt.com or in the desktop app, open **Plugins** in the sidebar.",
       "Click **Add**, then **Add custom MCP server**.",
